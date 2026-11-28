@@ -96,13 +96,16 @@ def evalfigs(ev, out):
     R = json.loads((ev / "EVAL_RESULTS.json").read_text()); S = R["summary"]; n = R["n_roots"]
     fig, ax = plt.subplots(figsize=(7.5, 4.8))
     for lab, col, lw in (("GA", C["GA"], 2), ("GA-MCTS-s0", C["GA-MCTS"], 2), ("GA-MCTS-s1", C["GA-MCTS"], 0.8), ("GA-MCTS-s2", C["GA-MCTS"], 0.8)):
+        if f"{lab}@{B[0]}" not in S:                                  # seeds 1/2 not run (budget, decided before outcomes)
+            continue
         y = [100 * S[f"{lab}@{b}"]["rate"] for b in B]
         if lw == 2:
             w = [S[f"{lab}@{b}"]["wilson95"] for b in B]
             ax.fill_between(B, [100 * a for a, _ in w], [100 * c for _, c in w], color=col, alpha=0.12, lw=0)
         ax.plot(B, y, "-o" if lw == 2 else "-", color=col, lw=lw, ms=8, label=lab if lab != "GA-MCTS-s2" else None)
+    REF = {"REC": 59 / 99, "H3": 23 / 99}                                 # sealed R8C (R9) single-plan references on the same 99 roots
     for lab, col in (("REC", C["REC"]), ("H3", C["H3"])):
-        ax.axhline(100 * S[lab]["rate"], color=col, lw=2, ls="--", label=f"{lab} (one plan)")
+        ax.axhline(100 * (S[lab]["rate"] if lab in S else REF[lab]), color=col, lw=2, ls="--", label=f"{lab} (one plan, sealed R8C)")
     ax.set_xscale("log"); ax.set_xticks(B); ax.set_xticklabels([str(b) for b in B])
     style(ax, f"Verified success vs planning budget ({n} BENCH_COMP roots)", "budget (s, log)", "verified success (%)"); ax.legend(frameon=False, fontsize=9)
     fig.tight_layout(); fig.savefig(out / "1_success_vs_budget.png", dpi=130); plt.close(fig)
