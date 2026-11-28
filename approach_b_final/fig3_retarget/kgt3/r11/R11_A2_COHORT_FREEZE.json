@@ -1,0 +1,37 @@
+{
+ "label": "R11 A2 fresh-cohort allocation + precision targets, FROZEN before any fresh-cohort outcome exists (Amendment 1 item 1). No outcome of any r11p/r11g/fresh root has been examined; generation ledgers record only generator acceptance (construction-time teacher certification), which is not an R11 planner outcome.",
+ "written_utc": "2026-11-28T22:32:16Z",
+ "fresh_long": {
+  "target_n": 100,
+  "cohorts": {
+   "STOP_CAL_AUDIT_LONG": 40,
+   "STOP_TEST_FRESH_LONG": 60
+  },
+  "assignment": "by parent family at derivation time: int(sha256('R11-A2|'+parent_root_id)) % 5 in {0,1} -> CAL_AUDIT_LONG, {2,3,4} -> TEST_FRESH_LONG (outcome-independent); one roster root per parent family (R8B rule); pool A (K3->K4) / pool B (K3->K4->K5) by sha256('R8B-pool|'+parent) as in R8B",
+  "generator": "unchanged SHELF66V3 + V3.4 slot driver (v34_gen.py 7a813e8b), name namespaces r11p (Blackwell) / r11g (gvlab) / r11x (any later host), slot templates = the 25 V3.4 3D K3 factor templates (ALL are VAL templates: disclosed); derivation = ported K45 generate_a4.attempt_x DERIVE v2 (kgt3/r11/derive, source sha recorded), <= 9 attempts per step",
+  "labels": "L_ref = verified witness length (4/5); WITNESS_LEN_MIN_UNKNOWN; public/private split at assembly"
+ },
+ "fresh_short": {
+  "target_n": 100,
+  "cohorts": {
+   "STOP_CAL_AUDIT_SHORT": 40,
+   "STOP_TEST_FRESH_SHORT": 60
+  },
+  "strata": {
+   "K0": 20,
+   "K1": 20,
+   "K2": 20,
+   "K3": 20,
+   "NONE": 20
+  },
+  "assignment": "by family: sha256('R11-A2S|'+root_id) % 5 in {0,1} -> audit, else test; strata quotas filled by the generator's own observed class (first accepted per slot), never by planner outcome"
+ },
+ "precision_targets": {
+  "TEST_FRESH_LONG_60": "success-rate 95% CI half-width <= 12.3 pp (Wilson, p=.5); paired adaptive-vs-budget sign test MDL ~16 pp at 80% power (descriptive beyond)",
+  "TEST_FRESH_SHORT_60": "<= 12.3 pp half-width",
+  "CAL_AUDIT_LONG_40 + VAL CAL_AUDIT bucket 107": "one-sided 95% risk bound among accepted stops: 0 failures in 40 accepted -> 7.2%; target reporting tolerance 10%; if not met, report no supported long-specific risk claim",
+  "mixed_fixed_469": "descriptive, exposed; not used for selection"
+ },
+ "stop_rule_for_generation": "time/budget-based only (Stage-1 generation cap 60 CPU-core-h; full A2 needs separate authorization with the measured cost per accepted root). If fewer roots than targets are obtained, cohorts shrink pro rata BEFORE any outcome is opened, and the achieved precision is recomputed and reported; no top-up after outcomes.",
+ "exposure_disclosure": "templates shared with VAL (R10 model selection) at template level; geometry/seed namespaces fresh; no family overlaps any registry partition (checked at assembly by geom_fp / family)."
+}

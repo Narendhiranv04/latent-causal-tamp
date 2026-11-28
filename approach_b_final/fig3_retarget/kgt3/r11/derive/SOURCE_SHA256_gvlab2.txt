@@ -1,0 +1,25 @@
+384e41546cc81c2b95f501d5bc742d5d27bd2fdfe5d8ff5eee71ed096cc96cef  evaluate_k45.py
+cd108721352ef093709bdc3c8df015be8b6e09f6d4d62a6da897853e655b8bda  generate.py
+dec3f338e92c553210d034bdbc97ff6e8c5dce987052724ed4bce49b96069d5f  generate_a4.py
+# K<=3 ablation environment on gvlab2 (source with bash).  Every ablation process runs under taskset -c 0-42 (5 CPUs reserved).
+export K3=/home/projects/long-horizon/naren_workspace/k3abl ABF_ROOT=/home/projects/long-horizon/naren_workspace/k3abl/abf V3OUT=/home/projects/long-horizon/naren_workspace/k3abl/runs K3_BUNDLE=/home/projects/long-horizon/naren_workspace/k3abl/stage/bundle K3_V34_IDS=/home/projects/long-horizon/naren_workspace/k3abl/meta/V34_ROOT_IDS_METADATA_ONLY.json
+export FIN3D_CODE=/home/projects/long-horizon/approachb_final_gen/final3d_v4/code FIN3D_SRC=/home/projects/long-horizon/approachb_final_gen/final3d_v4/src/dataset_bd_classquota_without_home_position_no_overpass
+export ABF_SNAPSHOT=/home/projects/long-horizon/naren_workspace/k3abl/abf/snapshot/abf_9de85710c2a7103f
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MUJOCO_GL=disable PYTHONDONTWRITEBYTECODE=1
+export PYG=/home/projects/long-horizon/abf_v3/envgpu/bin/python PY2D=/home/projects/long-horizon/abf_v2/env2d/bin/python PY3D=/home/projects/long-horizon/abf_v2/env3d/bin/python
+export CODE=/home/projects/long-horizon/naren_workspace/k3abl/code/approach_b_final
+export K3CPUS=0-42
+drwxrwxr-x    - long-horizon 28 Nov 07:46 der
+drwxrwxr-x    - long-horizon 28 Nov 07:46 genG
+drwxrwxr-x    - long-horizon 28 Nov 07:46 genL
+drwxrwxr-x    - long-horizon 28 Nov 07:07 genP
+drwxrwxr-x    - long-horizon 28 Nov 07:46 genW
+drwxrwxr-x    - long-horizon 28 Nov 07:46 roster
+.rw-rw-r--  179 long-horizon 28 Nov 06:24 BUDGET_FREEZE.txt
+.rw-r--r-- 141k long-horizon 27 Nov 19:17 SLOTS_P.json
+drwxrwxr-x    - long-horizon 28 Nov 07:20 roots
+drwxrwxr-x    - long-horizon 27 Nov 19:48 store
+.rw-rw-r-- 165k long-horizon 28 Nov 07:46 derive.log
+.rw-rw-r-- 1.5M long-horizon 28 Nov 07:26 ledger_r8b.jsonl
+.rw-rw-r--  147 long-horizon 28 Nov 07:46 STATUS.json
+.rw-rw-r--    0 long-horizon 28 Nov 07:46 STOP
