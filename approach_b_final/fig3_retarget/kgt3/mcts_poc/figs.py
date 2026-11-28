@@ -77,7 +77,7 @@ def scatter_plot(ax, E, a, b, roots, budget, mark=None):
         m, c = mk(r); ax.scatter(x, y, s=64, marker=m, color=c, edgecolor="white", lw=1.5, zorder=3)
     lo = min(min(x, y) for x, y, _ in xs); hi = max(max(x, y) for x, y, _ in xs)
     ax.plot([lo, hi], [lo, hi], color=C["ink2"], lw=1, ls="--")
-    style(ax, f"Selected-plan energy at {budget} s (below diagonal = GA-MCTS lower)", f"{a} E", f"{b} E")
+    style(ax, f"Energy at {budget} s (below diagonal: GA-MCTS lower)", f"{a} E", f"{b} E")
 
 
 def dev(ga, mc, out):
@@ -87,7 +87,7 @@ def dev(ga, mc, out):
     roots = sorted(set(T["GA"]) & set(T["GA-MCTS"]))
     fig, ax = plt.subplots(1, 3, figsize=(16, 4.6))
     regret_plot(ax[0], E, ["GA", "GA-MCTS"], roots); cdf_plot(ax[1], T, ["GA", "GA-MCTS"]); scatter_plot(ax[2], E, "GA", "GA-MCTS", roots, 30)
-    fig.suptitle("DEV (20 exposed roots): learned energy only, no physical verification", x=0.01, ha="left", color=C["ink"])
+    fig.suptitle("DEV (20 exposed roots): learned energy only, no physical verification; GA horizon 180 s, GA-MCTS tuning runs horizon 30 s (time-to-final not comparable)", x=0.01, ha="left", color=C["ink"])
     fig.tight_layout(); fig.savefig(out / "dev_anytime.png", dpi=130); print(out / "dev_anytime.png")
 
 

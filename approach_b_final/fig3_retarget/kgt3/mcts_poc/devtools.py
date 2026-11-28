@@ -60,9 +60,11 @@ def parity(any_path, ref_path, out):
         if rid not in A:
             rows.append({"root_id": rid, "status": "MISSING"}); continue
         g, r = A[rid]["final"], R[rid]
-        same = (g["decision"], g["seq"], g["partition"]) == (r["decision"], r["seq"], r["partition"]) and (g["E"] is None and r["E"] is None or abs(g["E"] - r["E"]) < 1e-9)
+        same_plan = (g["decision"], g["seq"], g["partition"]) == (r["decision"], r["seq"], r["partition"])
+        dE = None if g["E"] is None or r["E"] is None else abs(g["E"] - r["E"])
+        same = same_plan and (dE is None or dE <= 1e-6 * max(1.0, abs(r["E"])))         # float32 GPU readouts differ ~1e-8 across GPUs / batch layouts
         timeout = bool(g["budget_stop"] or r["budget_stop"])
-        row = {"root_id": rid, "same_plan": same, "timeout_any": timeout, "mode_now": g["mode"], "mode_ref": r.get("mode"), "E_now": g["E"], "E_ref": r["E"],
+        row = {"root_id": rid, "same_plan": same, "same_seq_partition": same_plan, "abs_dE": dE, "timeout_any": timeout, "mode_now": g["mode"], "mode_ref": r.get("mode"), "E_now": g["E"], "E_ref": r["E"],
                "wall_now": g["wall_s"], "wall_ref": r["wall_s"], "len_now": len(g["seq"] or []), "len_ref": len(r["seq"] or [])}
         rows.append(row)
         if not timeout:

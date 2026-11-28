@@ -16,7 +16,7 @@ acct() {  # acct LABEL GPU CMD...
   local lab=$1 g=$2; shift 2; local t0=$(date +%s.%N); hostlog start_$lab
   /usr/bin/time -f "%e %U %S" -o $M/out/.t_$lab.txt nice -n 10 "$@"; local rc=$?
   read e u s < $M/out/.t_$lab.txt; hostlog end_$lab
-  echo "{\"label\": \"$lab\", \"gpu\": $g, \"wall_s\": $e, \"cpu_s\": $(echo "$u + $s" | bc), \"rc\": $rc, \"start\": $t0, \"host\": \"blackwell\"}" >> $M/out/resources.jsonl
+  echo "{\"label\": \"$lab\", \"gpu\": $g, \"wall_s\": $e, \"cpu_s\": $(printf "%.2f" $(echo "$u + $s" | bc)), \"rc\": $rc, \"start\": $t0, \"host\": \"blackwell\"}" >> $M/out/resources.jsonl
 }
 case $1 in
 env-check) nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv; uptime; free -g | head -2; df -h ~ | tail -1 ;;
@@ -43,6 +43,7 @@ plan)   # BENCH_COMP public-only planning: GA + GA-MCTS (frozen config, seed ${S
 seal)   $PYG evaljobs.py merge $E ;;
 jobs)   R10_PATH_MAP="${R10_PATH_MAP:-/home/projects/long-horizon/naren_workspace/fig3/final/r8b/der/roots=$M/eval_inputs/roots}" R10_PUBLIC=$BENCH R10_PRIVATE=$M/eval_inputs/PRIVATE_bench_comp_3d.jsonl R10_ARCHIVE_DIRS=$M/eval_inputs/r8c $PY3D evaljobs.py jobs $E ;;
 phys)   cd $C/fig3_retarget; acct phys 0 $PY3D physical3d.py work $E/jobs_exec.json $E/phys_eval.jsonl ${2:-8} $B0 5000 ${3:-30.0} > $E/phys.log 2>&1 ;;
-analyze) R10_PUBLIC=$BENCH R10_PRIVATE=$M/eval_inputs/PRIVATE_bench_comp_3d.jsonl R10_ARCHIVE_DIRS=$M/eval_inputs/r8c $PY3D analyze.py $E ;;
+analyze) R8C_DIR=$M/eval_inputs/r8c R10_PUBLIC=$BENCH R10_PRIVATE=$M/eval_inputs/PRIVATE_bench_comp_3d.jsonl R10_ARCHIVE_DIRS=$M/eval_inputs/r8c $PY3D analyze.py $E ;;
+figs)   $PYG figs.py eval $E $E/figures ;;
 acct)   python3 resources.py $M ;;
 esac
