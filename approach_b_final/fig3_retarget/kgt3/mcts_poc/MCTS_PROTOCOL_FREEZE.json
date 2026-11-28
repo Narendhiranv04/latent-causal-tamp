@@ -1,0 +1,219 @@
+{
+ "label": "GA-MCTS proof-of-concept protocol freeze (development-only tuning on the 20 exposed DEV roots; written before any BENCH_COMP planning)",
+ "written_utc": "2026-11-28T13:35:23Z",
+ "roster": {
+  "file": "/home/user1/mcts_poc/inputs/PUBLIC_bench_comp_3d.jsonl",
+  "sha256": "9e8d6a7e44abb05a50a1208c4f1ec2c979212f14e8ed8f2070d0249dc75da058",
+  "n_roots": 99,
+  "content": "the 99 BENCH_COMP_3D roots, public rows only (= sealed R8B public roster)",
+  "planner_input": "public rows only via r6.public_roots('r10comp'); the private index is read only by the evaluator AFTER plans are sealed"
+ },
+ "arms": {
+  "H3": "rank.b0 rule with the final model (R8C H3), r6.py plan",
+  "REC": "REC-ORDERED (Fig. 3A), r6.py plan, R8C config",
+  "GA": "planners.ga AUTO (Fig. 3B), anytime trajectory; the 180 s point is planners.plan unchanged",
+  "GA-MCTS": "mcts_ga.plan (planners.plan with mcts_ga.search swapped in), anytime trajectory"
+ },
+ "mcts_config": {
+  "c": 0.2,
+  "expand": "PW",
+  "seed": null
+ },
+ "mcts_config_id": "d3451a3badf2",
+ "tuning": {
+  "rule": "argmin over configs of mean_{roots, b in budgets} regret; configs within 0.01 of the best are tied -> smaller median time-to-final-incumbent (first trace time reaching the 30 s incumbent energy), then smaller c, then FULL before PW",
+  "tied": [
+   "d3451a3badf2"
+  ],
+  "configs": {
+   "30666877b9bc": {
+    "mcfg": {
+     "c": 2.0,
+     "expand": "FULL"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.5333751872117293,
+    "regret_by_budget": {
+     "5": 0.6416967634243901,
+     "10": 0.5624792654059768,
+     "20": 0.47382247814115125,
+     "30": 0.45550224187539917
+    },
+    "median_t_final_incumbent_s": 4.71645
+   },
+   "45a440860a96": {
+    "mcfg": {
+     "c": 0.7,
+     "expand": "PW"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.3162499800299499,
+    "regret_by_budget": {
+     "5": 0.4597463538846159,
+     "10": 0.3508622726520277,
+     "20": 0.2560731933685758,
+     "30": 0.1983181002145804
+    },
+    "median_t_final_incumbent_s": 8.769749999999998
+   },
+   "6a80ce374db9": {
+    "mcfg": {
+     "c": 0.2,
+     "expand": "FULL"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.2608193694156994,
+    "regret_by_budget": {
+     "5": 0.3724714351726401,
+     "10": 0.311146265721029,
+     "20": 0.18960305922765058,
+     "30": 0.17005671754147791
+    },
+    "median_t_final_incumbent_s": 10.144749999999998
+   },
+   "83cbb764a3bb": {
+    "mcfg": {
+     "c": 2.0,
+     "expand": "PW"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.4318691682712556,
+    "regret_by_budget": {
+     "5": 0.5505689827701908,
+     "10": 0.44409690484560543,
+     "20": 0.37318587049764235,
+     "30": 0.3596249149715836
+    },
+    "median_t_final_incumbent_s": 9.2502
+   },
+   "ab1637399e99": {
+    "mcfg": {
+     "c": 0.7,
+     "expand": "FULL"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.4529313769446185,
+    "regret_by_budget": {
+     "5": 0.563594735725665,
+     "10": 0.4913524085154629,
+     "20": 0.39622384040733966,
+     "30": 0.36055452313000635
+    },
+    "median_t_final_incumbent_s": 8.66985
+   },
+   "d3451a3badf2": {
+    "mcfg": {
+     "c": 0.2,
+     "expand": "PW"
+    },
+    "n_roots": 20,
+    "mean_regret": 0.17245278201944464,
+    "regret_by_budget": {
+     "5": 0.3465598909525443,
+     "10": 0.17339292759304933,
+     "20": 0.11613017314289273,
+     "30": 0.05372813638929221
+    },
+    "median_t_final_incumbent_s": 8.9115
+   }
+  }
+ },
+ "seeds": {
+  "predeclared": [
+   0,
+   1,
+   2
+  ],
+  "primary": 0,
+  "note": "GA is deterministic (one trajectory); seeds 1/2 are GA-MCTS robustness only"
+ },
+ "budgets_s": [
+  5,
+  10,
+  20,
+  30,
+  60,
+  180
+ ],
+ "horizon_s": 180,
+ "anytime_select_reserve_s": 0.5,
+ "planner_config": {
+  "file": "reports/final/r8c_config.json",
+  "3d": {
+   "spec": "R7:3d_G1_hi_base_s2",
+   "checkpoint": "3d_G1_hi_base_s2",
+   "checkpoint_sha256": "de45d683b72fcb7bcfccbf132addf355294ab99a4020897b91c1b32b92f0d1e1",
+   "calibration_T": null,
+   "selection_rule": "S0",
+   "S2_tau": null,
+   "length_bias_fraction": 0.45,
+   "admit_rule": "A1",
+   "admit_m": 0.1,
+   "admit_eta": null,
+   "prop_GA": "S1",
+   "prop_REC": "ANC64",
+   "cvae_recovery_triggered": false,
+   "cvae": "r7_task/3d/q2init_all_s1",
+   "cvae_sha256": "7c750edb22a0acc31cfab9d0429082c77582da1ea62b4d4f9e7628c42f72ec66",
+   "floor": "final clean model (H3 rule) -- R6 used production F0; B0 stays production",
+   "note": "R6 3D config unchanged except the clean R7 models (Stage D selection: G1 s2 raw, cVAE q2init_all s1)"
+  },
+  "R6_FLOOR": "final",
+  "deadline": "180 s end-to-end (floor + search + selection; 5 s selection reserve)"
+ },
+ "models_sha256": {
+  "X_3d_G1_hi_base_s2": "de45d683b72fcb7bcfccbf132addf355294ab99a4020897b91c1b32b92f0d1e1",
+  "XY_base_D_s2": "2b30ece5cb20cb4180976ed031fda1a487afd23ff951c35079aaf8f853ff367c",
+  "cVAE_q2init_all_s1": "7c750edb22a0acc31cfab9d0429082c77582da1ea62b4d4f9e7628c42f72ec66"
+ },
+ "bundle": {
+  "FIG3_BUNDLE": "/home/user1/mcts_poc/bundle",
+  "files_sha256": {
+   "MANIFEST.json": "147645eeb96a7e5e00584c9b5059e1917e5758a293bc3cc23dfba8d737622420"
+  }
+ },
+ "code_sha256": {
+  "fig3_retarget/kgt3/mcts_poc/mcts_ga.py": "88c91f38cc7587c00f2313d89c90992287f6b943399b1622147fec44fdd37766",
+  "fig3_retarget/kgt3/mcts_poc/anytime.py": "72a1d9f8e1dfe252a4c00a2672eb29556ea818af68cb29c5b4b93d3fa054a76e",
+  "fig3_retarget/kgt3/mcts_poc/evaljobs.py": "ce23b0740aeb0b54d31ff975b29e75592959bb7bfa5a8630d85a4a1b8d7347fd",
+  "fig3_retarget/kgt3/mcts_poc/analyze.py": "da3232ba0080a4e4bf3a647a708aef081c40c8905326afaeaef001edb601b228",
+  "fig3_retarget/kgt3/planners.py": "6f27b62cfbb3ebedaa3a71572e51c2fe104cd32c1819c5805ba00481f9813aea",
+  "fig3_retarget/kgt3/compose.py": "6e4d1edf5a8083cf4031d38a94ae29349ea19add67b53c383dce477e6f565c72",
+  "fig3_retarget/kgt3/r6.py": "95e4e72ba243e4b24c50df2853e0cba9916a3628b38c86d50a188ab331431640",
+  "fig3_retarget/kgt3/r53.py": "e84a4057df9fe9033318519ef1720a8f8f3b3460d53daea459cb7c629ed29251",
+  "fig3_retarget/kgt3/learn.py": "cbac864fc45703f4c1a4aee64fa34a3b0960c42c802b5cec1cab2bbe18fbbebb",
+  "fig3_retarget/recursive.py": "e90f6640475353ffa73f6eb62b6559bc9b618df4a9fc4733f3c49b07c4796e93",
+  "fig3_retarget/rank.py": "422d512653f256a4ab0ed97fe5755a0cd1db45a0f966c843e81b65d918d262cf",
+  "fig3_retarget/models.py": "f78c6f7d438ec3e22a219b0fb352fe3904f52fa30812b83058bebbb33158aa18",
+  "fig3_retarget/views.py": "13b305c60628375621e9131451e7871d40b15f376879d23afa3d3e9012b35630",
+  "construct.py": "a385eb070dde75893791c01d322ea86d9022db4864f88d233dadad9848b11517",
+  "fig3_retarget/physical3d.py": "91597b8da9be2ddfa1c687f1b3911c040ef2fdf74e77e1b59aa2044bf2a84524",
+  "fig3_retarget/kgt3/reports/final/r8c_config.json": "f5c5c80c1355fd9a8e123c4d689ed8508f72791b9dfb578bda637800d2d1283c"
+ },
+ "verification": {
+  "contract": "unchanged fig3_retarget/physical3d.py work: X_CHUNKED + endpoint Y + continuous replay (R8C contract), W workers, 4, cap 5000, 150.0 s",
+  "dedup": "exact (root, ordered object names, chunk bounds) across methods / budgets / seeds -> one job",
+  "reuse": "sealed R8C records naren_workspace/fig3/final/{r8c,r8c_ctrl}/{jobs,phys}_r8b* when root, ordered names, bounds AND scene path match (r6.archive_r10)",
+  "success": "X == 1 and Y == 1 and replay == 1; unresolved = not verified (never certified failure)"
+ },
+ "analysis": {
+  "primary": "verified success, GA-MCTS seed 0 vs GA, at EACH predeclared budget (5/10/20/30/60/180 s), exact two-sided sign test, Holm over the six budgets; 95% CI by family bootstrap (2,000 resamples, seed 0; family = private r10_family/r10_template if present else root)",
+  "secondary": [
+   "learned energy of the selected plan and regret vs per-root best",
+   "time to first / final incumbent",
+   "long (4-5) repair success",
+   "seed robustness (seeds 1, 2)",
+   "H3 / REC reference rows",
+   "deadline overruns",
+   "normalized area under the success-vs-log-budget curve"
+  ],
+  "no_retrospective_budget_choice": true
+ },
+ "seeds_run": "seed 0 (primary); seeds 1/2 only if the Blackwell budget allows (decided before any BENCH_COMP outcome is seen: resource-based only)",
+ "H3_REC_reference": "sealed R8C (R9) records, not re-planned (gvlab2 timings, labelled as such)",
+ "host": {
+  "planning": "Blackwell (RTX PRO 5000, 24 CPUs; shared): CPUs 12-19, 4 shards x 2 CPUs, one GPU, GA and GA-MCTS interleaved per root (order alternates by sha256(root)), host load logged",
+  "verification": "Blackwell venv_phys (MuJoCo 3.16.0, numpy 2.2.6 = gvlab2 env3d), teacher code/src copied sha-verified from gvlab2"
+ },
+ "compute_expectation": "same host / GPU / shard count for both arms; timing comparisons valid within this run only (never against gvlab2 numbers except labelled)"
+}
