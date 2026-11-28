@@ -47,8 +47,8 @@ prof_plan)   gpu_ok   # GA-MCTS + REC-A1 at H = 5, 8, 12 on 4 DEV roots (45 s ho
              i=0; for H in 5 8 12; do c=$((12+i)); i=$((i+1))
              acct prof_plan_H$H 1 taskset -c $c $PYG pilot.py plan $DEVR $CFG $O/prof/plan_H$H.jsonl --arms GA-MCTS,REC-A1 --H $H --horizon 45 --roots $DEV --tag prof_H$H > $O/prof/plan_H$H.log 2>&1 & done; wait ;;
 plan)        gpu_ok   # MAIN PILOT: 36 public roots x {REC-A1, REC-PERM, GA-MCTS}, H_max 12, 300 s, full traces, 4 shards
-             for i in 0 1 2 3; do acct plan_$i 1 taskset -c $((12+i)) $PYG pilot.py plan $ROS $CFG $O/pilot/trace_$i.jsonl --H 12 --horizon 300 --shard $i/4 --audit-open $O/pilot/OPEN_AUDIT_$i.json > $O/pilot/plan_$i.log 2>&1 & done; wait ;;
-beamval)     gpu_ok; acct beamval 1 taskset -c ${2:-14} $PYG beamval.py run $ROS $CFG $O/prof/beamval.jsonl $O/pilot/trace_*.jsonl --per-root 30 --mmax 8 > $O/prof/beamval.log 2>&1 ;;
+             for i in 0 1 2 3; do acct plan_$i 1 taskset -c $((12+i)) $PYG pilot.py plan $ROS $CFG $O/pilot/trace_$i.jsonl --H 12 --horizon 300 --mexact ${MEXACT:-8} --shard $i/4 --audit-open $O/pilot/OPEN_AUDIT_$i.json > $O/pilot/plan_$i.log 2>&1 & done; wait ;;
+beamval)     gpu_ok; acct beamval 1 taskset -c ${2:-14} $PYG beamval.py run $ROS $CFG $O/prof/beamval.jsonl $O/prof/beamcmp_m6.jsonl --per-root 40 --mmax 8 > $O/prof/beamval.log 2>&1 ;;
 beamcmp)     gpu_ok   # ONLINE beam-vs-exact: GA-MCTS H = 8, m_exact 8 (exact everywhere) vs 6 (beam for m = 7, 8), 6 DEV roots, 120 s, same lane type
              D8=$($PYG -c "import json,hashlib; ids=[json.loads(l)['root_id'] for l in open('$DEVR')]; print(','.join(sorted(ids, key=lambda r: hashlib.sha256(('R11-BCMP|'+r).encode()).hexdigest())[:6]))")
              acct beamcmp_m8 1 taskset -c 12 $PYG pilot.py plan $DEVR $CFG $O/prof/beamcmp_m8.jsonl --arms GA-MCTS --H 8 --horizon 120 --mexact 8 --roots $D8 --tag beamcmp_m8 > $O/prof/beamcmp_m8.log 2>&1 &

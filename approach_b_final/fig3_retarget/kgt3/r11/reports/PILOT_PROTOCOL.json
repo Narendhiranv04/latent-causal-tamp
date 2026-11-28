@@ -96,6 +96,17 @@
     "beamval.py": "491d24fa155202aea9da6c6a36e6bd1fd9d67805ad9d66c5a01f6d9c8d0091db",
     "bw.sh": "ca5f4bffbbf3a5e654debdf284ea8568b12039e2aec21d3a364f5808723a894e"
    }
+  },
+  {
+   "utc": "2026-11-28T20:36:52Z",
+   "before_any_pilot_outcome": true,
+   "change": "main pilot uses m_exact = 8 (exact grouped DP for every assignment of size <= 8; beam only for m >= 9). Reason: model-only DP profile on DEV (prof/dp.jsonl) showed the declared beam (8, top 5) is lossy where exact is still cheap: m=6 max energy regret 0.50 nats (partition recovered 5/8), m=7 up to 0.35 (1/4), while exact m=7 costs 0.8 s / 5,152 reads vs beam 0.29 s. Two launches were aborted after < 1 min each (first with m_exact 6; second killed by operator error while this amendment was being written); their partial records are archived under out/aborted/, never sealed, never verified, no outcome examined.",
+   "beam_validation": "online bw.sh beamcmp (H 8, m_exact 8 vs 6, 6 DEV roots, 120 s) + offline beamval.py re-scoring of beam-evaluated sets from the beamcmp m_exact 6 traces",
+   "code_sha256": {
+    "bw.sh": "00906323cd29a3fb04d59e8d78a7032bd510792e4d4477b557679e21abb0a56b",
+    "pilot.py": "89129854a8c9b8a97fb8835ed683165468990e741a3cecfa25e2df0f75a72276",
+    "analyze.py": "87ab06202a1038fc1ba6846c9719a5cbbb86fa5eba982665a66f7140251670c2"
+   }
   }
  ]
 }

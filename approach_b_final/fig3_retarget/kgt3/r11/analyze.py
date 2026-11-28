@@ -119,7 +119,6 @@ def pilot(d, private, out, resources=None):
                                     for r in V) for p in tp}
         trans = collections.Counter()
         for r in V:                                                           # consecutive time checkpoints along ONE trajectory
-            seq = [s for pt, *_ , s in [(x[0], x[3]) for x in V[r]] if False]
             st = [next(s for pt, _, _, s in V[r] if pt == p) for p in tp]
             for a_, b_ in zip(st, st[1:]):
                 trans[(cls(a_), cls(b_))] += 1
@@ -132,6 +131,14 @@ def pilot(d, private, out, resources=None):
         A["now_vs_final"] = {}
         for p in tp[:-1]:
             A["now_vs_final"][p] = {f"{a}->{b}": rescue_harm[(p, a, b)] for a in ("S", "F", "U", "N") for b in ("S", "F", "U", "N") if rescue_harm[(p, a, b)]}
+        if arm.startswith("REC"):                                              # REC continuation over seeds (prefix of the seed loop)
+            sv = collections.Counter()
+            for r in V:
+                fin = cls(next(s for pt, _, _, s in V[r] if pt == "final"))
+                for pt, _, _, s in V[r]:
+                    if pt.startswith("seed"):
+                        sv[(int(pt[4:]), cls(s), fin)] += 1
+            A["seed_prefix_vs_final"] = {f"seed{i}:{a}->{b}": n for (i, a, b), n in sorted(sv.items())}
         A["verified_len_success"] = dict(sorted(collections.Counter(m for r in V for pt, _, m, s in V[r] if pt == "final" and s == "SUCCESS").items()))
         res["arms"][arm] = A
     # verification cost
