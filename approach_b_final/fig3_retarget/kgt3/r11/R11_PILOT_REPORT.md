@@ -209,9 +209,10 @@ Branch `naren/r11-adaptive-termination`. Host: Blackwell only (see `R11_PREFLIGH
 - Local jobs: Y0 6.9 CPU-s, group X + Y_C 17.6 CPU-s; 15.4 jobs per REC-traced root.
 - **Disk:** trace 0.27 MB per short root and 1.44 MB per long root (3 arms); 36 MB raw / 7 MB gzipped for the pilot.
 
-**Resources used by the pilot** (`reports/pilot/ledger/resources.jsonl` + per-job CPU):
+**Resources used by the pilot** (`RESOURCE_LEDGER.jsonl`, consolidated from the acct ledger + per-job physics CPU + generation ledger):
 - **GPU-process-h: 2.46 of 6.**
-- **CPU-core-h: about 16–20 of 40.** This is planning 2.46 + checkpoint verification 1.87 + local verification 1.97 + about 0.3 lost in-flight, plus the generation run's 4 workers × wall, which is ≤ 14 CPU-h by its hard stop and about 9–10 at drain. The exact final generation CPU will be in `~/r11/gen/genR/ledger.jsonl` once it drains.
+- **CPU-core-h: ≤ 20.3 of 40 (upper bound).** This is planning / tests / profiling 2.46 + physics 4.17 (incl. about 0.3 lost in-flight) + generation 5.63 at the 21:55Z snapshot + ≤ 8 for the 4 attempts still draining (hard stop 23:42Z).
+- Hosts: Blackwell only; gvlab not used; gvlab2 read-only copies; laptop tests / analysis.
 
 ## 7. Generation cost (directive 3)
 
