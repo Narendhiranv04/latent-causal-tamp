@@ -239,8 +239,9 @@ def jobs(d, private, cap=5000, local_per_root=6):
             base = {"root_id": rid, "arm": c["arm"], "point": p["point"], "seq": p["seq"], "partition": p["partition"], "decision": p["decision"], "m": p["m"]}
             if p["decision"] != "REPAIR" or not p["seq"]:
                 sel.append({**base, "status": "NO_REPAIR"}); continue
-            if len(p["seq"]) > 6:                                          # teacher contract: bd_core.MAX_ACTIONS = 7 (<= 6 relocations + target)
-                sel.append({**base, "status": "UNVERIFIABLE_CONTRACT_GT6"}); continue
+            lim = 12 if os.environ.get("R11_EXT") == "1" else 6               # R11_EXT=1: separate R11 evaluator extension (phys_ext.py, <= 12 relocations)
+            if len(p["seq"]) > lim:                                        # historical contract: bd_core.MAX_ACTIONS = 7 (<= 6 relocations + target)
+                sel.append({**base, "status": f"UNVERIFIABLE_CONTRACT_GT{lim}"}); continue
             ids = _ids(r, d)
             b = r6.bounds(p["partition"])
             k = (rid, J24.nk(J24.names("3d", ids, p["seq"])), J24.nk(b))
