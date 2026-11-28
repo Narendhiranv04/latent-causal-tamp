@@ -1,0 +1,85 @@
+{
+ "label": "R11 bounded pilot protocol (written before any R11 planning / outcome; budget-only reference policies, no adaptive stop)",
+ "written_utc": "2026-11-28T20:06:58Z",
+ "ceilings": {
+  "cpu_core_h": 40,
+  "gpu_process_h": 6,
+  "hosts": "Blackwell only (gvlab GPUs fully used by another user, / 92%, /scratch 100%; gvlab2 reserved for R10; laptop 4 GB free disk)"
+ },
+ "roster": {
+  "file": "~/r11/inputs/PUBLIC_pilot.jsonl",
+  "sha256": "4baa795b064c9a1923030ec16458f4f81c24dcf799d5b545b92afe51882a71eb",
+  "n": 36,
+  "content": "20 exposed DEV composition roots (DEV_EXPOSED, L_ref 4/5 witness) + 16 VAL roots of the STOP_DEV template bucket (4 per K_legacy 0/1/2/3; NONE unavailable: no canonical root file on the mirror)",
+  "selection": "reports/PILOT_VAL_SELECTION.json (sha256 order, availability filter only)",
+  "order": "sha256('R11-ROSTER|'+root_id)"
+ },
+ "models": {
+  "label": "R10 frozen clean 3D models (R10_MODEL_FREEZE.json)",
+  "x": "d601b07de6aba9f1ad8a27bf87d7b159f30e13840b4c2f9e549a626beb23c4a6",
+  "base": "d9f482ef2921a8eef0851f261f76953312aa466bd5843ea52a376d9af93a5059",
+  "cvae": "4ea33f79fde1b7c4170e2b00004975c2fe2bc4d7008c0ef8ee58fe192da72469",
+  "scalers": "b08ee372eb570c093abe7750928179d21665b9aaaf25e60c27cb1fed1b8982e5",
+  "config": "reports/r10/comp_configs/main.json"
+ },
+ "arms": {
+  "REC-A1": "REC-ORDERED, A1 m=0.10, ANC64, R10 config (reference)",
+  "REC-PERM": "REC-ORDERED with permissive diagnostic (no delta gate + one near-zero/negative-delta group per repair call)",
+  "GA-MCTS": "mcts_ga c=0.2 PW seed 0 (MCTS_PROTOCOL_FREEZE d3451a3badf2)"
+ },
+ "H_max": 12,
+ "H_eff": "min(H_max, eligible movers, vacant legal non-goal cells)",
+ "horizon_s": 300,
+ "dp": {
+  "m_exact": 6,
+  "beam": 8,
+  "top": 5,
+  "note": "exact grouped DP for m<=6, declared BEAM_DP above"
+ },
+ "checkpoints": {
+  "times_s": [
+   1,
+   2,
+   5,
+   10,
+   20,
+   30,
+   60,
+   120,
+   180,
+   300
+  ],
+  "mcts_evals": [
+   16,
+   64,
+   256,
+   1024,
+   4096
+  ],
+  "rec": "every seed prefix",
+  "incumbent_changes": "all distinct, at most 24 per (root, arm), even subsample",
+  "final": true
+ },
+ "verification": {
+  "contract": "unchanged physical3d.py work (X_CHUNKED + endpoint Y + continuous replay); exact (root, ordered names, bounds) dedup; sealed before any job",
+  "teacher_limit": "bd_core.MAX_ACTIONS = 7 -> plans with > 6 relocations are UNVERIFIABLE_CONTRACT_GT6 (reported separately; never success or failure)",
+  "local": "per root <= 6 REC temporary tasks: Y0 (Y_TARGET at the pre-action scene) + X_CHUNKED(group)+Y_C for the top admitted and top rejected group"
+ },
+ "analysis": "descriptive only (exploratory, exposed/development roots): rates, costs, incumbent/physical trajectories, local transitions; no policy is selected or frozen from the pilot",
+ "code_sha256": {
+  "trace.py": "195862de566d44baa425f366d1b5b43dd5b24e20b7ab3586dfc7a065b5f2dcd8",
+  "hcap.py": "9160db23711453d4541f49752d0a4e3b9c400254022ce99555ad43088d5a0029",
+  "pilot.py": "cf400a08873476e6b04a8054dc7a91414a1d2761dc24b87e0d00bc0aed330edd",
+  "profile_h.py": "041bd58dc401761c8eefdac7bd0d6ece2de93d96d51aae39c98eb64ad8a66122",
+  "split_audit.py": "094a74695fffd9830b4f86fdb1287352ef04796f84b05ce527ab5ca553424bd1",
+  "bw.sh": "5349caf07de5fc5efa9d4c238cec9c0c27a7db549723be6956401f5e0b278b82",
+  "../planners.py": "6f27b62cfbb3ebedaa3a71572e51c2fe104cd32c1819c5805ba00481f9813aea",
+  "../compose.py": "6e4d1edf5a8083cf4031d38a94ae29349ea19add67b53c383dce477e6f565c72",
+  "../../recursive.py": "e90f6640475353ffa73f6eb62b6559bc9b618df4a9fc4733f3c49b07c4796e93",
+  "../mcts_poc/mcts_ga.py": "88c91f38cc7587c00f2313d89c90992287f6b943399b1622147fec44fdd37766",
+  "../mcts_poc/anytime.py": "72a1d9f8e1dfe252a4c00a2672eb29556ea818af68cb29c5b4b93d3fa054a76e",
+  "../r6.py": "95e4e72ba243e4b24c50df2853e0cba9916a3628b38c86d50a188ab331431640",
+  "../r53.py": "e84a4057df9fe9033318519ef1720a8f8f3b3460d53daea459cb7c629ed29251",
+  "../../physical3d.py": "91597b8da9be2ddfa1c687f1b3911c040ef2fdf74e77e1b59aa2044bf2a84524"
+ }
+}
