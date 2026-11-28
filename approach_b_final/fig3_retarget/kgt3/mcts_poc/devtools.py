@@ -34,6 +34,24 @@ def prep(out):
     print(len(rows), sha(f))
 
 
+def prep_roster(roster, out):
+    """Blackwell variant: public rows of the 20 exposed DEV roots straight from the R2.3 3D roster file (= the rows r53.panel('3d') returns;
+    no oracle / witness / cohort file is read)."""
+    import r6
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for l in open(roster):
+        r = json.loads(l)
+        x = {"root_id": r["root_id"], "domain": "3d", "inputs": r["inputs"]}
+        assert set(x["inputs"]) <= r6.INPUT_KEYS, (r["root_id"], sorted(set(x["inputs"]) - r6.INPUT_KEYS))
+        rows.append(x)
+    rows.sort(key=lambda r: r["root_id"])
+    f = out / "PUBLIC_dev_3d.jsonl"
+    f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (out / "DEV_SEAL.json").write_text(json.dumps({"public": sha(f), "n": len(rows), "source": str(roster) + " (public fields only)"}, indent=1))
+    print(len(rows), sha(f))
+
+
 def parity(any_path, ref_path, out):
     A = {r["root_id"]: r for r in (json.loads(l) for l in open(any_path)) if r["arm"] == "GA"}
     R = {r["root_id"]: r["arms"]["GA"] for r in (json.loads(l) for l in open(ref_path))}
@@ -82,4 +100,4 @@ def tests(out):
 
 
 if __name__ == "__main__":
-    {"prep": lambda: prep(sys.argv[2]), "parity": lambda: parity(*sys.argv[2:5]), "tests": lambda: tests(sys.argv[2]), "isolation": lambda: isolation(*sys.argv[2:])}[sys.argv[1]]()
+    {"prep": lambda: prep(sys.argv[2]), "prep_roster": lambda: prep_roster(sys.argv[2], sys.argv[3]), "parity": lambda: parity(*sys.argv[2:5]), "tests": lambda: tests(sys.argv[2]), "isolation": lambda: isolation(*sys.argv[2:])}[sys.argv[1]]()

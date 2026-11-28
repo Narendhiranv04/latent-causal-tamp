@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BENCH_COMP evaluation bookkeeping (gvlab2).  Planner outputs are merged and sealed from PUBLIC data only; the private index is read only by
 `jobs` (evaluator), after the seal exists.
-    $PYG evaljobs.py merge EVAL_DIR      -> EVAL_DIR/PLANS_EVAL.jsonl + .SEAL  (H3 / REC from r6 plans; GA@b, GA-MCTS-s{0,1,2}@b from anytime parts)
+    $PYG evaljobs.py merge EVAL_DIR      -> EVAL_DIR/PLANS_EVAL.jsonl + .SEAL  (GA@b, GA-MCTS-s{seeds}@b from anytime parts; H3 / REC = sealed R8C records, not re-planned)
     $PY3D evaljobs.py jobs EVAL_DIR      -> jobs_eval.json (+ SEAL), selection_eval.json (+ SEAL): exact (root, ordered names, bounds) dedup across
                                             methods / budgets / seeds; reuse of sealed R8C records (r6.archive_r10, env R10_ARCHIVE_DIRS) when the
                                             scene path also matches.  env R10_PRIVATE (evaluator only), R10_PUBLIC."""
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 KG = HERE.parent
 sys.path[:0] = [str(HERE), str(KG), str(KG.parent), str(KG.parent.parent)]
 BUDGETS = (5, 10, 20, 30, 60, 180)
-SEEDS = (0, 1, 2)
+SEEDS = tuple(int(x) for x in os.environ.get("MCTS_SEEDS", "0").split(","))   # seeds 1/2 only if resources allow
 
 
 def jl(p):
@@ -26,7 +26,7 @@ def sha(p):
 
 
 def methods():
-    return ["H3", "REC"] + [f"GA@{b}" for b in BUDGETS] + [f"GA-MCTS-s{s}@{b}" for s in SEEDS for b in BUDGETS]
+    return [f"GA@{b}" for b in BUDGETS] + [f"GA-MCTS-s{s}@{b}" for s in SEEDS for b in BUDGETS]
 
 
 def merge(ev):
@@ -34,7 +34,6 @@ def merge(ev):
     import r6
     os.environ.setdefault("R10_PUBLIC", "/home/projects/long-horizon/naren_workspace/r10/comp/PUBLIC_bench_comp_3d.jsonl")
     order = [rid for rid, _ in r6.public_roots("r10comp")]
-    P = {r["root_id"]: r for r in jl(ev / "r6" / "plans_r10comp.jsonl")}
     A = collections.defaultdict(dict)
     for f in sorted(ev.glob("any_s*.part*.jsonl")):
         for r in jl(f):
@@ -45,11 +44,6 @@ def merge(ev):
     out, miss = [], []
     for rid in order:
         m = {}
-        for arm, lab in (("H3", "H3"), ("REC-ORDERED", "REC")):
-            p = (P.get(rid) or {}).get("arms", {}).get(arm)
-            if p is None:
-                miss.append((rid, lab)); continue
-            m[lab] = {"decision": p["decision"], "seq": p["seq"], "partition": p["partition"], "E": p.get("E"), "wall_s": p.get("wall_s")}
         for lab in ["GA"] + [f"GA-MCTS-s{s}" for s in SEEDS]:
             t = A[rid].get(lab)
             if t is None:
@@ -97,6 +91,13 @@ def jobs(ev):
     jf, sf = ev / "jobs_eval.json", ev / "selection_eval.json"
     jf.write_text(json.dumps(jb, indent=1)); sf.write_text(json.dumps(sel, indent=1))
     (ev / "jobs_eval.json.SEAL").write_text(sha(jf)); (ev / "selection_eval.json.SEAL").write_text(sha(sf))
+    pm = os.environ.get("R10_PATH_MAP")                                    # execution host copy of the scene files (sha-verified copies)
+    if pm:
+        old, new = pm.split("=", 1)
+        ex = [{**j, "path": j["path"].replace(old, new, 1)} for j in jb]
+        for j in ex:
+            assert Path(j["path"]).exists(), j["path"]
+        (ev / "jobs_exec.json").write_text(json.dumps(ex, indent=1))
     print(json.dumps({"queued": len(jb), "reused": sum(s["status"] == "REUSED" for s in sel), "same_as": sum(s["status"] == "SAME_AS" for s in sel),
                       "no_repair": sum(s["status"] == "NO_REPAIR" for s in sel), "est_cpu_h": round(len(jb) * 4.8 / 449, 2)}))
 

@@ -11,8 +11,8 @@ HERE = Path(__file__).resolve().parent
 KG = HERE.parent
 CODE = KG.parent.parent                                                   # approach_b_final
 NW = Path("/home/projects/long-horizon/naren_workspace")
-R7 = NW / "fig3/final/r7/runs"
-ROSTER = NW / "r10/comp/PUBLIC_bench_comp_3d.jsonl"
+R7 = Path(os.environ.get("R7_ROOT", NW / "fig3/final/r7/runs"))                 # Blackwell: ~/mcts_poc/models (sha-verified copies of gvlab2 runs)
+ROSTER = Path(os.environ.get("MCTS_ROSTER", NW / "r10/comp/PUBLIC_bench_comp_3d.jsonl"))
 ROSTER_SHA = "9e8d6a7e44abb05a50a1208c4f1ec2c979212f14e8ed8f2070d0249dc75da058"
 CODE_FILES = ["fig3_retarget/kgt3/mcts_poc/mcts_ga.py", "fig3_retarget/kgt3/mcts_poc/anytime.py", "fig3_retarget/kgt3/mcts_poc/evaljobs.py",
               "fig3_retarget/kgt3/mcts_poc/analyze.py", "fig3_retarget/kgt3/planners.py", "fig3_retarget/kgt3/compose.py", "fig3_retarget/kgt3/r6.py",
@@ -54,7 +54,11 @@ def write(tuning, out):
                        "secondary": ["learned energy of the selected plan and regret vs per-root best", "time to first / final incumbent", "long (4-5) repair success",
                                      "seed robustness (seeds 1, 2)", "H3 / REC reference rows", "deadline overruns", "normalized area under the success-vs-log-budget curve"],
                        "no_retrospective_budget_choice": True},
-          "compute_expectation": "exclusive GPU window (CUDA 0), 4 shards x 2 CPUs; timing claims valid only under that window"}
+          "seeds_run": "seed 0 (primary); seeds 1/2 only if the Blackwell budget allows (decided before any BENCH_COMP outcome is seen: resource-based only)",
+          "H3_REC_reference": "sealed R8C (R9) records, not re-planned (gvlab2 timings, labelled as such)",
+          "host": {"planning": "Blackwell (RTX PRO 5000, 24 CPUs; shared): CPUs 12-19, 4 shards x 2 CPUs, one GPU, GA and GA-MCTS interleaved per root (order alternates by sha256(root)), host load logged",
+                   "verification": "Blackwell venv_phys (MuJoCo 3.16.0, numpy 2.2.6 = gvlab2 env3d), teacher code/src copied sha-verified from gvlab2"},
+          "compute_expectation": "same host / GPU / shard count for both arms; timing comparisons valid within this run only (never against gvlab2 numbers except labelled)"}
     Path(out).write_text(json.dumps(fr, indent=1, default=str))
     print(json.dumps({k: fr[k] for k in ("mcts_config", "mcts_config_id", "seeds", "budgets_s")}, indent=1))
 
