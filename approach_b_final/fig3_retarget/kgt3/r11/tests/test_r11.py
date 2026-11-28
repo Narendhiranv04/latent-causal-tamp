@@ -209,3 +209,30 @@ def test_pwfix_unsticks_progressive_widening(patched):
     with pwfix.install(False):
         assert not S.can_expand(n)
     assert MG.Search.can_expand.__name__ == "can_expand" and not S.can_expand(n)
+
+
+def _exhaust(D, H, fix, expand="PW", batch=5):
+    import pwfix
+    fz = FakeFz(D)
+    with pwfix.install(fix):
+        S = MG.Search(fz, row(D), {**PL.CFG, "wall_s": 20, "H": {"3d": H}, "mcts": {**MG.MCFG, "expand": expand, "c": 0.2, "batch": batch, "pw_k": 1.0, "pw_alpha": 0.3}}, {"cands": [], "info": {}})
+        try:
+            S.run()
+        except TimeoutError:
+            pass
+    return S
+
+
+def test_pwfix_exhausted_children_and_unfinished_branches(patched):
+    D = {o: [10 + o, 30 + o] for o in range(6)}
+    S = _exhaust(D, 4, True)
+    import construct as CO
+    total = sum(1 for k in range(1, 5) for _ in CO.assignments({o: v for o, v in D.items()}, k))
+    assert S.root.done and len(S.evals) == total                         # every legal set evaluated, no unfinished branch left
+
+
+def test_pwfix_productive_progression(patched):
+    import time
+    D = {o: [10 + o, 30 + o] for o in range(6)}
+    t = time.perf_counter(); S = _exhaust(D, 4, True)
+    assert time.perf_counter() - t < 15 and S.iters >= len(S.evals) / S.m["batch"] * 0.5   # no idle select() spin until the deadline
