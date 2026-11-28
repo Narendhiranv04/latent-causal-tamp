@@ -1,0 +1,1179 @@
+{
+ "label": "R11 PILOT -- EXPLORATORY (exposed DEV + STOP_DEV VAL roots; no policy selected)",
+ "n_roots": 36,
+ "arms": {
+  "GA-MCTS": {
+   "n": 36,
+   "decisions": {
+    "REPAIR": 32,
+    "NOOP": 4
+   },
+   "returned_len": {
+    "0": 4,
+    "1": 1,
+    "2": 6,
+    "3": 2,
+    "4": 12,
+    "5": 8,
+    "6": 2,
+    "7": 1
+   },
+   "H_eff": {
+    "0": 2,
+    "2": 4,
+    "3": 3,
+    "4": 9,
+    "5": 7,
+    "6": 5,
+    "7": 5,
+    "8": 1
+   },
+   "wall_s": {
+    "n": 36,
+    "mean": 117.85,
+    "median": 24.116,
+    "p90": 295.014,
+    "max": 295.025
+   },
+   "cpu_s": {
+    "n": 36,
+    "mean": 117.858,
+    "median": 24.12,
+    "p90": 295.04,
+    "max": 295.06
+   },
+   "gpu_peak_mb": {
+    "n": 36,
+    "mean": 125.619,
+    "median": 101.1,
+    "p90": 230.8,
+    "max": 270.6
+   },
+   "record_kb": {
+    "n": 36,
+    "mean": 515.668,
+    "median": 214.775390625,
+    "p90": 1173.1533203125,
+    "max": 1334.7509765625
+   },
+   "budget_stop": 11,
+   "exhausted": 25,
+   "stops": {
+    "TimeoutError:hard deadline": 11,
+    "None": 25
+   },
+   "recon_final_ok": 36,
+   "x_unique": {
+    "n": 36,
+    "mean": 89357.806,
+    "median": 13782,
+    "p90": 265372,
+    "max": 331273
+   },
+   "n_incumbent_changes": {
+    "n": 36,
+    "mean": 4.806,
+    "median": 4,
+    "p90": 11,
+    "max": 20
+   },
+   "t_last_incumbent_change_s": {
+    "n": 34,
+    "mean": 35.394,
+    "median": 5.7298,
+    "p90": 109.697,
+    "max": 288.5989
+   },
+   "n_evals": {
+    "n": 36,
+    "mean": 1222.806,
+    "median": 549,
+    "p90": 2795,
+    "max": 3402
+   },
+   "evals_by_size": {
+    "1": 644,
+    "2": 4185,
+    "3": 11617,
+    "4": 14002,
+    "5": 9772,
+    "6": 3502,
+    "7": 298
+   },
+   "eval_dp_kind": {
+    "short_p11": 16446,
+    "EXACT": 27574
+   },
+   "final_outcomes": {
+    "CERTIFIED_INFEASIBLE": 2,
+    "BUDGET_NO_PLAN": 4,
+    "SUCCESS": 23,
+    "Y_CERTIFIED_INFEASIBLE": 1,
+    "NO_REPAIR": 4,
+    "UNVERIFIABLE_CONTRACT_GT6": 1,
+    "Y_BUDGET_NO_PLAN": 1
+   },
+   "final_success": 23,
+   "final_success_by_stratum": {
+    "DEV_L4": [
+     5,
+     10
+    ],
+    "DEV_L5": [
+     6,
+     10
+    ],
+    "VAL_K2": [
+     4,
+     4
+    ],
+    "VAL_K3": [
+     4,
+     4
+    ],
+    "VAL_K1": [
+     4,
+     4
+    ],
+    "VAL_K0": [
+     0,
+     4
+    ]
+   },
+   "success_at_time": {
+    "t1": 21,
+    "t2": 23,
+    "t5": 23,
+    "t10": 19,
+    "t20": 22,
+    "t30": 21,
+    "t60": 22,
+    "t120": 23,
+    "t180": 23,
+    "t300": 23,
+    "final": 23
+   },
+   "unknown_at_time": {
+    "t1": 0,
+    "t2": 0,
+    "t5": 0,
+    "t10": 0,
+    "t20": 0,
+    "t30": 0,
+    "t60": 1,
+    "t120": 1,
+    "t180": 1,
+    "t300": 1,
+    "final": 1
+   },
+   "time_transitions": {
+    "F->F": 88,
+    "F->S": 7,
+    "F->U": 1,
+    "N->N": 40,
+    "S->F": 5,
+    "S->S": 215,
+    "U->U": 4
+   },
+   "now_vs_final": {
+    "t1": {
+     "S->S": 19,
+     "S->F": 2,
+     "F->S": 4,
+     "F->F": 6,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t2": {
+     "S->S": 21,
+     "S->F": 2,
+     "F->S": 2,
+     "F->F": 6,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t5": {
+     "S->S": 21,
+     "S->F": 2,
+     "F->S": 2,
+     "F->F": 6,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t10": {
+     "S->S": 19,
+     "F->S": 4,
+     "F->F": 8,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t20": {
+     "S->S": 21,
+     "S->F": 1,
+     "F->S": 2,
+     "F->F": 7,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t30": {
+     "S->S": 21,
+     "F->S": 2,
+     "F->F": 8,
+     "F->U": 1,
+     "N->N": 4
+    },
+    "t60": {
+     "S->S": 22,
+     "F->S": 1,
+     "F->F": 8,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t120": {
+     "S->S": 23,
+     "F->F": 8,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t180": {
+     "S->S": 23,
+     "F->F": 8,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t300": {
+     "S->S": 23,
+     "F->F": 8,
+     "U->U": 1,
+     "N->N": 4
+    }
+   },
+   "verified_len_success": {
+    "1": 1,
+    "2": 6,
+    "3": 2,
+    "4": 8,
+    "5": 6
+   }
+  },
+  "REC-A1": {
+   "n": 36,
+   "decisions": {
+    "REPAIR": 32,
+    "NOOP": 4
+   },
+   "returned_len": {
+    "0": 4,
+    "1": 1,
+    "2": 6,
+    "3": 8,
+    "4": 7,
+    "5": 7,
+    "6": 2,
+    "7": 1
+   },
+   "H_eff": {
+    "0": 2,
+    "2": 4,
+    "3": 3,
+    "4": 9,
+    "5": 7,
+    "6": 5,
+    "7": 5,
+    "8": 1
+   },
+   "wall_s": {
+    "n": 36,
+    "mean": 5.003,
+    "median": 1.843,
+    "p90": 12.519,
+    "max": 28.721
+   },
+   "cpu_s": {
+    "n": 36,
+    "mean": 5.003,
+    "median": 1.84,
+    "p90": 12.52,
+    "max": 28.72
+   },
+   "gpu_peak_mb": {
+    "n": 36,
+    "mean": 139.247,
+    "median": 123.6,
+    "p90": 231.2,
+    "max": 270.8
+   },
+   "record_kb": {
+    "n": 36,
+    "mean": 182.553,
+    "median": 110.3818359375,
+    "p90": 389.240234375,
+    "max": 434.0029296875
+   },
+   "budget_stop": 0,
+   "exhausted": 0,
+   "stops": {
+    "None": 36
+   },
+   "recon_final_ok": 36,
+   "x_unique": {
+    "n": 36,
+    "mean": 64045.056,
+    "median": 17893,
+    "p90": 173266,
+    "max": 423958
+   },
+   "n_incumbent_changes": {
+    "n": 36,
+    "mean": 2.444,
+    "median": 2,
+    "p90": 5,
+    "max": 7
+   },
+   "t_last_incumbent_change_s": {
+    "n": 34,
+    "mean": 5.067,
+    "median": 1.9077,
+    "p90": 12.3054,
+    "max": 28.5125
+   },
+   "temp_tasks": {
+    "n": 2993,
+    "per_root": {
+     "n": 36,
+     "mean": 83.139,
+     "median": 46,
+     "p90": 189,
+     "max": 202
+    },
+    "depth": {
+     "1": 890,
+     "2": 1499,
+     "3": 556,
+     "4": 48
+    },
+    "why": {
+     "None": 1833,
+     "no_room": 1112,
+     "depth_cap": 48
+    },
+    "with_repair_call": 1833,
+    "groups_scored": {
+     "n": 1833,
+     "mean": 803.948,
+     "median": 8,
+     "p90": 2320,
+     "max": 40410
+    },
+    "a1_admissible": {
+     "n": 1833,
+     "mean": 167.626,
+     "median": 0,
+     "p90": 82,
+     "max": 10532
+    },
+    "admitted": {
+     "n": 1833,
+     "mean": 0.618,
+     "median": 0,
+     "p90": 3,
+     "max": 3
+    },
+    "y0": {
+     "n": 2993,
+     "mean": 0.43,
+     "median": 0.3095602314348096,
+     "p90": 0.9935845357625415,
+     "max": 0.9999997272554391
+    }
+   },
+   "final_outcomes": {
+    "BUDGET_NO_PLAN": 5,
+    "SUCCESS": 21,
+    "CERTIFIED_INFEASIBLE": 2,
+    "Y_CERTIFIED_INFEASIBLE": 2,
+    "Y_BUDGET_NO_PLAN": 1,
+    "NO_REPAIR": 4,
+    "UNVERIFIABLE_CONTRACT_GT6": 1
+   },
+   "final_success": 21,
+   "final_success_by_stratum": {
+    "DEV_L4": [
+     6,
+     10
+    ],
+    "DEV_L5": [
+     3,
+     10
+    ],
+    "VAL_K2": [
+     4,
+     4
+    ],
+    "VAL_K3": [
+     4,
+     4
+    ],
+    "VAL_K1": [
+     4,
+     4
+    ],
+    "VAL_K0": [
+     0,
+     4
+    ]
+   },
+   "success_at_time": {
+    "t1": 17,
+    "t2": 19,
+    "t5": 20,
+    "t10": 20,
+    "t20": 22,
+    "t30": 21,
+    "t60": 21,
+    "t120": 21,
+    "t180": 21,
+    "t300": 21,
+    "final": 21
+   },
+   "unknown_at_time": {
+    "t1": 0,
+    "t2": 0,
+    "t5": 0,
+    "t10": 0,
+    "t20": 1,
+    "t30": 1,
+    "t60": 1,
+    "t120": 1,
+    "t180": 1,
+    "t300": 1,
+    "final": 1
+   },
+   "time_transitions": {
+    "F->F": 91,
+    "F->S": 5,
+    "F->U": 1,
+    "N->F": 3,
+    "N->N": 50,
+    "N->S": 1,
+    "S->F": 2,
+    "S->S": 201,
+    "U->U": 6
+   },
+   "now_vs_final": {
+    "t1": {
+     "S->S": 15,
+     "S->F": 2,
+     "F->S": 5,
+     "F->F": 6,
+     "N->S": 1,
+     "N->F": 2,
+     "N->U": 1,
+     "N->N": 4
+    },
+    "t2": {
+     "S->S": 17,
+     "S->F": 2,
+     "F->S": 3,
+     "F->F": 6,
+     "N->S": 1,
+     "N->F": 2,
+     "N->U": 1,
+     "N->N": 4
+    },
+    "t5": {
+     "S->S": 18,
+     "S->F": 2,
+     "F->S": 2,
+     "F->F": 6,
+     "N->S": 1,
+     "N->F": 2,
+     "N->U": 1,
+     "N->N": 4
+    },
+    "t10": {
+     "S->S": 19,
+     "S->F": 1,
+     "F->S": 1,
+     "F->F": 8,
+     "F->U": 1,
+     "N->S": 1,
+     "N->F": 1,
+     "N->N": 4
+    },
+    "t20": {
+     "S->S": 21,
+     "S->F": 1,
+     "F->F": 9,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t30": {
+     "S->S": 21,
+     "F->F": 10,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t60": {
+     "S->S": 21,
+     "F->F": 10,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t120": {
+     "S->S": 21,
+     "F->F": 10,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t180": {
+     "S->S": 21,
+     "F->F": 10,
+     "U->U": 1,
+     "N->N": 4
+    },
+    "t300": {
+     "S->S": 21,
+     "F->F": 10,
+     "U->U": 1,
+     "N->N": 4
+    }
+   },
+   "seed_prefix_vs_final": {
+    "seed0:F->F": 10,
+    "seed0:F->S": 5,
+    "seed0:F->U": 1,
+    "seed0:N->N": 2,
+    "seed0:S->S": 16,
+    "seed1:F->F": 10,
+    "seed1:F->S": 3,
+    "seed1:F->U": 1,
+    "seed1:N->N": 2,
+    "seed1:S->S": 18,
+    "seed2:F->F": 9,
+    "seed2:F->S": 2,
+    "seed2:N->N": 2,
+    "seed2:S->F": 1,
+    "seed2:S->S": 19,
+    "seed2:S->U": 1,
+    "seed3:F->F": 10,
+    "seed3:F->S": 2,
+    "seed3:N->N": 2,
+    "seed3:S->S": 15,
+    "seed3:U->U": 1,
+    "seed4:F->F": 10,
+    "seed4:F->S": 1,
+    "seed4:N->N": 2,
+    "seed4:S->S": 16,
+    "seed4:U->U": 1,
+    "seed5:F->F": 10,
+    "seed5:F->S": 1,
+    "seed5:N->N": 2,
+    "seed5:S->S": 13,
+    "seed5:U->U": 1,
+    "seed6:F->F": 10,
+    "seed6:F->S": 1,
+    "seed6:N->N": 2,
+    "seed6:S->S": 13,
+    "seed6:U->U": 1,
+    "seed7:F->F": 10,
+    "seed7:N->N": 2,
+    "seed7:S->S": 14,
+    "seed7:U->U": 1
+   },
+   "verified_len_success": {
+    "1": 1,
+    "2": 6,
+    "3": 4,
+    "4": 7,
+    "5": 3
+   }
+  },
+  "REC-PERM": {
+   "n": 36,
+   "decisions": {
+    "REPAIR": 32,
+    "NOOP": 4
+   },
+   "returned_len": {
+    "0": 4,
+    "1": 1,
+    "2": 6,
+    "3": 4,
+    "4": 12,
+    "5": 7,
+    "6": 2
+   },
+   "H_eff": {
+    "0": 2,
+    "2": 4,
+    "3": 3,
+    "4": 9,
+    "5": 7,
+    "6": 5,
+    "7": 5,
+    "8": 1
+   },
+   "wall_s": {
+    "n": 36,
+    "mean": 3.869,
+    "median": 2.574,
+    "p90": 9.404,
+    "max": 11.238
+   },
+   "cpu_s": {
+    "n": 36,
+    "mean": 3.868,
+    "median": 2.57,
+    "p90": 9.4,
+    "max": 11.24
+   },
+   "gpu_peak_mb": {
+    "n": 36,
+    "mean": 139.242,
+    "median": 123.6,
+    "p90": 231.2,
+    "max": 270.8
+   },
+   "record_kb": {
+    "n": 36,
+    "mean": 242.323,
+    "median": 182.0322265625,
+    "p90": 403.8671875,
+    "max": 420.333984375
+   },
+   "budget_stop": 0,
+   "exhausted": 0,
+   "stops": {
+    "None": 36
+   },
+   "recon_final_ok": 36,
+   "x_unique": {
+    "n": 36,
+    "mean": 39156.556,
+    "median": 18218,
+    "p90": 117034,
+    "max": 135381
+   },
+   "n_incumbent_changes": {
+    "n": 36,
+    "mean": 2.5,
+    "median": 2,
+    "p90": 5,
+    "max": 6
+   },
+   "t_last_incumbent_change_s": {
+    "n": 34,
+    "mean": 3.856,
+    "median": 2.517,
+    "p90": 9.3992,
+    "max": 10.649
+   },
+   "temp_tasks": {
+    "n": 5885,
+    "per_root": {
+     "n": 36,
+     "mean": 163.472,
+     "median": 118,
+     "p90": 283,
+     "max": 298
+    },
+    "depth": {
+     "1": 1129,
+     "2": 2231,
+     "3": 1805,
+     "4": 720
+    },
+    "why": {
+     "None": 2435,
+     "depth_cap": 715,
+     "no_room": 2539,
+     "readout_cap": 196
+    },
+    "with_repair_call": 2435,
+    "groups_scored": {
+     "n": 2435,
+     "mean": 237.725,
+     "median": 8,
+     "p90": 136,
+     "max": 12666
+    },
+    "a1_admissible": {
+     "n": 2435,
+     "mean": 52.107,
+     "median": 0,
+     "p90": 8,
+     "max": 10532
+    },
+    "admitted": {
+     "n": 2435,
+     "mean": 1.395,
+     "median": 1,
+     "p90": 3,
+     "max": 4
+    },
+    "y0": {
+     "n": 5689,
+     "mean": 0.409,
+     "median": 0.2705366678714013,
+     "p90": 0.9884122651746942,
+     "max": 0.9999999956632379
+    }
+   },
+   "final_outcomes": {
+    "BUDGET_NO_PLAN": 7,
+    "SUCCESS": 20,
+    "CERTIFIED_INFEASIBLE": 2,
+    "Y_CERTIFIED_INFEASIBLE": 3,
+    "NO_REPAIR": 4
+   },
+   "final_success": 20,
+   "final_success_by_stratum": {
+    "DEV_L4": [
+     5,
+     10
+    ],
+    "DEV_L5": [
+     3,
+     10
+    ],
+    "VAL_K2": [
+     4,
+     4
+    ],
+    "VAL_K3": [
+     4,
+     4
+    ],
+    "VAL_K1": [
+     4,
+     4
+    ],
+    "VAL_K0": [
+     0,
+     4
+    ]
+   },
+   "success_at_time": {
+    "t1": 17,
+    "t2": 16,
+    "t5": 18,
+    "t10": 21,
+    "t20": 20,
+    "t30": 20,
+    "t60": 20,
+    "t120": 20,
+    "t180": 20,
+    "t300": 20,
+    "final": 20
+   },
+   "unknown_at_time": {
+    "t1": 0,
+    "t2": 0,
+    "t5": 0,
+    "t10": 0,
+    "t20": 0,
+    "t30": 0,
+    "t60": 0,
+    "t120": 0,
+    "t180": 0,
+    "t300": 0,
+    "final": 0
+   },
+   "time_transitions": {
+    "F->F": 111,
+    "F->S": 6,
+    "N->F": 4,
+    "N->N": 47,
+    "S->F": 3,
+    "S->S": 189
+   },
+   "now_vs_final": {
+    "t1": {
+     "S->S": 14,
+     "S->F": 3,
+     "F->S": 6,
+     "F->F": 5,
+     "N->F": 4,
+     "N->N": 4
+    },
+    "t2": {
+     "S->S": 14,
+     "S->F": 2,
+     "F->S": 6,
+     "F->F": 6,
+     "N->F": 4,
+     "N->N": 4
+    },
+    "t5": {
+     "S->S": 17,
+     "S->F": 1,
+     "F->S": 3,
+     "F->F": 8,
+     "N->F": 3,
+     "N->N": 4
+    },
+    "t10": {
+     "S->S": 20,
+     "S->F": 1,
+     "F->F": 11,
+     "N->N": 4
+    },
+    "t20": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    },
+    "t30": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    },
+    "t60": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    },
+    "t120": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    },
+    "t180": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    },
+    "t300": {
+     "S->S": 20,
+     "F->F": 12,
+     "N->N": 4
+    }
+   },
+   "seed_prefix_vs_final": {
+    "seed0:F->F": 10,
+    "seed0:F->S": 2,
+    "seed0:N->N": 2,
+    "seed0:S->F": 2,
+    "seed0:S->S": 18,
+    "seed1:F->F": 10,
+    "seed1:F->S": 2,
+    "seed1:N->N": 2,
+    "seed1:S->F": 2,
+    "seed1:S->S": 18,
+    "seed2:F->F": 12,
+    "seed2:F->S": 1,
+    "seed2:N->N": 2,
+    "seed2:S->S": 19,
+    "seed3:F->F": 12,
+    "seed3:N->N": 2,
+    "seed3:S->S": 16,
+    "seed4:F->F": 12,
+    "seed4:N->N": 2,
+    "seed4:S->S": 16,
+    "seed5:F->F": 12,
+    "seed5:N->N": 2,
+    "seed5:S->S": 13,
+    "seed6:F->F": 12,
+    "seed6:N->N": 2,
+    "seed6:S->S": 13,
+    "seed7:F->F": 12,
+    "seed7:N->N": 2,
+    "seed7:S->S": 13
+   },
+   "verified_len_success": {
+    "1": 1,
+    "2": 6,
+    "3": 3,
+    "4": 7,
+    "5": 3
+   }
+  }
+ },
+ "verification": {
+  "jobs": 276,
+  "cpu_s": {
+   "n": 276,
+   "mean": 24.443,
+   "median": 21.5,
+   "p90": 42.2,
+   "max": 73.9
+  },
+  "cpu_s_by_len": {
+   "1": {
+    "n": 9,
+    "mean": 11.422,
+    "median": 10.9,
+    "p90": 15.9,
+    "max": 15.9
+   },
+   "2": {
+    "n": 20,
+    "mean": 14.95,
+    "median": 13.4,
+    "p90": 24.6,
+    "max": 28.2
+   },
+   "3": {
+    "n": 52,
+    "mean": 21.783,
+    "median": 19.1,
+    "p90": 35.7,
+    "max": 72.0
+   },
+   "4": {
+    "n": 119,
+    "mean": 23.126,
+    "median": 21.0,
+    "p90": 39.2,
+    "max": 63.5
+   },
+   "5": {
+    "n": 53,
+    "mean": 30.306,
+    "median": 28.3,
+    "p90": 46.8,
+    "max": 63.6
+   },
+   "6": {
+    "n": 23,
+    "mean": 37.117,
+    "median": 38.2,
+    "p90": 57.8,
+    "max": 73.9
+   }
+  },
+  "status_counts": {
+   "QUEUED": 276,
+   "SAME_AS": 1692,
+   "NO_REPAIR": 215,
+   "UNVERIFIABLE_CONTRACT_GT6": 22
+  },
+  "outcomes": {
+   "CERTIFIED_INFEASIBLE": 42,
+   "SUCCESS": 113,
+   "BUDGET_NO_PLAN": 74,
+   "Y_BUDGET_NO_PLAN": 10,
+   "Y_CERTIFIED_INFEASIBLE": 36,
+   "OPERATIONAL_FAILURE": 1
+  },
+  "jobs_per_root": 7.67
+ },
+ "local": {
+  "n_tasks_Y0": 3,
+  "n_groups": 2,
+  "Y0_outcomes": {
+   "SUCCESS": 2,
+   "BUDGET_NO_PLAN": 1
+  },
+  "y0_model_vs_Y0": [
+   [
+    0.08680476552147927,
+    1
+   ],
+   [
+    0.9883708162561952,
+    1
+   ],
+   [
+    0.02210226889815278,
+    0
+   ]
+  ],
+  "by_tag": {
+   "ADM": {
+    "n": 1,
+    "X": {
+     "SUCCESS": 1
+    },
+    "transitions_Y0_to_YC": {
+     "1->1": 1
+    },
+    "a1_true": 1,
+    "dY_model": {
+     "n": 1,
+     "mean": 0.134,
+     "median": 0.13403345139383283,
+     "p90": 0.13403345139383283,
+     "max": 0.13403345139383283
+    },
+    "pairs_model": [
+     [
+      0.22083821691531208,
+      0.95525522854781,
+      0.13403345139383283,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   "REJ": {
+    "n": 1,
+    "X": {
+     "SUCCESS": 1
+    },
+    "transitions_Y0_to_YC": {
+     "1->1": 1
+    },
+    "a1_true": 1,
+    "dY_model": {
+     "n": 1,
+     "mean": 0.123,
+     "median": 0.123053033630953,
+     "p90": 0.123053033630953,
+     "max": 0.123053033630953
+    },
+    "pairs_model": [
+     [
+      0.20985779915243227,
+      0.9552254708948222,
+      0.123053033630953,
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "resources": {
+  "cpu_h": 4.208,
+  "gpu_process_h": 2.461,
+  "by_label": {
+   "tests": {
+    "wall_s": 10.82,
+    "cpu_s": 10.81,
+    "gpu": 0
+   },
+   "parity_rec_off": {
+    "wall_s": 128.84,
+    "cpu_s": 128.58,
+    "gpu": 1
+   },
+   "parity_rec_on": {
+    "wall_s": 140.13,
+    "cpu_s": 140.03,
+    "gpu": 1
+   },
+   "parity_hist": {
+    "wall_s": 138.16,
+    "cpu_s": 138.1,
+    "gpu": 1
+   },
+   "parity_mcts_off_5": {
+    "wall_s": 229.49,
+    "cpu_s": 229.29,
+    "gpu": 1
+   },
+   "parity_mcts_on_5": {
+    "wall_s": 230.07,
+    "cpu_s": 229.79,
+    "gpu": 1
+   },
+   "smoke_adhoc": {
+    "wall_s": 67.2,
+    "cpu_s": 67.2,
+    "gpu": 1
+   },
+   "diag_pw0": {
+    "wall_s": 80.0,
+    "cpu_s": 80.0,
+    "gpu": 1
+   },
+   "diag_pw1": {
+    "wall_s": 80.0,
+    "cpu_s": 80.0,
+    "gpu": 1
+   },
+   "diag2_pw0": {
+    "wall_s": 260.0,
+    "cpu_s": 260.0,
+    "gpu": 1
+   },
+   "diag2_pw1": {
+    "wall_s": 260.0,
+    "cpu_s": 260.0,
+    "gpu": 1
+   },
+   "parity_mcts_on_12": {
+    "wall_s": 215.15,
+    "cpu_s": 214.96,
+    "gpu": 1
+   },
+   "parity_mcts_off_12": {
+    "wall_s": 215.49,
+    "cpu_s": 215.39,
+    "gpu": 1
+   },
+   "prof_dp": {
+    "wall_s": 14.24,
+    "cpu_s": 14.22,
+    "gpu": 1
+   },
+   "prof_plan_H12": {
+    "wall_s": 197.63,
+    "cpu_s": 197.49,
+    "gpu": 1
+   },
+   "prof_plan_H8": {
+    "wall_s": 197.74,
+    "cpu_s": 197.6,
+    "gpu": 1
+   },
+   "prof_plan_H5": {
+    "wall_s": 201.71,
+    "cpu_s": 201.49,
+    "gpu": 1
+   },
+   "plan_0": {
+    "wall_s": 1356.81,
+    "cpu_s": 1356.45,
+    "gpu": 1
+   },
+   "plan_1": {
+    "wall_s": 900.35,
+    "cpu_s": 899.98,
+    "gpu": 1
+   },
+   "plan_3": {
+    "wall_s": 1416.04,
+    "cpu_s": 1415.52,
+    "gpu": 1
+   },
+   "plan_2": {
+    "wall_s": 899.81,
+    "cpu_s": 899.36,
+    "gpu": 1
+   },
+   "phys": {
+    "wall_s": 1666.27,
+    "cpu_s": 6283.86,
+    "gpu": 0
+   },
+   "beamcmp_m6": {
+    "wall_s": 527.47,
+    "cpu_s": 527.35,
+    "gpu": 1
+   },
+   "beamcmp_m8": {
+    "wall_s": 527.92,
+    "cpu_s": 527.66,
+    "gpu": 1
+   },
+   "beamval": {
+    "wall_s": 24.9,
+    "cpu_s": 24.84,
+    "gpu": 1
+   }
+  }
+ },
+ "strata": {
+  "DEV_L5": 10,
+  "VAL_K0": 4,
+  "VAL_K2": 4,
+  "DEV_L4": 10,
+  "VAL_K3": 4,
+  "VAL_K1": 4
+ }
+}

@@ -221,8 +221,8 @@ def seal(d):
 # ---------------------------------------------------------------------------------------------------- evaluator jobs (after the seal)
 def jobs(d, private, cap=5000, local_per_root=6):
     """PRIVATE.json: {root_id: {"path": root file on the execution host, "goal": [r, c]}} (evaluator only; written by the relay)."""
+    import r6                                                               # adds r3 / r24 (jobs24) to sys.path
     import jobs24 as J24
-    import r6
     d = Path(d)
     for p in ("PLANS.jsonl", "CHECKPOINTS.jsonl"):
         assert sha(d / p) == (d / (p + ".SEAL")).read_text().strip(), f"{p} not sealed"
@@ -274,6 +274,7 @@ def local_jobs(recs, PV, d, per_root):
     Per root: up to `per_root` temporary tasks (deterministic sha order over depth-1 then deeper tasks that had a scored repair call), each with
     Y0 (Y_TARGET at the pre-action hypothetical scene) and, for its top admitted group and its top NON-admitted group by p11, an X_CHUNKED job
     of the group from that scene with the temporary-task Y (-> X and Y_C)."""
+    import r6  # noqa: F401
     import jobs24 as J24
     out, seen = [], set()
     by = collections.defaultdict(list)

@@ -65,9 +65,33 @@ def run(a):
                 print(rid, len(beam), len(pick), round(max(rg), 4) if rg else None, cps.get("final"), flush=True)
 
 
+def cmp(a):
+    """Online m_exact comparison (same roots / H / horizon): incumbents at TIMES + final, energies, lengths, n_evals, beam share."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("r11_trace", HERE / "trace.py"); TR = importlib.util.module_from_spec(sp); sp.loader.exec_module(TR)
+    A = {r["root_id"]: r for r in map(json.loads, open(a.traces[0]))}
+    B = {r["root_id"]: r for r in map(json.loads, open(a.traces[1]))}
+    rows = []
+    for rid in sorted(set(A) & set(B)):
+        ra, rb = A[rid], B[rid]
+        pts = {}
+        for t in [x for x in TIMES if x <= ra["horizon"]] + [None]:
+            ca = TR.select_offline(TR.state_at(ra["events"], t=t), ra["floor"], ra["plan"]["p_noop"])[1]
+            cb = TR.select_offline(TR.state_at(rb["events"], t=t), rb["floor"], rb["plan"]["p_noop"])[1]
+            pts["final" if t is None else f"t{t}"] = {"same": (ca or {}).get("seq") == (cb or {}).get("seq") and (ca or {}).get("partition") == (cb or {}).get("partition"),
+                                                       "E_exact8": (ca or {}).get("E"), "E_beam6": (cb or {}).get("E"), "m_exact8": (ca or {}).get("m"), "m_beam6": (cb or {}).get("m")}
+        eb = [e for e in rb["events"] if e["type"] == "eval"]
+        rows.append({"root_id": rid, "H_eff": ra["H_eff"], "n_evals_exact8": ra["plan"]["n_evals"], "n_evals_beam6": rb["plan"]["n_evals"],
+                     "beam_evals": sum(e["dp"] == "BEAM" for e in eb), "points": pts})
+    out = {"n": len(rows), "final_same": sum(r["points"]["final"]["same"] for r in rows), "rows": rows,
+           "final_dE_beam6_minus_exact8": [round(r["points"]["final"]["E_beam6"] - r["points"]["final"]["E_exact8"], 4) for r in rows if r["points"]["final"]["E_beam6"] is not None and r["points"]["final"]["E_exact8"] is not None]}
+    Path(a.out).write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: out[k] for k in ("n", "final_same", "final_dE_beam6_minus_exact8")}))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd"); ap.add_argument("roster"); ap.add_argument("config"); ap.add_argument("out"); ap.add_argument("traces", nargs="+")
     ap.add_argument("--per-root", type=int, default=30); ap.add_argument("--mmax", type=int, default=8)
     a = ap.parse_args()
-    {"run": run}[a.cmd](a)
+    {"run": run, "cmp": cmp}[a.cmd](a)

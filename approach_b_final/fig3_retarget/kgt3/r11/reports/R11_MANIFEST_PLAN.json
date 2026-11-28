@@ -1,0 +1,47 @@
+{
+ "label": "R11.1 public/private manifest PLAN (draft; no R11 outcome on any of these tracks yet). Public planner rows = {root_id, domain, inputs} only (r6.public_roots schema); private index = {path, goal, L_ref/witness, K_legacy, track, family, template} evaluator-only, written after plans are sealed.",
+ "tracks": {
+  "STOP_DEV": {
+   "existing": {
+    "VAL_bucket_STOP_DEV": 148,
+    "DEV_EXPOSED": 20,
+    "BENCH_COMP_3D_exploratory": 99
+   },
+   "generate": 0,
+   "exposure": "VAL: R10 model-selection exposed; DEV and BENCH_COMP: outcome-exposed. Policy development + exploratory distributions only.",
+   "public": "PUBLIC_stop_dev.jsonl (VAL rows from public_val10_3d, DEV rows from the R2.3 roster)",
+   "private": "PRIVATE_stop_dev.json (root path, goal, K_legacy / L_ref witness)",
+   "note": "VAL roots with K_legacy NONE / non-PUBLISHED_ORIGINAL sources need their canonical root files located (mirror lacks them; 50 of 135 STOP_DEV-bucket roots)"
+  },
+  "STOP_CAL_SELECT": {
+   "existing_short": 147,
+   "long_fresh": "n_L_sel (see envelopes)",
+   "exposure": "VAL-derived, model-selection exposed (templates disjoint from STOP_DEV / AUDIT)"
+  },
+  "STOP_CAL_AUDIT": {
+   "existing_short": 107,
+   "long_fresh": "n_L_aud",
+   "exposure": "VAL-derived, model-selection exposed; held out of every R11 fit and selection"
+  },
+  "STOP_TEST_FRESH": {
+   "existing": 0,
+   "generate": "short (K 0..3 + NONE) via the unchanged generator / teacher in a fresh name namespace + long (L 4/5) via the unchanged R8B derivation; templates: the 25 V3.4 3D K3 factor templates are ALL VAL templates (9 in STOP_DEV, 12 in CAL_SELECT, 4 in CAL_AUDIT buckets), so template-level overlap with VAL is unavoidable with the unchanged slot driver -> report it (geometry / seeds fresh), or restrict TEST to CAL_AUDIT-bucket templates (4 templates: narrow)",
+   "freeze": "roster + sample size frozen before opening any outcome; public/private split at generation time"
+  },
+  "MIXED_FIXED_3D": {
+   "existing": 469,
+   "composition": "TEST_SHORT_3D 370 (K 0:67, 1:53, 2:86, 3:102, NONE:62) + BENCH_COMP_3D 99 (L_ref 4:68, 5:31)",
+   "overlap": "none (template / geometry / family)",
+   "exposure": "both outcome-exposed historically; never used to select the stop policy",
+   "public": "R10 public_r10t_3d + PUBLIC_bench_comp_3d (existing, sealed)",
+   "private": "R10 private_r10t_3d + PRIVATE_bench_comp_3d (evaluator only)"
+  }
+ },
+ "barrier_tests": [
+  "r6.public_roots schema assertion (planner)",
+  "sys.addaudithook open-file audit per planning process (no PRIVATE / eval_inputs / registry / witness file)",
+  "trace.scan_tokens on every trace record",
+  "AST test: trace.py / hcap.py open no file, import no physics / evaluator module",
+  "seal (sha256) of PLANS / CHECKPOINTS / traces before any evaluator job is generated"
+ ]
+}

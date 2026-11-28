@@ -20,7 +20,7 @@ acct() {  # acct LABEL GPU(0/1) CMD...   -> wall, cpu (user+sys), peak RSS (KB) 
   local lab=$1 g=$2; shift 2; local t0=$(date +%s.%N); hostlog start_$lab
   /usr/bin/time -f "%e %U %S %M" -o $O/.t_$lab.txt nice -n 10 "$@"; local rc=$?
   read e u s mx < <(tail -1 $O/.t_$lab.txt); case $e in ""|*[!0-9.]*) e=$(echo "$(date +%s.%N) - $t0" | bc); u=$e; s=0; mx=0;; esac; hostlog end_$lab
-  echo "{\"label\": \"$lab\", \"gpu\": $g, \"wall_s\": $e, \"cpu_s\": $(echo "$u + $s" | bc), \"maxrss_kb\": $mx, \"rc\": $rc, \"start\": $t0, \"host\": \"blackwell\"}" >> $O/resources.jsonl
+  echo "{\"label\": \"$lab\", \"gpu\": $g, \"wall_s\": $e, \"cpu_s\": $(printf "%.2f" $(echo "$u + $s" | bc)), \"maxrss_kb\": $mx, \"rc\": $rc, \"start\": $t0, \"host\": \"blackwell\"}" >> $O/resources.jsonl
 }
 gpu_ok() { read u t <<< $(nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits | tr -d ','); [ $u -lt 36000 ] && [ $t -lt 30 ] || { echo "GPU busy ($u MiB, $t %): refusing"; exit 3; }; }
 case $1 in

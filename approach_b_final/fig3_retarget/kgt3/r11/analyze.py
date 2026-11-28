@@ -174,7 +174,7 @@ def local(d):
     """Matched local temporary-task evidence: physical Y0 vs model y0; group X / Y_C vs model; transitions for admitted vs rejected."""
     import guard as GD
     J = json.loads((d / "jobs_local.json").read_text()) if (d / "jobs_local.json").exists() else []
-    R = {r["key"]: r for r in jl(d / "phys_local.jsonl")}
+    R = {r["key"]: r for f in sorted(d.glob("phys_local*.jsonl")) for r in jl(f) if not r.get("censored")}   # split run: phys_local + _A + _B
     y0 = {}
     for j in J:
         if j["kind"] == "Y_TARGET" and j["key"] in R:
