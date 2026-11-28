@@ -1,0 +1,24 @@
+{
+ "rule": [
+  "On the canonical VAL roster: r_noop = FINAL's NOOP rate, r_abst = FINAL's ABSTAIN rate.  Y-only rule with thresholds (g, e):",
+  "NOOP if pY(initial) >= g; else REPAIR(top nonempty endpoint by pY, = YONLY_RANK) if its pY >= e; else ABSTAIN.  g = the (1 - r_noop) quantile",
+  "of pY(initial) on VAL; e = the r_abst-quantile, among VAL roots not NOOP, chosen so the ABSTAIN fraction of ALL VAL roots equals r_abst.",
+  "    python3 calib_yonly.py PRED_DIR DOM      -> PRED_DIR/YONLY_CAL/r10u_DOM.jsonl + files_DOM.json (thresholds)"
+ ],
+ "val_roots": 740,
+ "final_val_rates": {
+  "noop": 0.24864864864864866,
+  "abstain": 0.21216216216216216
+ },
+ "g": 0.5002368279405544,
+ "e": 0.4154173731803894,
+ "yonly_cal_val_rates": {
+  "noop": 0.24864864864864866,
+  "abstain": 0.21216216216216216
+ },
+ "source_files": [
+  "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/FINAL/val10_2d.jsonl",
+  "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/YONLY/val10_2d.jsonl",
+  "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/YONLY_RANK/val10_2d.jsonl"
+ ]
+}

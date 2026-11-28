@@ -1,0 +1,194 @@
+{
+ "threshold": 0.5,
+ "seal": {
+  "sealed_utc": "2026-11-28T13:50:21Z",
+  "files": {
+   "/home/projects/long-horizon/naren_workspace/r10/feas/scores/baselines_feas3d.jsonl": "aa02be3d06c0eb759d20f3821295fb7f10584698e5214eda703b18958ce7ef7e",
+   "/home/projects/long-horizon/naren_workspace/r10/feas/scores/ours/FINAL/feasall_3d.jsonl": "77c07a73a4d079e8e20cdc896588c796d272767ee21b5a41f407bb4baa4881fa"
+  },
+  "statement": "sealed before labels were joined"
+ },
+ "annex_seal": {
+  "track": "TEST_FEAS_3D",
+  "sealed_utc": "2026-11-28T13:48:31Z",
+  "protocol_sha256": "302ae6d910a9f78a2811af929b4580e6f24ffd0529f9c23257a562c5d3121cfc",
+  "ledger_sha256": "269c2cf25ebc78e6c87191ed2eaa770a6d1fe4ee23f258254137e5e0653783c9",
+  "ledger_counts": {
+   "POSITIVE": 113,
+   "NEGATIVE_CERTIFIED": 206,
+   "REJECTED": 61,
+   "UNKNOWN": 28
+  },
+  "n_primary": 319,
+  "n_unknown": 28,
+  "n_pos": 113,
+  "n_neg_certified": 206,
+  "families": 137,
+  "files": {
+   "public_feas3d.jsonl": "45c7870a2fb31524e563f0c6116ff24b0509b498e8ea21678299efd1f39fa1ee",
+   "public_feas3d_unknown.jsonl": "31192f5ea004e968126027a7e588189e0a820b99bf0df635f5068763898f8c0f",
+   "private_feas3d.jsonl": "e2c64bf8e8d57f1c04fef127b2e465b6c2416fbeb9e2863e9041c0046f31ce6f"
+  },
+  "statement": "sealed before any feasibility predictor was run on these scenes"
+ },
+ "primary_certified": {
+  "n": 319,
+  "pos": 113,
+  "neg": 206,
+  "prevalence": 0.354,
+  "families": 137,
+  "methods": {
+   "piginet": {
+    "TP": 105,
+    "FP": 17,
+    "TN": 189,
+    "FN": 8,
+    "TPR": 0.929,
+    "TPR_ci": [
+     0.866,
+     0.964
+    ],
+    "TNR": 0.917,
+    "TNR_ci": [
+     0.872,
+     0.948
+    ],
+    "AUROC": 0.974,
+    "AUROC_ci": [
+     0.948,
+     0.991
+    ],
+    "AUPRC": 0.967,
+    "AUPRC_ci": [
+     0.933,
+     0.988
+    ],
+    "ECE10": 0.067,
+    "accuracy": 0.922,
+    "AUROC_minus_ours": 0.011,
+    "AUROC_minus_ours_ci": [
+     -0.012,
+     0.032
+    ],
+    "seed_AUROC": {
+     "0": 0.974,
+     "1": 0.977,
+     "2": 0.986
+    }
+   },
+   "grn": {
+    "TP": 96,
+    "FP": 19,
+    "TN": 187,
+    "FN": 17,
+    "TPR": 0.85,
+    "TPR_ci": [
+     0.772,
+     0.904
+    ],
+    "TNR": 0.908,
+    "TNR_ci": [
+     0.86,
+     0.94
+    ],
+    "AUROC": 0.949,
+    "AUROC_ci": [
+     0.921,
+     0.972
+    ],
+    "AUPRC": 0.924,
+    "AUPRC_ci": [
+     0.87,
+     0.962
+    ],
+    "ECE10": 0.043,
+    "accuracy": 0.887,
+    "AUROC_minus_ours": -0.014,
+    "AUROC_minus_ours_ci": [
+     -0.041,
+     0.01
+    ],
+    "seed_AUROC": {
+     "0": 0.949,
+     "1": 0.946,
+     "2": 0.951
+    }
+   },
+   "scnet": {
+    "TP": 91,
+    "FP": 15,
+    "TN": 191,
+    "FN": 22,
+    "TPR": 0.805,
+    "TPR_ci": [
+     0.723,
+     0.868
+    ],
+    "TNR": 0.927,
+    "TNR_ci": [
+     0.883,
+     0.955
+    ],
+    "AUROC": 0.945,
+    "AUROC_ci": [
+     0.912,
+     0.969
+    ],
+    "AUPRC": 0.917,
+    "AUPRC_ci": [
+     0.862,
+     0.956
+    ],
+    "ECE10": 0.103,
+    "accuracy": 0.884,
+    "AUROC_minus_ours": -0.018,
+    "AUROC_minus_ours_ci": [
+     -0.052,
+     0.013
+    ],
+    "seed_AUROC": {
+     "0": 0.945,
+     "1": 0.954,
+     "2": 0.959
+    }
+   },
+   "ours": {
+    "TP": 107,
+    "FP": 33,
+    "TN": 173,
+    "FN": 6,
+    "TPR": 0.947,
+    "TPR_ci": [
+     0.889,
+     0.975
+    ],
+    "TNR": 0.84,
+    "TNR_ci": [
+     0.784,
+     0.884
+    ],
+    "AUROC": 0.963,
+    "AUROC_ci": [
+     0.938,
+     0.982
+    ],
+    "AUPRC": 0.947,
+    "AUPRC_ci": [
+     0.906,
+     0.977
+    ],
+    "ECE10": 0.093,
+    "accuracy": 0.878
+   }
+  }
+ },
+ "unknown_only": {
+  "n": 28,
+  "predicted_feasible_rate": {
+   "piginet": 0.35714285714285715,
+   "grn": 0.4642857142857143,
+   "scnet": 0.25,
+   "ours": 0.4642857142857143
+  }
+ }
+}
