@@ -1,0 +1,388 @@
+{
+ "version": "R10_PROTOCOL_FREEZE_V1",
+ "frozen_utc": "2026-11-28T11:52:09Z",
+ "host": "gvlab2 (all computation)",
+ "release": {
+  "id": "LEGOLAS_FINAL_v1",
+  "seal_sha256": "a537366e78d42801a397c8b568fecbd8c96c8c752d09021345fb093548207270"
+ },
+ "models": {
+  "freeze_file_sha256": "81f96f3d7a6213af98da00a6f16ed4daacaae62ed4fec59ce2bde8aa450246fb",
+  "summary": {
+   "2d": {
+    "x": "2d_G1_hi_base_s2",
+    "x_sha256": "a25e1d57cb6896fc765b109be7e86e20d6f84842059b3d21b8db0c8987ef3886",
+    "x_rep": "G",
+    "x_seed": 2,
+    "x_val_fam_nll": 0.21612799039489328,
+    "seed_mean_val": {
+     "A": 0.42944620582722176,
+     "M": 0.38899137587733534,
+     "G": 0.2292246043984739
+    },
+    "temperature": {
+     "T": 1.0643,
+     "val_nll_raw": 0.21612799039489328,
+     "val_nll_cal": 0.21600725320188116,
+     "adopted": false,
+     "rule": "R5.3 adopt iff VAL NLL improves >= 0.005"
+    },
+    "y_base": {
+     "ckpt": "/home/projects/long-horizon/naren_workspace/r10/runs/xy/p2_2d/D_s2/model.pt",
+     "sha256": "d894a18b42836848f665ec5e648063c924f8a8eee7c792ae2df0754de31483a9",
+     "y_sha": "e07cbfde3f304fed7a39cb63f4ad3d4185f608538ef9b863b6106c2b7a4210e1"
+    },
+    "cvae": "q2init_all_s2",
+    "cvae_sha256": "bd76d3bc093455f0dd7554f0d65d70c5bf60947dce0c265dc7fd9115511a1614",
+    "cvae_val_elbo": {
+     "q2init_all_s0": {
+      "best_val": 2.7209393978118896,
+      "sha256": "26e12ca3d1add53f5307a458c07a676aeee4dfd61e10f094b666fa503d660550"
+     },
+     "q2init_all_s1": {
+      "best_val": 2.7384800910949707,
+      "sha256": "060c34853b62bc262320f8adf5b324dcbf6c903c82e60ec73b5099a5c6197c5b"
+     },
+     "q2init_all_s2": {
+      "best_val": 2.7153031826019287,
+      "sha256": "bd76d3bc093455f0dd7554f0d65d70c5bf60947dce0c265dc7fd9115511a1614"
+     }
+    },
+    "spec": "R7:2d_G1_hi_base_s2",
+    "cr": {
+     "all": {
+      "r10_s2": 8.417279982170726,
+      "r10_s0": 8.478774545879304,
+      "r10_s1": 8.576735942801344
+     },
+     "pick": "r10_s2",
+     "rule": "lowest VAL select criterion (neg ELBO + decoder CE), as R8A"
+    },
+    "taskfm_val": {
+     "taskfm_s0": 1.3344906568527222,
+     "taskfm_s2": 1.3310841917991638,
+     "taskfm_s1": 1.3442329466342926
+    },
+    "taskfm_pick_rule": "TASKFM uses the FINAL cVAE seed (r8a.py convention)"
+   },
+   "3d": {
+    "x": "3d_G1_hi_base_s2",
+    "x_sha256": "d601b07de6aba9f1ad8a27bf87d7b159f30e13840b4c2f9e549a626beb23c4a6",
+    "x_rep": "G",
+    "x_seed": 2,
+    "x_val_fam_nll": 0.249405352863376,
+    "seed_mean_val": {
+     "A": 0.4556585844802734,
+     "M": 0.3428847220621502,
+     "G": 0.2535265181292206
+    },
+    "temperature": {
+     "T": 1.1942,
+     "val_nll_raw": 0.249405352863376,
+     "val_nll_cal": 0.2462934904957568,
+     "adopted": false,
+     "rule": "R5.3 adopt iff VAL NLL improves >= 0.005"
+    },
+    "y_base": {
+     "ckpt": "/home/projects/long-horizon/naren_workspace/r10/runs/xy/p2_3d/D_s2/model.pt",
+     "sha256": "d9f482ef2921a8eef0851f261f76953312aa466bd5843ea52a376d9af93a5059",
+     "y_sha": "aebba692de0ce6028b1fb9c78f59f9ed05122bb8b4c749e16469b38be67c3067"
+    },
+    "cvae": "q2init_all_s1",
+    "cvae_sha256": "4ea33f79fde1b7c4170e2b00004975c2fe2bc4d7008c0ef8ee58fe192da72469",
+    "cvae_val_elbo": {
+     "q2init_all_s0": {
+      "best_val": 2.0405185222625732,
+      "sha256": "7f2667086bde2070cad8e45acfb6ba5be6cf94ed54d6e44f3ee264d5ac768b75"
+     },
+     "q2init_all_s1": {
+      "best_val": 2.0314555168151855,
+      "sha256": "4ea33f79fde1b7c4170e2b00004975c2fe2bc4d7008c0ef8ee58fe192da72469"
+     },
+     "q2init_all_s2": {
+      "best_val": 2.034350633621216,
+      "sha256": "e5d9ba77328e6b7d7d9bf2df27a5c9170384904c1e9c15b6920eb4d456c23d2f"
+     }
+    },
+    "spec": "R7:3d_G1_hi_base_s2",
+    "cr": {
+     "all": {
+      "r10_s2": 7.5639780989792795,
+      "r10_s0": 7.564159429100551,
+      "r10_s1": 7.540166182605098
+     },
+     "pick": "r10_s1",
+     "rule": "lowest VAL select criterion (neg ELBO + decoder CE), as R8A"
+    },
+    "taskfm_val": {
+     "taskfm_s0": 1.4426592588424683,
+     "taskfm_s2": 1.411046028137207,
+     "taskfm_s1": 1.4175331890583038
+    },
+    "taskfm_pick_rule": "TASKFM uses the FINAL cVAE seed (r8a.py convention)"
+   }
+  }
+ },
+ "rosters": {
+  "r10u_short": {
+   "roster": "r10u",
+   "release_seal": "a537366e78d42801a397c8b568fecbd8c96c8c752d09021345fb093548207270",
+   "domains": {
+    "2d": {
+     "n": 1448,
+     "by_track": {
+      "TEST_SHORT": 729,
+      "BENCH_SHORT": 719
+     },
+     "public_sha256": "987ff5be61e9ec906452a6e645a3f082d2d17185260da2086e656eedb6bd6f41",
+     "private_sha256": "36d60757cfdd933b12be74e47a91b8b22baf15dd11e0aa6d9ebe4e79c92e5a04"
+    },
+    "3d": {
+     "n": 765,
+     "by_track": {
+      "TEST_SHORT": 370,
+      "BENCH_SHORT": 395
+     },
+     "public_sha256": "db3e1f89f6f80615772eb89afe10300eff5e07d02bb9c8adfb9853ab7661b27c",
+     "private_sha256": "75e4c2d6774f1a1a4d2ba4b1efbb3685d3a1bd21b0a9a2e6ae7cf4d90ed829d9"
+    }
+   }
+  },
+  "bench_comp_3d": {
+   "public": "/home/projects/long-horizon/naren_workspace/r10/comp/PUBLIC_bench_comp_3d.jsonl",
+   "public_sha256": "9e8d6a7e44abb05a50a1208c4f1ec2c979212f14e8ed8f2070d0249dc75da058",
+   "source": "R8B sealed roster (99; 68 L_ref 4 / 31 L_ref 5), fixed previously evaluated benchmark"
+  },
+  "test_feas_3d": {
+   "protocol": "r10/FEAS_PROTOCOL.json (frozen before the first generation job)",
+   "annex": "sealed on completion; predictions sealed before labels are joined"
+  },
+  "val_calibration": {
+   "public_val10_2d": "dbebfc475c5e743e6662927a0284a3fecaee0febf7b57f07ed1c1e8e7d4c4e37",
+   "public_val10_3d": "705e5a5d57a7209e9236563375ed8692dae3bbf86d8904688b515c61f108bacb"
+  }
+ },
+ "short_horizon": {
+  "arms": {
+   "primary": [
+    "FINAL"
+   ],
+   "reference_qualified": [
+    "B0"
+   ],
+   "scoring": [
+    "UNCOUPLED",
+    "ORDINV",
+    "DIRECT",
+    "YONLY",
+    "YONLY_CAL"
+   ],
+   "diagnostic_rank_only": [
+    "FINAL_RANK",
+    "YONLY_RANK"
+   ],
+   "placement": [
+    "UNIFORM4",
+    "TASKFM",
+    "NOTASK"
+   ],
+   "selection": [
+    "M1",
+    "C1"
+   ],
+   "generative": [
+    "CR",
+    "CRXY",
+    "FC4"
+   ],
+   "representation": [
+    "REP_A1",
+    "REP_M1",
+    "REP_G0"
+   ],
+   "seeds": [
+    "FINAL_X<other two G1 seeds>",
+    "SEED0",
+    "SEED1",
+    "SEED2"
+   ]
+  },
+  "rule": {
+   "noop_gate": 0.5,
+   "eta": 0.3,
+   "M": 4,
+   "proposals": "S1 top-4",
+   "search": "exhaustive ordered K <= 3"
+  },
+  "yonly": "p11 := pY(endpoint); identical pool / enumeration / rule; deterministic X-independent tie-break key(cost, m, D, canonical seq)",
+  "yonly_cal_thresholds": {
+   "2d": "computed by the frozen rule from VAL (2D pending YONLY r10u)",
+   "3d": {
+    "rule": [
+     "On the canonical VAL roster: r_noop = FINAL's NOOP rate, r_abst = FINAL's ABSTAIN rate.  Y-only rule with thresholds (g, e):",
+     "NOOP if pY(initial) >= g; else REPAIR(top nonempty endpoint by pY, = YONLY_RANK) if its pY >= e; else ABSTAIN.  g = the (1 - r_noop) quantile",
+     "of pY(initial) on VAL; e = the r_abst-quantile, among VAL roots not NOOP, chosen so the ABSTAIN fraction of ALL VAL roots equals r_abst.",
+     "    python3 calib_yonly.py PRED_DIR DOM      -> PRED_DIR/YONLY_CAL/r10u_DOM.jsonl + files_DOM.json (thresholds)"
+    ],
+    "val_roots": 364,
+    "final_val_rates": {
+     "noop": 0.25274725274725274,
+     "abstain": 0.1346153846153846
+    },
+    "g": 0.49934659750907034,
+    "e": 0.4727770984172821,
+    "yonly_cal_val_rates": {
+     "noop": 0.25274725274725274,
+     "abstain": 0.1346153846153846
+    },
+    "source_files": [
+     "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/FINAL/val10_3d.jsonl",
+     "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/YONLY/val10_3d.jsonl",
+     "/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/predictions/YONLY_RANK/val10_3d.jsonl"
+    ]
+   }
+  },
+  "device_contract": "all learned predictions on CUDA (sampler RNG is device dependent)",
+  "nets_pass": "pool-sharing scoring arms may be computed in one shared-view pass (exact parity verified)",
+  "yonly_cal": "VAL-only operating point: on the canonical VAL roster, noop gate g and admission eta for pY chosen so that Y-only's NOOP and ABSTAIN rates equal FINAL's VAL NOOP and ABSTAIN rates (quantile matching of p_noop and best-endpoint pY); frozen before TEST",
+  "rank_only": "corrective roots only: top-ranked nonempty sequence of the same pool (FINAL by p11, YONLY by pY); no stop rule",
+  "verification": "ablations_k3/verify.py seal -> teach (union, dedup) -> evaluate; unchanged finalized teacher (evaluate._verify_job, V3.4 benchmark contract); exact cache reuse only after sealing, keyed by root file + ordered sequence; UNKNOWN stays UNKNOWN; no retries",
+  "metrics": {
+   "task": "K1-K3 roots: verified X=1 and Y=1 (intent-to-evaluate; unverified = not verified)",
+   "noop": "K0 roots: NOOP",
+   "abstain": "NONE roots: ABSTAIN",
+   "strata": "K1 / K2 / K3, K1+K2, executed length, X/Y/joint",
+   "denominators": "fixed per track"
+  },
+  "tracks": {
+   "primary": "TEST_SHORT (held out from all training and selection; historically outcome-exposed, not blind)",
+   "supplementary": "BENCH_SHORT (V3.4, exposed) and the pooled descriptive union (canonical successes / eligible denominators)"
+  }
+ },
+ "baselines_3d": {
+  "analytical": "E-M4M, MO-SeGMan, MS-MCTS: paper config, seed 0, 300 CPU-s budget (+ exact 60 s cut of the same runs); sanitized raw scenes",
+  "learned": "DISCO-Grid R1_ALL_succonly s0-s2, NOR-Grid full_s0 (frozen weights)",
+  "reap": "teammate SHELF66V3 adaptation of REAP v1.0 (d2ba23d + patch), 12 h model, faithful protocol",
+  "primary_roster": "TEST_SHORT_3D",
+  "contract_rule": "every baseline plan is scored under OUR task contract (H <= 3, move-once, distinct initially vacant destinations, target protected): a plan violating it (e.g. REAP: > 3 moves, an object moved twice, an initially occupied destination, target set down mid-plan) is a CONSTRAINT_VIOLATION failure in the primary metric and reported separately; sensitivity: compliant-only and native-plan counts",
+  "reap_roster_note": "320/370 TEST_SHORT_3D roots are REAP v4-test roots; 50 are hard variants whose parents are REAP v4-test roots; none in REAP train/val",
+  "timing": "learned baselines re-timed on a quiet host before the latency table; analytical budgets are CPU-s budgets, not latency"
+ },
+ "feasibility_3d": {
+  "methods": [
+   "PIGINet (no image)",
+   "GRN",
+   "SCNet",
+   "ours: final stage-B Y (p_noop of the initial scene)"
+  ],
+  "threshold": 0.5,
+  "metrics": [
+   "TP/FP/TN/FN",
+   "TPR/TNR (Wilson)",
+   "AUROC/AUPRC (family bootstrap)",
+   "calibration (ECE, 10 bins)",
+   "paired differences"
+  ],
+  "unknown": "UNKNOWN labels excluded from primary, reported separately"
+ },
+ "composition_3d": {
+  "runs": {
+   "main": [
+    "B0",
+    "H3",
+    "FLAT-INSERT",
+    "REC-ORDERED",
+    "GA"
+   ],
+   "g0": [
+    "REC-ORDERED",
+    "GA"
+   ],
+   "yonly": [
+    "GA-YPURE",
+    "GA-YONLY (labelled: Y-selected endpoints + X-DP ordering)"
+   ],
+   "notask": [
+    "H3",
+    "REC-ORDERED",
+    "GA"
+   ],
+   "x<s> (alternate feasibility bundles)": [
+    "H3",
+    "REC-ORDERED",
+    "GA"
+   ],
+   "seed<s> (full seed-matched bundles)": [
+    "H3",
+    "REC-ORDERED",
+    "GA"
+   ],
+   "cr": [
+    "REC-ORDERED (prop CR8)",
+    "GA (prop CR4)"
+   ],
+   "propmatch": [
+    "REC-ORDERED (prop S1)",
+    "GA (prop ANC64)"
+   ]
+  },
+  "policy": {
+   "selection": "S0",
+   "admission": "A1 margin 0.10",
+   "REC": "ANC64",
+   "GA": "S1 top-4",
+   "H": 5,
+   "has_multi": true,
+   "deadline_s": 180,
+   "deadline_scope": "end-to-end incl. floor and selection",
+   "floor": "same-model H<=3 (R6_FLOOR=final)"
+  },
+  "verification": "X_CHUNKED + endpoint Y + continuous replay (physical3d.py work, unchanged); one sealed plan per root and arm; no retries",
+  "timing_lane": "one composition run at a time, 4 concurrent shards x 2 dedicated CPUs (36-43), exclusive GPU; other CPU jobs on disjoint cores; host load logged"
+ },
+ "statistics": {
+  "paired": "root-level pairing, exact two-sided sign/McNemar test",
+  "ci": "family-cluster bootstrap 95% (2,000 resamples, seed 0)",
+  "multiplicity": "Holm within families: short ablations (per domain), Y-only, CR/CRXY/FC4, baselines (3D), native composition, long supervision (G0), task conditioning, seeds",
+  "rule": "nonsignificance is not equivalence; seeds are not independent roots"
+ },
+ "budget": {
+  "cpu_core_h": 500,
+  "gpu_process_h": 40,
+  "priorities": [
+   "integrity",
+   "clean training",
+   "primary short",
+   "native composition",
+   "independent feasibility",
+   "Y-only",
+   "secondary controls"
+  ]
+ },
+ "code": {
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/agg_short.py": "e16fb26b0f481e49a4a8c48fa104300203b5c494b8d7992d5610289fa2800b9b",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/audit_r9.py": "ecdf23e9b8acc755a02f41c8c241ac399cdd762c74997e17c2c2292a53ff9bb6",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/calib_yonly.py": "15bdc17b6dc4ca461957c90ba028160114599ac118d943e1dbbb3475633a6abc",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/evalsplit.py": "417ed7d0e989bec99085b6e220766d3f79c98ca254c71804416181dabbbbcb7e",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/feasgen.py": "a766e0c2c02292b75d1e9d5a21e24dff4e3aaab80cf4444c218674d2405fb3ad",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/inventory.py": "ddfb7a6ef0e466e8ecd30c76591fc9aadc7130fa6980caeee75df4ef5bd400d7",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/modelfreeze.py": "c4e4e7758268b0bdfba95b237657a1183792aa75e697e8040c7f19770728db62",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/probe.py": "e1341df5e687884ff936b899433229ea0e16679d30b3ba678765880e07a19707",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/protocol.py": "c11937c52b341a70868dc13c2139dc8dfca38196d117d5d7405493b7be21466e",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/r10eval.py": "e075ff00107949bf3a439192b98b633413009fe361adcba34004df28d3d713eb",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/seal.py": "7036b122db38fa7c8ece4f73d64aab4a9c19ceffcceb1f8989485aec6625269a",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/seedcache.py": "00a9bb63f4533130a1eae6365abeb1658c4de8bf1cac4b5ffb828f817e257909",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/split.py": "bf15e74cbba5779ae1b742f9ee4c167e34a269cc1d0ae71afe5e5b7ec707432d",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/test_public_loader.py": "119e44787540bd4d41233ba17c958d313f7e35037c1bf6cd491f11af32df98c4",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r10/test_release.py": "bfbd1b5ec5dae15b049db8d972dae544f3e2e9c5876cf16f0fb3111fd67438ce",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r6.py": "3513da45c4ce1d0966a519517b17b5e53d084352ac051ab61e86f3ab3b7b805a",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/planners.py": "6f27b62cfbb3ebedaa3a71572e51c2fe104cd32c1819c5805ba00481f9813aea",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/learn.py": "cbac864fc45703f4c1a4aee64fa34a3b0960c42c802b5cec1cab2bbe18fbbebb",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/xlearn.py": "57d38e2896d40867ee9c510ed752a2172e163a9454d187688b35b7fde1e98d09",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r7.py": "af3665de2f1a7cb912986a8b8f2b05e99b46a4836c17ecca03afdb4c56ef5e9d",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/kgt3/r8a.py": "e04f7b0f2f4b70a6fe75ab43344080987f7eba2132f0f4e158db0066e049800e",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/fig3_retarget/models.py": "f78c6f7d438ec3e22a219b0fb352fe3904f52fa30812b83058bebbb33158aa18",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/ablations_k3/verify.py": "dc4a4b52de1117121f760a015f9e0ff2c1853d513fa9291fcad11c15f4683388",
+  "/home/projects/long-horizon/naren_workspace/r10/code/approach_b_final/benchmark.py": "6d3db25d1efc7458b04a77632b99171854ca1a8ed31431ebb0f07915b0a58202"
+ }
+}

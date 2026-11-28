@@ -48,6 +48,9 @@ def main(out):
         "short_horizon": {
             "arms": SHORT_ARMS, "rule": {"noop_gate": 0.5, "eta": 0.3, "M": 4, "proposals": "S1 top-4", "search": "exhaustive ordered K <= 3"},
             "yonly": "p11 := pY(endpoint); identical pool / enumeration / rule; deterministic X-independent tie-break key(cost, m, D, canonical seq)",
+            "yonly_cal_thresholds": {d: json.loads((W / f"k3eval/runs/predictions/YONLY_CAL/files_{d}.json").read_text()) if (W / f"k3eval/runs/predictions/YONLY_CAL/files_{d}.json").exists() else "computed by the frozen rule from VAL (2D pending YONLY r10u)" for d in ("2d", "3d")},
+            "device_contract": "all learned predictions on CUDA (sampler RNG is device dependent)",
+            "nets_pass": "pool-sharing scoring arms may be computed in one shared-view pass (exact parity verified)",
             "yonly_cal": "VAL-only operating point: on the canonical VAL roster, noop gate g and admission eta for pY chosen so that Y-only's NOOP and "
                          "ABSTAIN rates equal FINAL's VAL NOOP and ABSTAIN rates (quantile matching of p_noop and best-endpoint pY); frozen before TEST",
             "rank_only": "corrective roots only: top-ranked nonempty sequence of the same pool (FINAL by p11, YONLY by pY); no stop rule",
@@ -59,7 +62,12 @@ def main(out):
                        "supplementary": "BENCH_SHORT (V3.4, exposed) and the pooled descriptive union (canonical successes / eligible denominators)"}},
         "baselines_3d": {"analytical": "E-M4M, MO-SeGMan, MS-MCTS: paper config, seed 0, 300 CPU-s budget (+ exact 60 s cut of the same runs); sanitized raw scenes",
                          "learned": "DISCO-Grid R1_ALL_succonly s0-s2, NOR-Grid full_s0 (frozen weights)", "reap": "teammate SHELF66V3 adaptation of REAP v1.0 (d2ba23d + patch), 12 h model, faithful protocol",
-                         "primary_roster": "TEST_SHORT_3D"},
+                         "primary_roster": "TEST_SHORT_3D",
+                         "contract_rule": "every baseline plan is scored under OUR task contract (H <= 3, move-once, distinct initially vacant destinations, target protected): "
+                                          "a plan violating it (e.g. REAP: > 3 moves, an object moved twice, an initially occupied destination, target set down mid-plan) "
+                                          "is a CONSTRAINT_VIOLATION failure in the primary metric and reported separately; sensitivity: compliant-only and native-plan counts",
+                         "reap_roster_note": "320/370 TEST_SHORT_3D roots are REAP v4-test roots; 50 are hard variants whose parents are REAP v4-test roots; none in REAP train/val",
+                         "timing": "learned baselines re-timed on a quiet host before the latency table; analytical budgets are CPU-s budgets, not latency"},
         "feasibility_3d": {"methods": ["PIGINet (no image)", "GRN", "SCNet", "ours: final stage-B Y (p_noop of the initial scene)"], "threshold": 0.5,
                            "metrics": ["TP/FP/TN/FN", "TPR/TNR (Wilson)", "AUROC/AUPRC (family bootstrap)", "calibration (ECE, 10 bins)", "paired differences"],
                            "unknown": "UNKNOWN labels excluded from primary, reported separately"},
@@ -72,7 +80,7 @@ def main(out):
                        "rule": "nonsignificance is not equivalence; seeds are not independent roots"},
         "budget": {"cpu_core_h": 500, "gpu_process_h": 40, "priorities": ["integrity", "clean training", "primary short", "native composition", "independent feasibility", "Y-only", "secondary controls"]},
         "code": {f: sha(f) for f in sorted(glob.glob(str(W / "code/approach_b_final/fig3_retarget/kgt3/r10/*.py"))) +
-                 [str(W / "code/approach_b_final/fig3_retarget/kgt3/" + x) for x in ("r6.py", "planners.py", "learn.py", "xlearn.py", "r7.py", "r8a.py")] +
+                 [str(W / "code/approach_b_final/fig3_retarget/kgt3" / x) for x in ("r6.py", "planners.py", "learn.py", "xlearn.py", "r7.py", "r8a.py")] +
                  [str(W / "code/approach_b_final/fig3_retarget/models.py"), str(W / "code/approach_b_final/ablations_k3/verify.py"), str(W / "code/approach_b_final/benchmark.py")]}}
     Path(out).write_text(json.dumps(P, indent=1))
     print(hashlib.sha256(Path(out).read_bytes()).hexdigest())
