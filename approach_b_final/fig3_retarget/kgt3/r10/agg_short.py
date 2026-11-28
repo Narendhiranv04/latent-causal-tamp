@@ -15,7 +15,9 @@ import numpy as np
 
 FAMILIES = {"ablation": ["B0", "UNCOUPLED", "ORDINV", "DIRECT", "UNIFORM4", "TASKFM", "NOTASK", "M1", "C1"], "yonly": ["YONLY", "YONLY_CAL"],
             "generative": ["CR", "CRXY", "FC4"], "representation": ["REP_A1", "REP_M1", "REP_G0"], "seeds": ["FINAL_X0", "FINAL_X1", "FINAL_X2", "SEED0", "SEED1", "SEED2"],
-            "baselines": ["BL_em4m", "BL_mosegman", "BL_msmcts", "BL_disco_s0", "BL_disco_s1", "BL_disco_s2", "BL_nor", "BL_reap"]}
+            "baselines": ["BL_em4m_b300", "BL_mosegman_b300", "BL_msmcts_b300", "BL_disco_s0", "BL_disco_s1", "BL_disco_s2", "BL_nor", "BL_reap"],
+            "baselines_60s_cut": ["BL_em4m_b60_cut300", "BL_mosegman_b60_cut300", "BL_msmcts_b60_cut300"],
+            "rank_only": ["FINAL_RANK", "YONLY_RANK"]}
 
 
 def sha(p):
@@ -72,23 +74,29 @@ def metrics(rows):
     return out
 
 
-def main(k3, arms_json, out):
+def main(k3, arms_json, out, split="r10u"):
     k3 = Path(k3); arms = json.loads(Path(arms_json).read_text())
-    ver = k3 / "runs/verification/r10u"
+    ver = k3 / "runs/verification" / split
     reg, stats = [], {}
     for dom, alist in arms.items():
-        P = {json.loads(l)["root_id"]: json.loads(l) for l in open(k3 / f"runs/public/private_r10u_{dom}.jsonl")}
+        P = {json.loads(l)["root_id"]: json.loads(l) for l in open(k3 / f"runs/public/private_{split}_{dom}.jsonl")}
         res = {}
         for a in alist:
             f = ver / f"results_{a}_{dom}.jsonl"
+            if split != "r10u" and a == "FINAL":                         # pair TEST-only baselines with FINAL on the identical TEST roots
+                f = k3 / "runs/verification/r10u" / f"results_FINAL_{dom}.jsonl"
             if f.exists():
-                res[a] = {json.loads(l)["root_id"]: json.loads(l) for l in open(f)}
+                res[a] = {k: v for k, v in ((json.loads(l)["root_id"], json.loads(l)) for l in open(f)) if k in P}
                 assert set(res[a]) == set(P), (a, dom, "denominator differs from the roster")
-        for track in ("TEST_SHORT", "BENCH_SHORT", "UNION"):
+                vf = k3 / "runs/predictions" / a / "CONTRACT_VIOLATIONS.json"
+                if vf.exists():                                          # frozen contract rule: violating plans are failures, never ABSTAIN credit
+                    for k in json.loads(vf.read_text()):
+                        res[a][k] = {**res[a][k], "outcome": "CONSTRAINT_VIOLATION", "decision": "REPAIR"}
+        for track in (("TEST_SHORT", "BENCH_SHORT", "UNION") if split == "r10u" else ("TEST_SHORT",)):
             ids = [r for r in P if track == "UNION" or P[r]["r10_track"] == track]
             for a, R in res.items():
                 m = metrics([R[i] for i in ids])
-                fs = ver / f"results_{a}_{dom}.jsonl"
+                fs = ver / f"results_{a}_{dom}.jsonl" if (ver / f"results_{a}_{dom}.jsonl").exists() else k3 / "runs/verification/r10u" / f"results_{a}_{dom}.jsonl"
                 files = k3 / "runs/predictions" / a / f"files_{dom}.json"
                 reg.append({"release": "LEGOLAS_FINAL_v1", "domain": dom, "track": track, "arm": a, "roster": "r10u", "n_roots": len(ids),
                             "roster_private_sha256": sha(k3 / f"runs/public/private_r10u_{dom}.jsonl"), "results_file": str(fs), "results_sha256": sha(fs),
@@ -118,4 +126,4 @@ def main(k3, arms_json, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
