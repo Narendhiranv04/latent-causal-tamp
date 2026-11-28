@@ -22,6 +22,7 @@ KG = HERE.parent
 sys.path[:0] = [str(KG / "mcts_poc"), str(KG), str(KG.parent), str(KG.parent.parent)]
 sys.path.append(str(HERE))                                   # appended: the stdlib `trace` module is never shadowed
 import hcap as HC  # noqa: E402
+import pwfix as PW  # noqa: E402
 TR = None
 
 
@@ -101,7 +102,7 @@ def run_one(fz, fzF, row, arm, pcfg, cfg_json, H, horizon, trace_on, xcap=None):
             "select_wall_s", "deadline_overrun_s", "cap_overrun", "counters", "floor_counters", "selection_readouts", "n_candidates", "incumbent_from_stop", "p_noop")
     plan = {k: out.get(k) for k in keep}
     info = out.get("info") or {}
-    plan.update(mode=info.get("mode"), exhausted=info.get("exhausted"), scores=info.get("scores"), per_size=info.get("per_size"), n_evals=info.get("n_evals"),
+    plan.update(mode=info.get("mode"), exhausted=info.get("exhausted"), dead_selections=info.get("dead_selections"), scores=info.get("scores"), per_size=info.get("per_size"), n_evals=info.get("n_evals"),
                 iterations=info.get("iterations"), nodes=info.get("nodes"), timing=info.get("timing"), rec_stop=info.get("stop"),
                 rec_counters=info.get("counters"), rec_pool=info.get("pool"))
     seeds = [s["seed"] for s in (out.get("tree") or {}).get("children", [])] if arm.startswith("REC") else []
@@ -136,7 +137,7 @@ def plan(a):
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     done = {(r["root_id"], r["arm"]) for r in jl(out)}
     warm = False
-    with HC.install(a.mexact, a.beam, a.top), open(out, "a") as f:
+    with HC.install(a.mexact, a.beam, a.top), PW.install(bool(a.pwfix)), open(out, "a") as f:
         for k_, (rid, row) in enumerate(rows):
             if k_ % n_ != i_:
                 continue
@@ -148,7 +149,7 @@ def plan(a):
                 if (rid, arm) in done:
                     continue
                 r = run_one(fz, fzF, row, arm, pcfg, cfg_json, a.H, a.horizon, bool(a.trace), a.xcap)
-                r["tag"] = a.tag
+                r["tag"] = a.tag; r["pw_fix"] = bool(a.pwfix)
                 s = json.dumps(r, default=str)
                 r["resources"]["record_bytes"] = len(s)
                 f.write(json.dumps(r, default=str) + "\n"); f.flush()
@@ -336,6 +337,7 @@ if __name__ == "__main__":
     ap.add_argument("--shard", default="0/1"); ap.add_argument("--roots", default=None); ap.add_argument("--trace", type=int, default=1)
     ap.add_argument("--mexact", type=int, default=None); ap.add_argument("--beam", type=int, default=None); ap.add_argument("--top", type=int, default=None)
     ap.add_argument("--xcap", type=int, default=None); ap.add_argument("--audit-open", default=None); ap.add_argument("--tag", default="pilot")
+    ap.add_argument("--pwfix", type=int, default=1)
     a = ap.parse_args()
     if a.cmd == "plan":
         a.roster, a.config, a.out = a.args[:3]

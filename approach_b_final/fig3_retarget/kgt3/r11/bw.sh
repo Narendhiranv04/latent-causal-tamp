@@ -19,7 +19,7 @@ hostlog() { echo "{\"utc\": \"$(date -u +%FT%TZ)\", \"tag\": \"$1\", \"load\": \
 acct() {  # acct LABEL GPU(0/1) CMD...   -> wall, cpu (user+sys), peak RSS (KB) of the whole command tree
   local lab=$1 g=$2; shift 2; local t0=$(date +%s.%N); hostlog start_$lab
   /usr/bin/time -f "%e %U %S %M" -o $O/.t_$lab.txt nice -n 10 "$@"; local rc=$?
-  read e u s mx < $O/.t_$lab.txt; hostlog end_$lab
+  read e u s mx < <(tail -1 $O/.t_$lab.txt); case $e in ""|*[!0-9.]*) e=$(echo "$(date +%s.%N) - $t0" | bc); u=$e; s=0; mx=0;; esac; hostlog end_$lab
   echo "{\"label\": \"$lab\", \"gpu\": $g, \"wall_s\": $e, \"cpu_s\": $(echo "$u + $s" | bc), \"maxrss_kb\": $mx, \"rc\": $rc, \"start\": $t0, \"host\": \"blackwell\"}" >> $O/resources.jsonl
 }
 gpu_ok() { read u t <<< $(nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits | tr -d ','); [ $u -lt 36000 ] && [ $t -lt 30 ] || { echo "GPU busy ($u MiB, $t %): refusing"; exit 3; }; }
@@ -43,11 +43,17 @@ A={r['root_id']: r['plan'] for r in map(json.loads, open('$O/parity/hist_r9_rec.
 rows=[{'root_id': k, 'identical': R[k]['seq']==A[k]['seq'] and R[k]['partition']==A[k]['partition'] and R[k]['decision']==A[k]['decision'], 'budget_stop_ref': R[k].get('budget_stop'), 'ref': [R[k]['decision'], R[k]['seq']], 'new': [A[k]['decision'], A[k]['seq']]} for k in sorted(A) if k in R]
 print(json.dumps({'n': len(rows), 'identical': sum(r['identical'] for r in rows), 'rows': rows}, indent=1))" > $O/parity/PARITY_HIST_REC_R9.json ;;
 prof_dp)     gpu_ok; acct prof_dp 1 taskset -c 12 $PYG profile_h.py dp $DEVR $CFG $O/prof/dp.jsonl --roots $DEV --exact-max 8 --reps 2 > $O/prof/dp.log 2>&1 ;;
-prof_plan)   gpu_ok   # GA-MCTS + REC-A1 at H = 5, 8, 12 on 4 DEV roots (60 s horizon; profiling only)
+prof_plan)   gpu_ok   # GA-MCTS + REC-A1 at H = 5, 8, 12 on 4 DEV roots (45 s horizon; profiling only)
              i=0; for H in 5 8 12; do c=$((12+i)); i=$((i+1))
-             acct prof_plan_H$H 1 taskset -c $c $PYG pilot.py plan $DEVR $CFG $O/prof/plan_H$H.jsonl --arms GA-MCTS,REC-A1 --H $H --horizon 60 --roots $DEV --tag prof_H$H > $O/prof/plan_H$H.log 2>&1 & done; wait ;;
+             acct prof_plan_H$H 1 taskset -c $c $PYG pilot.py plan $DEVR $CFG $O/prof/plan_H$H.jsonl --arms GA-MCTS,REC-A1 --H $H --horizon 45 --roots $DEV --tag prof_H$H > $O/prof/plan_H$H.log 2>&1 & done; wait ;;
 plan)        gpu_ok   # MAIN PILOT: 36 public roots x {REC-A1, REC-PERM, GA-MCTS}, H_max 12, 300 s, full traces, 4 shards
              for i in 0 1 2 3; do acct plan_$i 1 taskset -c $((12+i)) $PYG pilot.py plan $ROS $CFG $O/pilot/trace_$i.jsonl --H 12 --horizon 300 --shard $i/4 --audit-open $O/pilot/OPEN_AUDIT_$i.json > $O/pilot/plan_$i.log 2>&1 & done; wait ;;
+beamval)     gpu_ok; acct beamval 1 taskset -c ${2:-14} $PYG beamval.py run $ROS $CFG $O/prof/beamval.jsonl $O/pilot/trace_*.jsonl --per-root 30 --mmax 8 > $O/prof/beamval.log 2>&1 ;;
+beamcmp)     gpu_ok   # ONLINE beam-vs-exact: GA-MCTS H = 8, m_exact 8 (exact everywhere) vs 6 (beam for m = 7, 8), 6 DEV roots, 120 s, same lane type
+             D8=$($PYG -c "import json,hashlib; ids=[json.loads(l)['root_id'] for l in open('$DEVR')]; print(','.join(sorted(ids, key=lambda r: hashlib.sha256(('R11-BCMP|'+r).encode()).hexdigest())[:6]))")
+             acct beamcmp_m8 1 taskset -c 12 $PYG pilot.py plan $DEVR $CFG $O/prof/beamcmp_m8.jsonl --arms GA-MCTS --H 8 --horizon 120 --mexact 8 --roots $D8 --tag beamcmp_m8 > $O/prof/beamcmp_m8.log 2>&1 &
+             acct beamcmp_m6 1 taskset -c 13 $PYG pilot.py plan $DEVR $CFG $O/prof/beamcmp_m6.jsonl --arms GA-MCTS --H 8 --horizon 120 --mexact 6 --roots $D8 --tag beamcmp_m6 > $O/prof/beamcmp_m6.log 2>&1 &
+             wait ;;
 seal)        cp $ROS $O/pilot/PUBLIC.jsonl; $PYG pilot.py seal $O/pilot ;;
 jobs)        $PY3D pilot.py jobs $O/pilot $M/eval_inputs/PRIVATE_pilot.json ${2:-5000} ;;
 phys)        cd $C/fig3_retarget; acct phys 0 $PY3D physical3d.py work $O/pilot/jobs.json $O/pilot/phys.jsonl ${2:-8} 4 5000 ${3:-12.0} > $O/pilot/phys.log 2>&1 ;;

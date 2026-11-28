@@ -195,3 +195,17 @@ def test_no_physical_modules_and_no_evaluator_reads():
 
 def test_scan_tokens_detects():
     assert TR.scan_tokens({"a": {"witness": 1}, "b": [{"L_ref": 4}]}) == ["/a/witness", "/b[0]/L_ref"]
+
+
+def test_pwfix_unsticks_progressive_widening(patched):
+    import pwfix
+    fz = FakeFz(D7)
+    S = MG.Search(fz, row(D7), {**PL.CFG, **INF, "H": {"3d": 5}, "mcts": {**MG.MCFG, "expand": "PW", "pw_k": 1.0, "pw_alpha": 0.5}}, {"cands": [], "info": {}})
+    n = MG.Node(()); k = MG.Node(((0, 10),)); k.done = True
+    n.kids, n.untried, n.N = [k], [(1, 11)], 1                              # PW limit ceil(1 * 1^.5) = 1 reached, the only child exhausted
+    assert not S.can_expand(n)                                            # historical PoC: stuck (select returns None forever)
+    with pwfix.install(True):
+        assert S.can_expand(n)
+    with pwfix.install(False):
+        assert not S.can_expand(n)
+    assert MG.Search.can_expand.__name__ == "can_expand" and not S.can_expand(n)

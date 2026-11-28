@@ -81,5 +81,21 @@
   "../r6.py": "95e4e72ba243e4b24c50df2853e0cba9916a3628b38c86d50a188ab331431640",
   "../r53.py": "e84a4057df9fe9033318519ef1720a8f8f3b3460d53daea459cb7c629ed29251",
   "../../physical3d.py": "91597b8da9be2ddfa1c687f1b3911c040ef2fdf74e77e1b59aa2044bf2a84524"
- }
+ },
+ "amendments": [
+  {
+   "utc": "2026-11-28T20:24:35Z",
+   "before_any_pilot_outcome": true,
+   "change": "GA-MCTS runs with pwfix.install(True): a PW node may also expand when all existing children are done (fixes the mcts_poc dead-selection spin; diagnosed on DEV root 3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3 at H5/240 s: without fix last evaluation at 60.8 s then 174 s idle in select(), 1,171 evals; with fix 5,012 evals to the deadline). Historical behaviour reproducible with --pwfix 0.",
+   "also": "cost cuts declared before outcomes: prof_plan horizon 45 s; online beam-vs-exact comparison on 6 DEV roots (H 8, 120 s, m_exact 8 vs 6); offline beam re-scoring on pilot traces (beamval.py). Generation-cost measurement: fresh K3 parents (namespace r11p, 40 slots, VAL-template K3 specs), 4 workers CPUs 18-21, 90 min dispatch + drain, hard stop 210 min (budget <= 14 CPU-h).",
+   "code_sha256": {
+    "pwfix.py": "b82eb9147b82174f3d8555e1cbd7a2040c526b14efeb1198c00ed914aee4bad4",
+    "pilot.py": "89129854a8c9b8a97fb8835ed683165468990e741a3cecfa25e2df0f75a72276",
+    "trace.py": "195862de566d44baa425f366d1b5b43dd5b24e20b7ab3586dfc7a065b5f2dcd8",
+    "hcap.py": "9160db23711453d4541f49752d0a4e3b9c400254022ce99555ad43088d5a0029",
+    "beamval.py": "491d24fa155202aea9da6c6a36e6bd1fd9d67805ad9d66c5a01f6d9c8d0091db",
+    "bw.sh": "ca5f4bffbbf3a5e654debdf284ea8568b12039e2aec21d3a364f5808723a894e"
+   }
+  }
+ ]
 }
