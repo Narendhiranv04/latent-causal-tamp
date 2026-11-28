@@ -103,12 +103,27 @@ class Frozen:
         """R10.7: per-object destinations ranked by frequency over the CR cVAE's complete-repair hypotheses (<= 3 actions) sampled at THIS public
         (possibly hypothetical / retargeted) scene; ties by cell.  Model = env R10_CR_MODEL; the same 256-sample budget as the R8A CR arms."""
         import collections, os
-        if getattr(self, "_crm", None) is None:
-            sys.path.insert(0, str(HERE.parent / "complete_repair_cvae"))
-            import infer as INF
-            self._crm = INF.load_cr(os.environ["R10_CR_MODEL"], self.dev)[0]
-        import infer as INF
-        import data as CRD
+        import importlib.util
+        if getattr(self, "_crm", None) is None:                         # load complete_repair_cvae/{infer,data}.py by path (module-name clash)
+            crd = HERE.parent / "complete_repair_cvae"
+            sys.path.insert(0, str(crd))
+            mods, saved = {}, {k: sys.modules.get(k) for k in ("data", "train", "model")}
+            try:
+                for nm in ("data", "model", "train", "infer"):          # infer.py imports `data` and `from train import load` (names clash with r3)
+                    sp = importlib.util.spec_from_file_location(f"cr_{nm}", crd / f"{nm}.py"); m = importlib.util.module_from_spec(sp)
+                    sys.modules[f"cr_{nm}"] = m
+                    if nm != "infer":
+                        sys.modules[nm] = m
+                    sp.loader.exec_module(m); mods[nm] = m
+            finally:
+                for k, v in saved.items():                               # restore the planner's own modules
+                    if v is None:
+                        sys.modules.pop(k, None)
+                    else:
+                        sys.modules[k] = v
+            self._crmod = mods
+            self._crm = mods["infer"].load_cr(os.environ["R10_CR_MODEL"], self.dev)[0]
+        INF, CRD = self._crmod["infer"], self._crmod["data"]
         b1 = INF.enc_t(self.dom, row, self.dev, CRD.scalers(self.dom))
         P = INF.make_pool(self._crm, self.dom, row, b1, budget, 0)
         seqs, _ = INF.prefix(P, budget)
