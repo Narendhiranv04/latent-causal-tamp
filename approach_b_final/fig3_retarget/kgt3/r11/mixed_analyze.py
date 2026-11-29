@@ -74,6 +74,8 @@ def main(out, private, policy, bdir, odir=None, bl=None):
     rows = collections.defaultdict(dict)                     # root -> arm -> {o, wall, m, decision}
     meta = {}
     for (rid, arm), r in tr.items():
+        if rid not in PV:                                                      # other split / cohort
+            continue
         p = r["plan"]; s = st.get((rid, arm, "final"))
         rows[rid][arm] = {"o": outcome(stratum(PV[rid]), p["decision"], s), "wall": p["wall_s"], "m": len(p["seq"] or []), "dec": p["decision"],
                           "x": (p.get("counters") or {}).get("x_unique")}
@@ -106,6 +108,8 @@ def main(out, private, policy, bdir, odir=None, bl=None):
     if odir:
         otr, _, ost = load_dir(odir, bdir)
         for (rid, arm), r in otr.items():
+            if rid not in PV:
+                continue
             p = r["plan"]
             rows[rid][arm] = {"o": outcome(meta.get(rid, stratum(PV[rid])), p["decision"], ost.get((rid, arm, "final"))), "wall": p["wall_s"],
                               "m": len(p["seq"] or []), "dec": p["decision"], "stopped": bool(r.get("stop_event")), "x": (p.get("counters") or {}).get("x_unique")}
@@ -114,7 +118,7 @@ def main(out, private, policy, bdir, odir=None, bl=None):
         bsel = json.loads(Path(sf).read_text()); bph = {r["key"]: r for r in jl(pf) if not r.get("censored")}
         for s in bsel:
             rid = s["root_id"]
-            if rid not in rows:
+            if rid not in rows or rid not in meta:
                 continue
             v = "NO_REPAIR" if s["status"] == "NO_REPAIR" else (succ(bph[s["job"]]) if s.get("job") in bph else "UNVERIFIED")
             rows[rid]["BL:" + s["method"]] = {"o": outcome(meta[rid], s["decision"], v), "dec": s["decision"], "m": s.get("m", 0), "wall": None}
