@@ -82,6 +82,19 @@ def load(dirs):
         loc_j = json.loads((d / "jobs_local.json").read_text()) if (d / "jobs_local.json").exists() else []
         loc_r = {r["key"]: r for f in sorted(d.glob("phys_local*.jsonl")) for r in jl(f) if not r.get("censored")}
         cps = {(c["root_id"], c["arm"]): c["points"] for c in jl(d / "CHECKPOINTS.jsonl")}
+        ext = Path(str(d) + "/../ext/phys_ext.jsonl")                       # pilot plans > 6 relocations, verified post-seal under R11_EXT_12
+        if ext.exists():
+            for r in jl(ext):
+                if r["key"].startswith("EXTGT6|"):
+                    ph["R11P|" + r["key"][len("EXTGT6|"):]] = r
+            for s_ in sel:
+                if s_["status"].startswith("UNVERIFIABLE") and s_.get("seq"):
+                    b, t = [], 0
+                    for g in s_["partition"]:
+                        t += g; b.append(t)
+                    k = f"R11P|{s_['root_id']}|{json.dumps(s_['seq'])}|{json.dumps(b)}"
+                    if k in ph:
+                        s_["job"] = k; s_["status"] = "EXT_VERIFIED_POST_SEAL"
         R.append({"dir": str(d), "PV": PV, "tr": tr, "sel": sel, "ph": ph, "cps": cps, "loc_j": loc_j, "loc_r": loc_r, "GD": GD})
     return R
 
