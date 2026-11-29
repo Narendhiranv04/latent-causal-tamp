@@ -237,10 +237,13 @@ def jobs(d, private, cap=5000, local_per_root=6):
     recs = {}
     for f in sorted(d.glob("trace_*.jsonl")):
         for r in jl(f):
-            recs[(r["root_id"], r["arm"])] = r
+            if r["root_id"] in PV:                                          # roots excluded from the final private index are never evaluated
+                recs[(r["root_id"], r["arm"])] = r
     seen, jb, sel = {}, [], []
     for c in jl(d / "CHECKPOINTS.jsonl"):
         rid = c["root_id"]
+        if rid not in PV:                                                   # root excluded from the final private index (e.g. fresh slot-order rule): never evaluated
+            continue
         r = recs[(rid, c["arm"])]
         for p in c["points"]:
             base = {"root_id": rid, "arm": c["arm"], "point": p["point"], "seq": p["seq"], "partition": p["partition"], "decision": p["decision"], "m": p["m"]}
