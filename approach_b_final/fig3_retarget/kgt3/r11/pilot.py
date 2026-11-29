@@ -192,8 +192,9 @@ def checkpoints(r):
         k = json.dumps([c["seq"], c["partition"]]) if c else d
         if k != last:
             inc.append((e["t"], e["n_evals"])); last = k
-    if len(inc) > MAX_INC:
-        inc = [inc[round(i * (len(inc) - 1) / (MAX_INC - 1))] for i in range(MAX_INC)]
+    mi = int(os.environ.get("R11_MAX_INC", MAX_INC))                    # A3: MIXED / fresh evaluation verifies the time grid + final only (0)
+    if len(inc) > mi:
+        inc = [inc[round(i * (len(inc) - 1) / (mi - 1))] for i in range(mi)] if mi > 1 else []
     for t, n in inc:
         at(f"inc@{t}", t=t)
     return pts
