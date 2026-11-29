@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{MIXED-469 (dev-exposed fixed benchmark): verified success under the common R11\_EXT\_12 evaluator. K0 counts NOOP or verified repair; NONE counts verified repairs found (historical $\le$3 no-witness, not certified infeasible). Corrective = K1--K3 + L$_{ref}$ 4/5 (n = 340).}
+\label{tab:r11-mixed}
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Method & K0 & K1 & K2 & K3 & L4 & L5 & NONE & Corrective & 95\% CI & mean wall (s)\\
+\midrule
+GA-MCTS (budget-only, 300 s) & 66/67 & 35/53 & 74/86 & 81/102 & 50/68 & 16/31 & 9/62 & 256/340 & [0.70, 0.80] & 132.92\\
+GA-MCTS-ADAPT (online, G-CAL) & 66/67 & 35/53 & 76/86 & 88/102 & 51/68 & 14/31 & 10/62 & 264/340 & [0.73, 0.82] & 89.23\\
+GA-MCTS + G-CAL (same path) & 66/67 & 35/53 & 76/86 & 88/102 & 50/68 & 15/31 & 9/62 & 264/340 & [0.73, 0.82] & 92.31\\
+GA-MCTS + G-SHORT (short-only, same path) & 66/67 & 35/53 & 76/86 & 84/102 & 49/68 & 15/31 & 9/62 & 259/340 & [0.71, 0.80] & 89.16\\
+REC-A1 ($\Delta Y\ge.10$) & 66/67 & 32/53 & 74/86 & 86/102 & 41/68 & 12/31 & 4/62 & 245/340 & [0.67, 0.77] & 8.36\\
+REC-A1 + G-CAL (same path) & 66/67 & 33/53 & 76/86 & 85/102 & 41/68 & 12/31 & 4/62 & 247/340 & [0.68, 0.77] & 7.27\\
+REC-PERM (no $\Delta Y$ gate) & 66/67 & 31/53 & 75/86 & 88/102 & 50/68 & 10/31 & 2/62 & 254/340 & [0.70, 0.79] & 6.74\\
+REC-PERM + G-CAL (same path) & 66/67 & 32/53 & 77/86 & 87/102 & 49/68 & 10/31 & 2/62 & 255/340 & [0.70, 0.79] & 5.63\\
+REC-CAL (online) & 66/67 & 32/53 & 77/86 & 89/102 & 30/68 & 11/31 & 5/62 & 239/340 & [0.65, 0.75] & 5.29\\
+REAP & 67/67 & 48/53 & 49/86 & 25/102 & 16/68 & 7/31 & 0/62 & 145/340 & [0.38, 0.48] & --\\
+E-M4M (300 CPU-s) & 65/67 & 46/53 & 55/86 & 29/102 & 10/68 & 3/31 & 0/62 & 143/340 & [0.37, 0.47] & --\\
+MS-MCTS (300 CPU-s) & 66/67 & 41/53 & 29/86 & 16/102 & 1/68 & 0/31 & 0/62 & 87/340 & [0.21, 0.30] & --\\
+DISCO-Grid & 45/67 & 28/53 & 29/86 & 26/102 & 1/68 & 0/31 & 0/62 & 84/340 & [0.20, 0.30] & --\\
+MO-SeGMan (300 CPU-s) & 65/67 & 40/53 & 29/86 & 2/102 & 2/68 & 0/31 & 0/62 & 73/340 & [0.17, 0.26] & --\\
+NOR-Grid & 58/67 & 18/53 & 19/86 & 2/102 & 2/68 & 0/31 & 0/62 & 41/340 & [0.09, 0.16] & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% paired (corrective, exact sign test): GA-MCTS+G-CAL vs GA-MCTS: +12/-4 (2.35 pp, p=0.0768); GA-MCTS-ADAPT vs GA-MCTS: +13/-5 (2.35 pp, p=0.0963); REC-CAL vs REC-A1: +12/-18 (-1.76 pp, p=0.362); REC-CAL vs REC-PERM: +14/-29 (-4.41 pp, p=0.0315); REC-A1+G-CAL vs REC-A1: +4/-2 (0.59 pp, p=0.688); GA-MCTS+G-SHORT vs GA-MCTS: +8/-5 (0.88 pp, p=0.581); GA-MCTS vs REC-A1: +43/-32 (3.24 pp, p=0.248); GA-MCTS vs BL:em4m: +148/-35 (33.24 pp, p=9.74e-18); GA-MCTS vs BL:reap: +145/-34 (32.65 pp, p=1.59e-17); REC-CAL vs BL:em4m: +133/-37 (28.24 pp, p=6.51e-14)
