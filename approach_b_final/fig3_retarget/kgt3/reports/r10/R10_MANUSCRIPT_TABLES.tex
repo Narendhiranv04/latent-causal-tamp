@@ -1,0 +1,72 @@
+% R10 manuscript tables (generated from the R10 registry: agg/short3d_r10u.json, agg/short2d_r10u.json, agg/short3d_r10t.json,
+% feas/FEAS_INDEPENDENT.json, agg/comp3d.json).  Primary short-horizon roster = TEST_SHORT (held-out, historically outcome-exposed).
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.49\linewidth}\centering
+\textbf{(a) Component ablations (TEST\_SHORT, task \%)}\\[2pt]
+\begin{tabular}{llrr}
+\toprule
+ & Arm & 3D & 2D \\
+\midrule
+ & \textbf{Ours (final)} & \textbf{81.7} & \textbf{59.5} \\
+\midrule
+\multirow{4}{*}{\rotatebox{90}{Scoring}} & w/o X (Y-only) & 46.1$^\ast$ & 42.5$^\ast$ \\
+ & order-invariant X & 68.9$^\ast$ & 48.0$^\ast$ \\
+ & w/o X/Y coupling & 78.4 & 54.3 \\
+ & direct Z & 75.9 & 53.3 \\
+\midrule
+\multirow{3}{*}{\rotatebox{90}{Prop.}} & uniform & 64.7$^\ast$ & 42.7$^\ast$ \\
+ & flow matching & 79.7 & 55.8 \\
+ & w/o task & 80.5 & 61.8 \\
+\midrule
+\multirow{2}{*}{\rotatebox{90}{Sel.}} & top-1 dest. & 61.8$^\ast$ & 34.9$^\ast$ \\
+ & single cand. & 13.3$^\ast$ & 12.1$^\ast$ \\
+\midrule
+\multirow{2}{*}{\rotatebox{90}{Gen.}} & CR alone & 51.9$^\ast$ & 45.0$^\ast$ \\
+ & CR + our X/Y & 85.1 & 57.8 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\textbf{(b) 3D rearrangement (TEST\_SHORT\_3D, 241 tasks)}\\[2pt]
+\begin{tabular}{lrl}
+\toprule
+Method & SR \% & Budget / time \\
+\midrule
+\textbf{Ours} & \textbf{81.7} & GPU, 0.3 s med. \\
+E-M4M & 53.9 & 300 CPU-s \\
+REAP$^\dagger$ & 50.2 & $\sim$150--200 s CPU \\
+MS-MCTS & 35.7 & 300 CPU-s \\
+DISCO-Grid & 34.4 & 9 ms \\
+MO-SeGMan & 29.5 & 300 CPU-s \\
+NOR-Grid & 16.2 & 67 ms \\
+\bottomrule
+\end{tabular}\\[6pt]
+\textbf{(c) 3D target feasibility (TEST\_FEAS\_3D, 319)}\\[2pt]
+\begin{tabular}{lrrr}
+\toprule
+Method & TPR & TNR & AUROC \\
+\midrule
+PIGINet & .929 & .917 & \textbf{.974} \\
+\textbf{Ours (Y)} & \textbf{.947} & .840 & .963 \\
+GRN & .850 & .908 & .949 \\
+SCNet & .805 & \textbf{.927} & .945 \\
+\bottomrule
+\end{tabular}\\[6pt]
+\textbf{(d) 3D composition (BENCH\_COMP\_3D, 99)}\\[2pt]
+\begin{tabular}{lrrrr}
+\toprule
+Method & $L_{ref}{=}4$ & $L_{ref}{=}5$ & All & Med. s \\
+\midrule
+Ours $H\!\le\!3$ & 21/68 & 0/31 & 21 & 0.2 \\
+Recursive (3A) & 41/68 & 13/31 & 54 & 7.2 \\
+Global (3B) & 49/68 & 14/31 & \textbf{63} & 58.5 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{R10 final results. $^\ast$: paired difference vs.\ Ours significant (family-cluster bootstrap 95\% CI excludes 0, Holm-corrected sign test).
+$^\dagger$REAP: teammate SHELF66 adaptation (12 h model); 48 plans violating the common task contract are counted as failures.
+TEST\_SHORT is held out from all training and selection but its outcomes were viewed for earlier model generations; BENCH\_COMP\_3D is a previously
+evaluated fixed benchmark. Reference lengths are verified witness lengths, not certified minima. Times in (b) were measured on a shared host.}
+\end{table*}
