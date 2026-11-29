@@ -12,6 +12,6 @@ cd $P
 case $1 in
 plan) N=$2; C=$3; for i in $(seq 0 $((N-1))); do acct plan_$i 1 taskset -c $((C+i)) $PYG pilot.py plan $ROS $CFG $O/trace_$i.jsonl --arms $ARMS --H 12 --horizon 300 --mexact 8 --pwfix 1 --shard $i/$N --audit-open $O/OPEN_AUDIT_$i.json --tag $(basename $O) > $O/plan_$i.log 2>&1 & done; wait ;;
 seal) cp $ROS $O/PUBLIC.jsonl; $PYG pilot.py seal $O ;;
-jobs) $PY3D pilot.py jobs $O $M/eval_inputs/PRIVATE_mixed469.json ;;
+jobs) $PY3D pilot.py jobs $O ${PRIV:-$M/eval_inputs/PRIVATE_mixed469.json} ;;
 phys) acct phys 0 $PY3D phys_ext.py work $O/jobs.json $O/phys.jsonl $2 $3 50000 $4 > $O/phys.log 2>&1 ;;
 esac
