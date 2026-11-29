@@ -1,0 +1,136 @@
+diff -ru r10/baselines/learned/code/disco_grid/data.py r11/bl_audit/learned_varH/disco_grid/data.py
+--- r10/baselines/learned/code/disco_grid/data.py	2026-11-17 01:10:53.842892964 +0530
++++ r11/bl_audit/learned_varH/disco_grid/data.py	2026-11-29 22:09:10.831958985 +0530
+@@ -17,6 +17,7 @@
+ from typing import Any
+ 
+ import numpy as np
++H_MAX = int(os.environ.get("DISCO_H", "3"))  # R11 baseline-audit Exp A: variable-horizon inference (3 = original adaptation)
+ 
+ ABF_ROOT = Path(os.environ.get("ABF_ROOT", "/scratch/nav/approachb_final"))
+ DISCO_ROOT = Path(os.environ.get("DISCO_ROOT", "/scratch/nav/disco_grid"))
+@@ -184,7 +185,7 @@
+     cells = list(map(int, inp["cells0"]))
+     for o, d in prefix:
+         cells[int(o)] = int(d)
+-    if depth >= 3:
++    if depth >= H_MAX:
+         return {
+             "eligible_objects": [],
+             "legal_destinations": [],
+@@ -211,8 +212,8 @@
+     if not seq:
+         return []
+     violations = []
+-    if len(seq) > 3:
+-        violations.append("length_gt_3")
++    if len(seq) > H_MAX:
++        violations.append("length_gt_H")
+     objs = [int(o) for o, _ in seq]
+     dests = [int(d) for _, d in seq]
+     if len(set(objs)) != len(objs):
+diff -ru r10/baselines/learned/code/disco_grid/env.py r11/bl_audit/learned_varH/disco_grid/env.py
+--- r10/baselines/learned/code/disco_grid/env.py	2026-11-17 01:02:28.825130516 +0530
++++ r11/bl_audit/learned_varH/disco_grid/env.py	2026-11-29 22:09:10.832959025 +0530
+@@ -1009,7 +1009,7 @@
+             legal_cells=[int(c) for c in inp["legal_cells"]],
+             cell_xy=dict(inp["cell_xy"]),
+             moved_mask=list(state.moved_mask),
+-            remaining_steps=3 - state.depth,
++            remaining_steps=D.H_MAX - state.depth,
+             eligible_objects=leg_info["eligible_objects"],
+             legal_destinations=leg_info["legal_destinations"],
+             can_stop=True,
+diff -ru r10/baselines/learned/code/disco_grid/evaluate.py r11/bl_audit/learned_varH/disco_grid/evaluate.py
+--- r10/baselines/learned/code/disco_grid/evaluate.py	2026-11-17 08:56:37.671044607 +0530
++++ r11/bl_audit/learned_varH/disco_grid/evaluate.py	2026-11-29 22:09:10.834959106 +0530
+@@ -92,7 +92,7 @@
+         legal_cells=[int(c) for c in inp["legal_cells"]],
+         cell_xy=dict(inp["cell_xy"]),
+         moved_mask=[False] * len(inp["ids"]),
+-        remaining_steps=3,
++        remaining_steps=D.H_MAX,
+         eligible_objects=leg["eligible_objects"],
+         legal_destinations=leg["legal_destinations"],
+         can_stop=True,
+@@ -155,7 +155,7 @@
+             "candidates": [],
+         }
+ 
+-    depth = 3 - obs.remaining_steps
++    depth = D.H_MAX - obs.remaining_steps
+ 
+     if use_value and proposal.value_model is not None:
+         all_acts: list[tuple[int, int] | str] = list(cands) + ["STOP"]
+@@ -296,7 +296,7 @@
+     step_traces = []
+     abstained = False
+ 
+-    for step_t in range(3):
++    for step_t in range(D.H_MAX):
+         step_rng = np.random.default_rng(
+             int(hashlib.sha256(f"eval_step|{row['root_id']}|{seed}|{step_t}".encode()).hexdigest()[:8], 16)
+         )
+@@ -373,7 +373,7 @@
+     failure_kind = None
+     unresolved_mid_episode = False
+ 
+-    for step_t in range(3):
++    for step_t in range(D.H_MAX):
+         obs = env.observe(st, include_qt=proposal.observation_schema == P.O1)
+         step_rng = np.random.default_rng(
+             int(hashlib.sha256(f"eval_step|{row['root_id']}|{seed}|{step_t}".encode()).hexdigest()[:8], 16)
+diff -ru r10/baselines/learned/code/disco_grid/policy.py r11/bl_audit/learned_varH/disco_grid/policy.py
+--- r10/baselines/learned/code/disco_grid/policy.py	2026-11-17 00:59:30.711098345 +0530
++++ r11/bl_audit/learned_varH/disco_grid/policy.py	2026-11-29 22:09:10.836959187 +0530
+@@ -195,7 +195,7 @@
+         ctx_len = len(obs.ctx)
+         t_vec[2 * N + 4 : 2 * N + 4 + ctx_len] = np.asarray(obs.ctx, dtype=np.float32)
+         t_vec[-2] = 1.0
+-        t_vec[-1] = float(obs.remaining_steps) / 3.0
++        t_vec[-1] = min(float(obs.remaining_steps), 3.0) / 3.0  # saturated at the training range (identical for H=3)
+ 
+     occ_task = np.concatenate([occ, t_vec, proprio_features(dom_l, obs, observation_schema)], axis=0)
+     legal_dest = np.zeros(N, dtype=bool)
+@@ -283,7 +283,7 @@
+     ctx_len = len(obs.ctx)
+     t_vec[2 * N + 4 : 2 * N + 4 + ctx_len] = np.asarray(obs.ctx, dtype=np.float32)
+     t_vec[-2] = 1.0
+-    t_vec[-1] = float(obs.remaining_steps) / 3.0
++    t_vec[-1] = min(float(obs.remaining_steps), 3.0) / 3.0  # saturated at the training range (identical for H=3)
+ 
+     scene_ctx = np.concatenate([occ, t_vec, proprio_features(dom_l, obs, observation_schema)], axis=0)
+     elig_mask = np.zeros(max_o + 1, dtype=bool)
+diff -ru r10/baselines/learned/code/neural_object_retrieval/policy.py r11/bl_audit/learned_varH/neural_object_retrieval/policy.py
+--- r10/baselines/learned/code/neural_object_retrieval/policy.py	2026-11-18 01:34:22.779881464 +0530
++++ r11/bl_audit/learned_varH/neural_object_retrieval/policy.py	2026-11-29 22:09:15.834161102 +0530
+@@ -11,12 +11,13 @@
+ (separately trained models on goal-free features).
+ 
+     policy.py predict PUBLIC.jsonl MODELDIR OUT.jsonl [VARIANT] [DEVICE]"""
+-import hashlib, json, resource, sys, time
++import hashlib, json, os, resource, sys, time
+ from pathlib import Path
+ 
+ import numpy as np
+ import torch
+ 
++H_NOR = int(os.environ.get("NOR_H", "3"))  # R11 baseline-audit Exp A: variable-horizon rollout (3 = original adaptation)
+ H = Path(__file__).resolve().parent
+ sys.path.insert(0, str(H))
+ import graph as G  # noqa: E402
+@@ -54,12 +55,12 @@
+     tid, prefix, probs, t0 = inp["tid"], [], [], time.time()
+     calls = {"os": 0, "rp": 0, "st": 0}
+     xy = {int(k): np.array(v) for k, v in inp["cell_xy"].items()}
+-    for depth in range(4):
++    for depth in range(H_NOR + 1):
+         sc = G.scene(inp, dom, prefix, goal=Mo["goal"])
+         X, M, C, E, TM = tens(sc, dom, tid, dev)
+         probs.append(float(torch.sigmoid(Mo["st"](X, M, TM) / Mo["T"])))
+         calls["st"] += 1
+-        if depth == 3 or not sc["elig"].any():
++        if depth == H_NOR or not sc["elig"].any():
+             break
+         cells = G.apply(inp, prefix)
+         legal = G.legal_dests(inp, cells)

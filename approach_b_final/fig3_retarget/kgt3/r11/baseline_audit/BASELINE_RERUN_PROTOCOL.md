@@ -18,7 +18,7 @@ K4 witnesses rejected at step 4 by the original layer, executed + terminal z = 1
   (fresh public ids with generator tag r11g / r11h; public rows + sanitized raw only). These are the only roots where the original runs
   used the broken cap-12 variant on reference length >= 4. (The 370 short MIXED roots are the sealed R10 cap-3 runs: unchanged, reported as
   such.)
-- 24 parts on gvlab2 CPUs 16-39, nice 10 (>= 8 threads free; thermal guard untouched). Seal (sha256) predictions before verification.
+- 21 parts on gvlab2 CPUs 22-28,30-43, nice 10 (>= 8 threads free; thermal guard untouched). Seal (sha256) predictions before verification.
 - Verification: unchanged `phys_ext.py` R11_EXT_12 (X_CHUNKED, bounds [L], final connector + endpoint Y + replay), exactly as `bjobs.py`.
 - No tuning, no reruns of individual roots, no selection on outcomes.
 
