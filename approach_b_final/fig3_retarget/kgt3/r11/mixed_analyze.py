@@ -41,11 +41,16 @@ def stratum(pv):
     return "K0" if k == "0" else ("NONE" if k == "NONE" else f"K{k}")
 
 
-def load_dir(d):
+def load_dir(d, extra=None):
     d = Path(d)
     tr = {(r["root_id"], r["arm"]): r for f in sorted(d.glob("trace_*.jsonl")) for r in jl(f)}
     sel = json.loads((d / "selection.json").read_text()) if (d / "selection.json").exists() else []
     ph = {r["key"]: r for f in sorted(d.glob("phys*.jsonl")) if "local" not in f.name for r in jl(f) if not r.get("censored")}
+    if extra:                                                                  # exact-key reuse (identical root / ordered plan / bounds / contract)
+        for f in sorted(Path(extra).glob("phys*.jsonl")):
+            for r in jl(f):
+                if not r.get("censored"):
+                    ph.setdefault(r["key"], r)
     cps = {(c["root_id"], c["arm"]): {p["point"]: p for p in c["points"]} for c in jl(d / "CHECKPOINTS.jsonl")}
     st = {}
     for s in sel:
@@ -99,7 +104,7 @@ def main(out, private, policy, bdir, odir=None, bl=None):
                     rows[rid][f"{arm}+{name}"] = {"o": outcome(meta[rid], "REPAIR", st.get((rid, arm, t))), "wall": min(fin["wall"], float(t[1:])), "m": p["m"],
                                                   "dec": "REPAIR", "stopped": True, "stop_t": float(t[1:])}
     if odir:
-        otr, _, ost = load_dir(odir)
+        otr, _, ost = load_dir(odir, bdir)
         for (rid, arm), r in otr.items():
             p = r["plan"]
             rows[rid][arm] = {"o": outcome(meta.get(rid, stratum(PV[rid])), p["decision"], ost.get((rid, arm, "final"))), "wall": p["wall_s"],
