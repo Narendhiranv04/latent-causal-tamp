@@ -65,8 +65,12 @@ class TList(list):
 
 
 class Tracer:
-    def __init__(self, enabled=True, permissive=False):
-        self.enabled, self.permissive = enabled, permissive
+    def __init__(self, enabled=True, permissive=False, rec_cal=None, stop=None):
+        """rec_cal: {'coef': [a, b], 'theta': t} -> REC-CAL online policy (local sufficiency on calibrated y0 + p11-ranked admission without
+        a dY margin).  stop: {'coef': [a, bE, bm, b6], 'tau': t, 'times': [...]} -> ONLINE adaptive termination of GA-MCTS at checkpoint times
+        when the calibrated reliability of the current incumbent (online quantities only) reaches tau."""
+        self.enabled, self.permissive, self.rec_cal, self.stop = enabled, permissive, rec_cal, stop
+        self.floor_seq, self._next_cp, self.stop_event = None, 0, None
         self.events, self.t0, self.n_evals, self.n_batches = [], time.perf_counter(), 0, 0
         self._stack, self._gs, self._seeds, self.fz = [], None, {}, None
 
@@ -123,7 +127,7 @@ class Tracer:
 
         def admits(ctx, x, y0):
             r = orig(ctx, x, y0)
-            return True if tr.permissive else r
+            return True if (tr.permissive or tr.rec_cal is not None) else r
         return admits
 
     def _repairs(self, orig):
@@ -132,6 +136,17 @@ class Tracer:
         def repairs(ctx, T, P, a, pending, protect, room, y0):
             tr._gs = None
             n_exp = ctx.n["repair_expansions"]
+            if tr.rec_cal is not None:
+                a0, b0 = tr.rec_cal["coef"]
+                q = 1 / (1 + math.exp(-(a0 + b0 * math.log(max(min(y0, 1 - 1e-6), 1e-6) / (1 - max(min(y0, 1 - 1e-6), 1e-6))))))
+                cur = tr._stack[-1] if tr._stack else None
+                if cur is not None:
+                    tr.events[cur]["q_cal"] = q
+                if q >= tr.rec_cal["theta"]:
+                    ctx.n["rec_cal_sufficient"] = ctx.n.get("rec_cal_sufficient", 0) + 1
+                    if cur is not None:
+                        tr.events[cur]["rec_cal"] = "LOCAL_SUFFICIENT"
+                    return []
             out = orig(ctx, T, P, a, pending, protect, room, y0)
             gs = tr._gs or []
             m = ctx.cfg.get("admit_m", 0.0)
@@ -142,7 +157,7 @@ class Tracer:
                 for r, (g, x) in enumerate(sorted(zip(gs, sc), key=lambda t: (-t[1]["p11"], len(t[0]), json.dumps(t[0])))):
                     rows.append({"g": g, "p11": x["p11"], "py": x["py"], "px": x["px"], "dY": x["py"] - y0, "rank_p11": r,
                                  "a1": bool(x["py"] > y0 and x["py"] >= y0 + m), "admitted": json.dumps(g) in adm})
-                if tr.permissive:                                            # deliberately sample one near-zero / negative-delta group
+                if tr.permissive and tr.rec_cal is None:                    # deliberately sample one near-zero / negative-delta group
                     chosen = {tuple(sorted(o for o, _ in g)) for g, _, _ in out}
                     for q in rows:
                         if q["dY"] <= LOWDELTA and tuple(sorted(o for o, _ in q["g"])) not in chosen:
@@ -186,11 +201,34 @@ class Tracer:
                     e["chunk_px"] = _chunk_px(S, c)
                     e["min_px"] = min(e["chunk_px"]) if e["chunk_px"] else None
                 tr.log(e)
+            if tr.stop is not None:
+                tr._online_stop(S)
             if tr.n_batches % TREE_EVERY == 1:
                 tr.log({"type": "tree", "iters": S.iters, "nodes": S.nodes, "root_N": S.root.N, "rstar": S.rstar, "frontier": _frontier(S.root),
                         "dead": S.dead, "best_by_size": {k: v["E"] for k, v in S.best.items()}})
             return out
         return evaluate
+
+    def _online_stop(self, S):
+        el = time.perf_counter() - self.t0
+        ts = self.stop["times"]
+        if self._next_cp >= len(ts) or el < ts[self._next_cp]:
+            return
+        while self._next_cp < len(ts) and el >= ts[self._next_cp]:
+            self._next_cp += 1
+        cands = [c for c in state_at(self.events) if c and c["seq"]]
+        if self.floor_seq:
+            x = S.fz.score(S.row0, [self.floor_seq])[0]
+            cands.append({"seq": self.floor_seq, "partition": [len(self.floor_seq)], "E": -math.log(max(1e-8, x["p11"])), "m": len(self.floor_seq)})
+        if not cands:
+            return
+        c = min(cands, key=ckey)
+        m = len(c["seq"]); a, bE, bm, b6 = self.stop["coef"]
+        p = 1 / (1 + math.exp(-(a + bE * math.log(c["E"] + 1e-3) + bm * m + b6 * float(m >= 6))))
+        self.log({"type": "stop_check", "p": p, "E": c["E"], "m": m})
+        if p >= self.stop["tau"]:
+            self.stop_event = {"t": round(el, 3), "p": p, "m": m, "E": c["E"]}
+            raise TimeoutError("ADAPTIVE_STOP")
 
     # ------------------------------------------------------------------------------------------------ context
     @contextlib.contextmanager

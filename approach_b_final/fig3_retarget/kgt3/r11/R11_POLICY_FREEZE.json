@@ -1,0 +1,454 @@
+{
+ "written_utc": "2026-11-29T06:32:50Z",
+ "data": "STOP_DEV (pilot + Stage 1), corrected search",
+ "n_items": 1025,
+ "n_roots": 124,
+ "objectives": "R11_POLICY_OBJECTIVES.md",
+ "models": {
+  "G-CAL": {
+   "features": [
+    "log(E+1e-3)",
+    "m",
+    "m>=6"
+   ],
+   "coef": [
+    -1.3772145903605553,
+    -1.4492017504640144,
+    -0.5940213714752333,
+    0.2546909151025659
+   ],
+   "n_fit": 1025,
+   "fit_support_m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "G-SHORT": {
+   "features": [
+    "log(E+1e-3)"
+   ],
+   "coef": [
+    -3.088778274802951,
+    -1.507836102458127
+   ],
+   "n_fit": 389,
+   "fit_support_m": [
+    1,
+    2,
+    3
+   ]
+  },
+  "Y0-CAL": {
+   "coef": [
+    1.2856569715431925,
+    0.4628523700680179
+   ],
+   "n_fit": 742,
+   "feature": "logit(y0)"
+  }
+ },
+ "operating_points": {
+  "G-CAL|GA-MCTS": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 90,
+     "accepted_fail": 10,
+     "fail_rate": 0.1111,
+     "loss": 3,
+     "loss_rate": 0.0242
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 86,
+     "accepted_fail": 8,
+     "fail_rate": 0.093,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 80,
+     "accepted_fail": 5,
+     "fail_rate": 0.0625,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 69,
+     "accepted_fail": 2,
+     "fail_rate": 0.029,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 50,
+     "accepted_fail": 1,
+     "fail_rate": 0.02,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 29,
+     "accepted_fail": 1,
+     "fail_rate": 0.0345,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.8,
+   "decision": "STOP_RULE"
+  },
+  "G-CAL|REC-A1": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 84,
+     "accepted_fail": 8,
+     "fail_rate": 0.0952,
+     "loss": 3,
+     "loss_rate": 0.0242
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 83,
+     "accepted_fail": 5,
+     "fail_rate": 0.0602,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 77,
+     "accepted_fail": 5,
+     "fail_rate": 0.0649,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 69,
+     "accepted_fail": 3,
+     "fail_rate": 0.0435,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 53,
+     "accepted_fail": 2,
+     "fail_rate": 0.0377,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 35,
+     "accepted_fail": 1,
+     "fail_rate": 0.0286,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.8,
+   "decision": "STOP_RULE"
+  },
+  "G-CAL|REC-PERM": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 87,
+     "accepted_fail": 8,
+     "fail_rate": 0.092,
+     "loss": 2,
+     "loss_rate": 0.0161
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 84,
+     "accepted_fail": 5,
+     "fail_rate": 0.0595,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 79,
+     "accepted_fail": 4,
+     "fail_rate": 0.0506,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 69,
+     "accepted_fail": 1,
+     "fail_rate": 0.0145,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 54,
+     "accepted_fail": 1,
+     "fail_rate": 0.0185,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 35,
+     "accepted_fail": 1,
+     "fail_rate": 0.0286,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.8,
+   "decision": "STOP_RULE"
+  },
+  "G-SHORT|GA-MCTS": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 101,
+     "accepted_fail": 20,
+     "fail_rate": 0.198,
+     "loss": 4,
+     "loss_rate": 0.0323
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 98,
+     "accepted_fail": 17,
+     "fail_rate": 0.1735,
+     "loss": 4,
+     "loss_rate": 0.0323
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 92,
+     "accepted_fail": 13,
+     "fail_rate": 0.1413,
+     "loss": 3,
+     "loss_rate": 0.0242
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 87,
+     "accepted_fail": 11,
+     "fail_rate": 0.1264,
+     "loss": 3,
+     "loss_rate": 0.0242
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 69,
+     "accepted_fail": 2,
+     "fail_rate": 0.029,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 46,
+     "accepted_fail": 2,
+     "fail_rate": 0.0435,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.9,
+   "decision": "STOP_RULE"
+  },
+  "G-SHORT|REC-A1": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 92,
+     "accepted_fail": 13,
+     "fail_rate": 0.1413,
+     "loss": 3,
+     "loss_rate": 0.0242
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 91,
+     "accepted_fail": 11,
+     "fail_rate": 0.1209,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 86,
+     "accepted_fail": 8,
+     "fail_rate": 0.093,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 78,
+     "accepted_fail": 6,
+     "fail_rate": 0.0769,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 62,
+     "accepted_fail": 2,
+     "fail_rate": 0.0323,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 45,
+     "accepted_fail": 3,
+     "fail_rate": 0.0667,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.9,
+   "decision": "STOP_RULE"
+  },
+  "G-SHORT|REC-PERM": {
+   "grid": [
+    {
+     "tau": 0.5,
+     "roots": 124,
+     "accepted": 95,
+     "accepted_fail": 12,
+     "fail_rate": 0.1263,
+     "loss": 2,
+     "loss_rate": 0.0161
+    },
+    {
+     "tau": 0.6,
+     "roots": 124,
+     "accepted": 93,
+     "accepted_fail": 11,
+     "fail_rate": 0.1183,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.7,
+     "roots": 124,
+     "accepted": 88,
+     "accepted_fail": 9,
+     "fail_rate": 0.1023,
+     "loss": 1,
+     "loss_rate": 0.0081
+    },
+    {
+     "tau": 0.8,
+     "roots": 124,
+     "accepted": 79,
+     "accepted_fail": 5,
+     "fail_rate": 0.0633,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.9,
+     "roots": 124,
+     "accepted": 65,
+     "accepted_fail": 1,
+     "fail_rate": 0.0154,
+     "loss": 0,
+     "loss_rate": 0.0
+    },
+    {
+     "tau": 0.95,
+     "roots": 124,
+     "accepted": 48,
+     "accepted_fail": 1,
+     "fail_rate": 0.0208,
+     "loss": 0,
+     "loss_rate": 0.0
+    }
+   ],
+   "selected_tau": 0.9,
+   "decision": "STOP_RULE"
+  },
+  "REC-CAL|theta": {
+   "grid": [
+    {
+     "theta": 0.5,
+     "n_sufficient": 663,
+     "false_sufficiency": 0.1554
+    },
+    {
+     "theta": 0.6,
+     "n_sufficient": 608,
+     "false_sufficiency": 0.1349
+    },
+    {
+     "theta": 0.7,
+     "n_sufficient": 531,
+     "false_sufficiency": 0.1111
+    },
+    {
+     "theta": 0.8,
+     "n_sufficient": 429,
+     "false_sufficiency": 0.0839
+    },
+    {
+     "theta": 0.9,
+     "n_sufficient": 299,
+     "false_sufficiency": 0.0535
+    },
+    {
+     "theta": 0.95,
+     "n_sufficient": 185,
+     "false_sufficiency": 0.0216
+    }
+   ],
+   "selected_theta": 0.8
+  }
+ },
+ "sha256": "1a9d8d4ec7f782931f842f8a28856a37ffb883e9226445fe88339192fa48a5f8"
+}

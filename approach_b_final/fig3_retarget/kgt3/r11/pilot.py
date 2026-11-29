@@ -36,6 +36,7 @@ def _tr():
 
 
 TR = _tr()
+POLICY = json.loads(Path(os.environ["R11_POLICY"]).read_text()) if os.environ.get("R11_POLICY") else None
 
 TIMES = (1, 2, 5, 10, 20, 30, 60, 120, 180, 300)            # predeclared checkpoint times (s, from plan start)
 EVALS = (16, 64, 256, 1024, 4096)                            # predeclared GA-MCTS evaluation-count checkpoints
@@ -60,18 +61,22 @@ def run_one(fz, fzF, row, arm, pcfg, cfg_json, H, horizon, trace_on, xcap=None):
     if xcap:
         cfg["x_unique"] = int(xcap)
     cfg, he = HC.cfg_h(cfg, row, H)
-    tr = TR.Tracer(enabled=trace_on, permissive=(arm == "REC-PERM"))
+    pf = POLICY or {}
+    rc = {"coef": pf["models"]["Y0-CAL"]["coef"], "theta": pf["operating_points"]["REC-CAL|theta"]["selected_theta"]} if arm == "REC-CAL" else None
+    st = {"coef": pf["models"]["G-CAL"]["coef"], "tau": pf["operating_points"]["G-CAL|GA-MCTS"]["selected_tau"], "times": list(TIMES)} if arm == "GA-MCTS-ADAPT" else None
+    tr = TR.Tracer(enabled=trace_on or bool(rc or st), permissive=(arm == "REC-PERM"), rec_cal=rc, stop=st)
     fl_rec = {}
     f0 = r53.floor_fn(fzF, row)
 
     def floor(t_end):
         r = f0(t_end); fl_rec["t"] = round(time.perf_counter() - t0, 4); fl_rec["seq"] = (r or {}).get("seq")
+        tr.floor_seq = fl_rec["seq"]
         return r
     c0 = time.process_time()
     if str(fz.dev).startswith("cuda"):
         fz.torch.cuda.reset_peak_memory_stats()
     with tr.install(fz):
-        if arm in ("REC-A1", "REC-PERM"):
+        if arm in ("REC-A1", "REC-PERM", "REC-CAL"):
             fz.prop_mode = cfg_json["prop_REC"]
             orig = PL.rec
             PL.rec = tr.sink_wrap(orig, "rec")
@@ -79,7 +84,7 @@ def run_one(fz, fzF, row, arm, pcfg, cfg_json, H, horizon, trace_on, xcap=None):
                 out = PL.plan(fz, row, "REC-ORDERED", floor, cfg)
             finally:
                 PL.rec = orig
-        elif arm == "GA-MCTS":
+        elif arm in ("GA-MCTS", "GA-MCTS-ADAPT"):
             fz.prop_mode = cfg_json["prop_GA"]
             out = MG.plan(fz, row, floor, cfg, {**MCFG, "seed": 0}, search_fn=tr.sink_wrap(MG.search, "ga"))
         elif arm == "GA":
@@ -112,7 +117,8 @@ def run_one(fz, fzF, row, arm, pcfg, cfg_json, H, horizon, trace_on, xcap=None):
                 e["c"]["seed_ix"] = next((i for i, s in enumerate(seeds) if [list(x) for x in s] == [list(x) for x in e["c"]["seed"]]), None)
     res = {"wall_s": round(time.perf_counter() - t0, 3), "cpu_s": round(cpu, 2), "rss_peak_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
            "gpu_peak_mb": round(fz.torch.cuda.max_memory_allocated() / 2 ** 20, 1) if str(fz.dev).startswith("cuda") else None}
-    rec = {"root_id": row["root_id"], "arm": arm, "H_max": H, "H_eff": he, "horizon": horizon, "trace_on": trace_on, "plan": plan, "floor": fe,
+    rec_extra = {"stop_event": tr.stop_event, "policy_sha": (POLICY or {}).get("sha256")}
+    rec = {**rec_extra, "root_id": row["root_id"], "arm": arm, "H_max": H, "H_eff": he, "horizon": horizon, "trace_on": trace_on, "plan": plan, "floor": fe,
            "t_floor": fl_rec.get("t"), "n_seeds": len(seeds), "events": tr.events if trace_on else None, "resources": res,
            "dp": {"m_exact": HC.ACTIVE.get("m_exact"), "beam": HC.ACTIVE.get("beam"), "top": HC.ACTIVE.get("top")}}
     if trace_on:                                                            # reconstruction at the end must equal the planner's own pick
