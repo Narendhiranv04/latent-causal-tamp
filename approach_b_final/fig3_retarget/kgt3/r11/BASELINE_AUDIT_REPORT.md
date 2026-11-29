@@ -119,12 +119,44 @@ reaches the verifier faithfully.
 | MO-SeGMan | 2 | 58 | 39 | 7 | 212.6 |
 | MS-MCTS | 1 | 29 | 69 | 53 | 201.4 |
 
-For the corrected rerun see §5. Verified outcomes are decomposed into no_repair / fail_X (motion or connector) / fail_Y (endpoint) /
+For the corrected rerun see §5. The original runs had no committed-plan verification failures: every original REPAIR on these roots also verified. Verified outcomes are decomposed into no_repair / fail_X (motion or connector) / fail_Y (endpoint) /
 fail_replay, as in `agg_audit.py`.
 
 ## 5. Corrected analytical rerun (frozen protocol; user-approved)
 
-RESULTS_ANALYTICAL_PLACEHOLDER
+Protocol: `baseline_audit/BASELINE_RERUN_PROTOCOL.md`. 117 roots (BENCH_COMP 99 + fresh long 18, r11g/r11h ids, public rows only);
+E-M4M / MO-SeGMan / MS-MCTS, paper config, seed 0, 300 CPU-s, R11_KMAX 12, fixed `envs.py` only; gvlab2, 21 lanes; predictions sealed
+(`rerun/SHA256SUMS`) before verification; unchanged R11_EXT_12 evaluator; 0 unverified (`baseline_audit/AGG_117.json`).
+
+| Method | Corrected (cap 12 effective) | Original (effective cap 3) | comp99 / fresh18 corrected (orig) | paired gain/loss, sign p | max returned length |
+|---|---|---|---|---|---|
+| E-M4M | **22 / 117** [.128, .268] | 14 / 117 [.073, .191] | 20 / 2 (13 / 1) | +8 / −0, p = .008 | 4 (was 3) |
+| MO-SeGMan | **4 / 117** [.013, .085] | 3 / 117 [.009, .073] | 4 / 0 (2 / 1) | +2 / −1, p = 1.0 | 4 |
+| MS-MCTS | **8 / 117** [.035, .129] | 1 / 117 [.002, .047] | 4 / 4 (1 / 0) | +7 / −0, p = .016 | 4 |
+
+**Failure decomposition (corrected).** Every committed REPAIR verified X = Y = replay = 1, so there are 0 motion / endpoint / contract /
+serialization failures among committed plans; every failure is a no-repair:
+
+| Method | SOLVED | TIMEOUT (budget exhaustion) | EXHAUSTED (search space / stuck) | INELIGIBLE | transitions / run | terminal checks / run | CPU-h |
+|---|---|---|---|---|---|---|---|
+| E-M4M | 22 | 95 | 0 | 0 | 16.4 | 5.2 | 9.0 |
+| MO-SeGMan | 4 | 73 | 40 | 0 | 10.9 | 2.4 | 7.0 |
+| MS-MCTS | 8 | 58 | 51 | 0 | 14.3 | 4.4 | 7.4 |
+
+Max depth tried / executed per run:
+- E-M4M: tried 4+ in 68/117 runs, executed 4+ in 37;
+- MS-MCTS: tried 4+ in 61, executed 4+ in 52;
+- MO-SeGMan: tried 4 in 10, executed 4 in 8.
+
+Returned lengths (corrected):
+- E-M4M: 1×1, 3×12, 4×9;
+- MO-SeGMan: 2, 3, 3, 4;
+- MS-MCTS: 3×1, 4×7.
+
+The fix is decisive for E-M4M and MS-MCTS. What remains binding is the 300 CPU-s oracle-physics budget (~10-15 CPU-s per executed
+relocation), not the horizon.
+
+**Measured cost.** Planning 23.4 CPU-h (2.4 h wall on 21 lanes). Verification 40 new jobs, 0.4 CPU-h.
 
 ## 6. Experiment A: learned baselines, OOD horizon (frozen K<=3 checkpoints, variable-H inference, H = 12)
 
@@ -204,4 +236,11 @@ New generation (namespaces r11x/r11y/r11z, new slot ids hence new seeds and fami
 
 ## 10. Compute (measured)
 
-COMPUTE_PLACEHOLDER
+| Experiment | CPU-h | GPU-h | wall | host |
+|---|---|---|---|---|
+| Dev K1-5 diagnostic (2 × 30 runs) + witness test | ~4.5 | 0 | 0.4 h | gvlab2 |
+| Corrected analytical rerun (117 × 3) | 23.4 planning + 0.4 verification | 0 | 2.4 h + 0.1 h | gvlab2 |
+| Exp A learned inference (DISCO × 3, NOR; 117) | < 0.1 | 0 | minutes | gvlab2 (CPU) |
+| Exp A verification (342 jobs) | 7.6 | 0 | 1.3 h | gvlab2 |
+| REAP fresh-long verification (10 jobs) | 0.16 | 0 | 0.2 h | gvlab2 |
+| Exp B (approved staged plan, ≤ 1.3 × 390 CPU-h) | see §8 | ~1 | ~12 h | gvlab, Blackwell, gvlab2 (evaluation only), laptop |
