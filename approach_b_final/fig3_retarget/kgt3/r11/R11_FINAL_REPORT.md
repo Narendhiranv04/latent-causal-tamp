@@ -102,6 +102,16 @@ Final cohort (amendment `R11_A3_COHORT_AMENDMENT.md`, committed before any fresh
 
 **Fresh conclusions:** consistent with MIXED. Online GA-MCTS-ADAPT loses no successes and cuts mean planning time ~13–24 %. REC-CAL is not better than REC-PERM. Neither difference is statistically established at this n.
 
+### Corrected analytical-baseline rows (corrected rerun pending)
+
+Rows for E-M4M, MO-SeGMan and MS-MCTS, with the real 12-relocation cap, will be dropped in from the registry. To regenerate the tables, add arms `BL:em4m_fix`, `BL:mosegman_fix` and `BL:msmcts_fix` to the MIXED/FRESH registry JSONs and rerun `tables_figs.py`. That script prints any arm in its ORDER list that is present in the registry.
+
+| Method | MIXED corrective /340 | Fresh TEST /48 | Fresh AUDIT /30 |
+|---|---|---|---|
+| E-M4M (corrected) | corrected rerun pending | corrected rerun pending | corrected rerun pending |
+| MO-SeGMan (corrected) | corrected rerun pending | corrected rerun pending | corrected rerun pending |
+| MS-MCTS (corrected) | corrected rerun pending | corrected rerun pending | corrected rerun pending |
+
 ## 4. Resources (A3)
 
 - Blackwell planning: 38.2 GPU-process-h, 51.2 CPU-h (`out/resources_a3.jsonl`), plus fresh verification (229 jobs, 16 workers, ~13 min).

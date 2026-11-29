@@ -5,11 +5,11 @@ import json, sys
 from pathlib import Path
 
 ORDER = ["GA-MCTS", "GA-MCTS-ADAPT", "GA-MCTS+G-CAL", "GA-MCTS+G-SHORT", "REC-A1", "REC-A1+G-CAL", "REC-PERM", "REC-PERM+G-CAL", "REC-CAL",
-         "BL:reap", "BL:em4m", "BL:msmcts", "BL:disco_s0", "BL:mosegman", "BL:nor"]
+         "BL:reap", "BL:em4m_fix", "BL:mosegman_fix", "BL:msmcts_fix", "BL:em4m", "BL:msmcts", "BL:disco_s0", "BL:mosegman", "BL:nor"]
 NAME = {"GA-MCTS": "GA-MCTS (budget-only, 300 s)", "GA-MCTS-ADAPT": "GA-MCTS-ADAPT (online, G-CAL)", "GA-MCTS+G-CAL": "GA-MCTS + G-CAL (same path)",
         "GA-MCTS+G-SHORT": "GA-MCTS + G-SHORT (short-only, same path)", "REC-A1": "REC-A1 ($\\Delta Y\\ge.10$)", "REC-A1+G-CAL": "REC-A1 + G-CAL (same path)",
         "REC-PERM": "REC-PERM (no $\\Delta Y$ gate)", "REC-PERM+G-CAL": "REC-PERM + G-CAL (same path)", "REC-CAL": "REC-CAL (online)", "BL:reap": "REAP",
-        "BL:em4m": "E-M4M (300 CPU-s)", "BL:msmcts": "MS-MCTS (300 CPU-s)", "BL:disco_s0": "DISCO-Grid", "BL:mosegman": "MO-SeGMan (300 CPU-s)", "BL:nor": "NOR-Grid"}
+        "BL:em4m_fix": "E-M4M (corrected, K$\\le$12)", "BL:mosegman_fix": "MO-SeGMan (corrected, K$\\le$12)", "BL:msmcts_fix": "MS-MCTS (corrected, K$\\le$12)", "BL:em4m": "E-M4M (300 CPU-s)", "BL:msmcts": "MS-MCTS (300 CPU-s)", "BL:disco_s0": "DISCO-Grid", "BL:mosegman": "MO-SeGMan (300 CPU-s)", "BL:nor": "NOR-Grid"}
 
 
 def table(R, strata, label, caption):
