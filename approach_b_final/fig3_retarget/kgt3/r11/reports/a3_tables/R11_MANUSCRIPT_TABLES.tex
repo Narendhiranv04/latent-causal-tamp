@@ -1,3 +1,4 @@
+% PROVISIONAL - PENDING BASELINE AUDIT: analytical baselines (E-M4M, MO-SeGMan, MS-MCTS) effectively capped at 3 relocations (inherited disco_grid/data.py:214 length_gt_3); their L4/L5 results INVALID. DISCO-Grid / NOR-Grid native K<=3.
 \begin{table}[t]
 \centering
 \caption{MIXED-469 (dev-exposed fixed benchmark): verified success under the common R11\_EXT\_12 evaluator. K0 counts NOOP or verified repair; NONE counts verified repairs found (historical $\le$3 no-witness, not certified infeasible). Corrective = K1--K3 + L$_{ref}$ 4/5 (n = 340).}
@@ -17,13 +18,67 @@ REC-PERM (no $\Delta Y$ gate) & 66/67 & 31/53 & 75/86 & 88/102 & 50/68 & 10/31 &
 REC-PERM + G-CAL (same path) & 66/67 & 32/53 & 77/86 & 87/102 & 49/68 & 10/31 & 2/62 & 255/340 & [0.70, 0.79] & 5.63\\
 REC-CAL (online) & 66/67 & 32/53 & 77/86 & 89/102 & 30/68 & 11/31 & 5/62 & 239/340 & [0.65, 0.75] & 5.29\\
 REAP & 67/67 & 48/53 & 49/86 & 25/102 & 16/68 & 7/31 & 0/62 & 145/340 & [0.38, 0.48] & --\\
-E-M4M (300 CPU-s) & 65/67 & 46/53 & 55/86 & 29/102 & 10/68 & 3/31 & 0/62 & 143/340 & [0.37, 0.47] & --\\
-MS-MCTS (300 CPU-s) & 66/67 & 41/53 & 29/86 & 16/102 & 1/68 & 0/31 & 0/62 & 87/340 & [0.21, 0.30] & --\\
-DISCO-Grid & 45/67 & 28/53 & 29/86 & 26/102 & 1/68 & 0/31 & 0/62 & 84/340 & [0.20, 0.30] & --\\
-MO-SeGMan (300 CPU-s) & 65/67 & 40/53 & 29/86 & 2/102 & 2/68 & 0/31 & 0/62 & 73/340 & [0.17, 0.26] & --\\
-NOR-Grid & 58/67 & 18/53 & 19/86 & 2/102 & 2/68 & 0/31 & 0/62 & 41/340 & [0.09, 0.16] & --\\
+E-M4M (300 CPU-s)$^\dagger$ & 65/67 & 46/53 & 55/86 & 29/102 & 10/68 & 3/31 & 0/62 & 143/340 & [0.37, 0.47] & --\\
+MS-MCTS (300 CPU-s)$^\dagger$ & 66/67 & 41/53 & 29/86 & 16/102 & 1/68 & 0/31 & 0/62 & 87/340 & [0.21, 0.30] & --\\
+DISCO-Grid$^\ddagger$ & 45/67 & 28/53 & 29/86 & 26/102 & 1/68 & 0/31 & 0/62 & 84/340 & [0.20, 0.30] & --\\
+MO-SeGMan (300 CPU-s)$^\dagger$ & 65/67 & 40/53 & 29/86 & 2/102 & 2/68 & 0/31 & 0/62 & 73/340 & [0.17, 0.26] & --\\
+NOR-Grid$^\ddagger$ & 58/67 & 18/53 & 19/86 & 2/102 & 2/68 & 0/31 & 0/62 & 41/340 & [0.09, 0.16] & --\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % paired (corrective, exact sign test): GA-MCTS+G-CAL vs GA-MCTS: +12/-4 (2.35 pp, p=0.0768); GA-MCTS-ADAPT vs GA-MCTS: +13/-5 (2.35 pp, p=0.0963); REC-CAL vs REC-A1: +12/-18 (-1.76 pp, p=0.362); REC-CAL vs REC-PERM: +14/-29 (-4.41 pp, p=0.0315); REC-A1+G-CAL vs REC-A1: +4/-2 (0.59 pp, p=0.688); GA-MCTS+G-SHORT vs GA-MCTS: +8/-5 (0.88 pp, p=0.581); GA-MCTS vs REC-A1: +43/-32 (3.24 pp, p=0.248); GA-MCTS vs BL:em4m: +148/-35 (33.24 pp, p=9.74e-18); GA-MCTS vs BL:reap: +145/-34 (32.65 pp, p=1.59e-17); REC-CAL vs BL:em4m: +133/-37 (28.24 pp, p=6.51e-14)
+
+\begin{table}[t]
+\centering
+\caption{Fresh independent cohort, AUDIT (frozen policies; no tuning). Small n: wide CIs.}
+\label{tab:r11-fresh-audit}
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Method & K0 & K1 & K2 & K3 & L4 & L5 & NONE & Corrective & 95\% CI & mean wall (s)\\
+\midrule
+GA-MCTS (budget-only, 300 s) & 7/7 & 7/8 & 8/8 & 8/8 & 2/3 & 0/3 & 0/6 & 25/30 & [0.66, 0.93] & 108.08\\
+GA-MCTS-ADAPT (online, G-CAL) & 6/7 & 7/8 & 8/8 & 8/8 & 2/3 & 1/3 & 0/6 & 26/30 & [0.70, 0.95] & 82.4\\
+GA-MCTS + G-CAL (same path) & 6/7 & 7/8 & 8/8 & 8/8 & 2/3 & 1/3 & 0/6 & 26/30 & [0.70, 0.95] & 83.32\\
+GA-MCTS + G-SHORT (short-only, same path) & 6/7 & 7/8 & 8/8 & 8/8 & 2/3 & 1/3 & 0/6 & 26/30 & [0.70, 0.95] & 83.42\\
+REC-A1 ($\Delta Y\ge.10$) & 6/7 & 7/8 & 8/8 & 8/8 & 1/3 & 2/3 & 0/6 & 26/30 & [0.70, 0.95] & 7.4\\
+REC-A1 + G-CAL (same path) & 6/7 & 7/8 & 8/8 & 8/8 & 1/3 & 2/3 & 0/6 & 26/30 & [0.70, 0.95] & 6.67\\
+REC-PERM (no $\Delta Y$ gate) & 7/7 & 7/8 & 8/8 & 8/8 & 2/3 & 1/3 & 0/6 & 26/30 & [0.70, 0.95] & 6.02\\
+REC-PERM + G-CAL (same path) & 6/7 & 7/8 & 8/8 & 8/8 & 2/3 & 1/3 & 0/6 & 26/30 & [0.70, 0.95] & 4.85\\
+REC-CAL (online) & 6/7 & 7/8 & 8/8 & 8/8 & 1/3 & 2/3 & 0/6 & 26/30 & [0.70, 0.95] & 4.81\\
+E-M4M (300 CPU-s)$^\dagger$ & 7/7 & 8/8 & 8/8 & 4/8 & 0/3 & 0/3 & 0/6 & 20/30 & [0.49, 0.81] & --\\
+MS-MCTS (300 CPU-s)$^\dagger$ & 7/7 & 8/8 & 4/8 & 3/8 & 0/3 & 0/3 & 0/6 & 15/30 & [0.33, 0.67] & --\\
+DISCO-Grid$^\ddagger$ & 4/7 & 5/8 & 3/8 & 2/8 & 0/3 & 0/3 & 0/6 & 10/30 & [0.19, 0.51] & --\\
+MO-SeGMan (300 CPU-s)$^\dagger$ & 7/7 & 7/8 & 5/8 & 4/8 & 0/3 & 0/3 & 0/6 & 16/30 & [0.36, 0.70] & --\\
+NOR-Grid$^\ddagger$ & 6/7 & 5/8 & 2/8 & 0/8 & 0/3 & 0/3 & 0/6 & 7/30 & [0.12, 0.41] & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Fresh independent cohort, TEST (frozen policies; no tuning). Small n: wide CIs.}
+\label{tab:r11-fresh-test}
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Method & K0 & K1 & K2 & K3 & L4 & L5 & NONE & Corrective & 95\% CI & mean wall (s)\\
+\midrule
+GA-MCTS (budget-only, 300 s) & 12/13 & 8/12 & 11/12 & 10/12 & 6/9 & 3/3 & 0/14 & 38/48 & [0.66, 0.88] & 96.68\\
+GA-MCTS-ADAPT (online, G-CAL) & 12/13 & 8/12 & 12/12 & 10/12 & 7/9 & 3/3 & 1/14 & 40/48 & [0.70, 0.91] & 84.51\\
+GA-MCTS + G-CAL (same path) & 12/13 & 8/12 & 12/12 & 10/12 & 6/9 & 3/3 & 0/14 & 39/48 & [0.68, 0.90] & 82.02\\
+GA-MCTS + G-SHORT (short-only, same path) & 12/13 & 8/12 & 12/12 & 10/12 & 5/9 & 2/3 & 0/14 & 37/48 & [0.63, 0.87] & 77.59\\
+REC-A1 ($\Delta Y\ge.10$) & 12/13 & 8/12 & 12/12 & 9/12 & 4/9 & 0/3 & 0/14 & 33/48 & [0.55, 0.80] & 5.88\\
+REC-A1 + G-CAL (same path) & 12/13 & 8/12 & 12/12 & 9/12 & 4/9 & 0/3 & 0/14 & 33/48 & [0.55, 0.80] & 5.66\\
+REC-PERM (no $\Delta Y$ gate) & 12/13 & 8/12 & 12/12 & 8/12 & 8/9 & 2/3 & 0/14 & 38/48 & [0.66, 0.88] & 5.09\\
+REC-PERM + G-CAL (same path) & 12/13 & 8/12 & 12/12 & 8/12 & 8/9 & 2/3 & 0/14 & 38/48 & [0.66, 0.88] & 4.6\\
+REC-CAL (online) & 12/13 & 8/12 & 12/12 & 9/12 & 6/9 & 0/3 & 0/14 & 35/48 & [0.59, 0.83] & 4.15\\
+E-M4M (300 CPU-s)$^\dagger$ & 12/13 & 11/12 & 8/12 & 6/12 & 1/9 & 0/3 & 0/14 & 26/48 & [0.40, 0.67] & --\\
+MS-MCTS (300 CPU-s)$^\dagger$ & 13/13 & 12/12 & 6/12 & 1/12 & 0/9 & 0/3 & 0/14 & 19/48 & [0.27, 0.54] & --\\
+DISCO-Grid$^\ddagger$ & 10/13 & 8/12 & 5/12 & 1/12 & 1/9 & 0/3 & 0/14 & 15/48 & [0.20, 0.45] & --\\
+MO-SeGMan (300 CPU-s)$^\dagger$ & 12/13 & 10/12 & 6/12 & 5/12 & 1/9 & 0/3 & 0/14 & 22/48 & [0.33, 0.60] & --\\
+NOR-Grid$^\ddagger$ & 11/13 & 8/12 & 6/12 & 0/12 & 0/9 & 0/3 & 0/14 & 14/48 & [0.18, 0.43] & --\\
+\bottomrule
+\end{tabular}
+\end{table}
