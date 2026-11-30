@@ -267,10 +267,20 @@ New generation (namespaces r11x/r11y/r11z, new slot ids hence new seeds and fami
 | NOR s0 | 2 / 117 | **0 / 117** | .000-.032 | 0 / 0 | no-repair 102, fail_X 15 |
 | NOR s1 | — | **0 / 117** | .000-.032 | 0 / 0 | no-repair 82, fail_X 34, fail_Y 1 |
 | NOR s2 | — | **1 / 117** | .002-.047 | 1 / 0 | no-repair 94, fail_X 21, fail_Y 1 |
-| REAP | 29 / 117 (native) | REAP_EXPB_PLACEHOLDER |
+| REAP | 29 / 117 (native, original runs) | **8 / 117** | .035-.129 | 6 / 2 | no-repair 92, fail_X 17 |
 
+- **REAP Exp B is effectively a Q-only fine-tune (disclosed limitation).**
+  - The 3 h segment hit its walltime (exit 143). `run_train66.sh` then copied the validation-best checkpoint, which came from the first
+    validation pass (58/306).
+  - The copied `policy_gnn.pt` and `policy_readout.pt` are byte-identical to the frozen 12h model; only `q_gnn` and `q_readout` changed.
+- **Harness control (diagnostic, not tuning).** The frozen 12h model was run on the same harness used for the Exp B eval (one
+  117-problem chunk, 8 parallel workers, tl 300 s, budget 16,384).
+  - It scored 28 / 117 [.171, .324]: comp 22 vs 23 originally, fresh long 6 vs 6. This reproduces the native 29.
+  - So the drop to 8 is caused by the fine-tuned Q networks, not by the harness. Under the predeclared rule the Exp B number is reported
+    as is.
+  - REAP eval cost on gvlab2: Exp B 33,147 CPU-s (4,425 s wall, 8 workers); control 30,269 CPU-s.
 - Retraining on independent K4/K5 data does not materially change either learned baseline: DISCO goes from 6-7 to 5-9, NOR from 2 to
-  0-1.
+  0-1. For REAP, the walltime-limited Q-only fine-tune degrades it (29 -> 8).
 - DISCO's long open-loop plans remain physically non-executable (fail_X), and NOR mostly abstains.
 - Verification cost: DISCO 350 jobs, 6.6 CPU-h; NOR 73 jobs, 0.7 CPU-h.
 
