@@ -29,11 +29,12 @@ def outcomes(sel, method, roots):
     return o
 orig = json.load(open(f"{W}/baselines/jobs_b2_selection.json")) + json.load(open(f"{W}/baselines/jobs_fresh_selection.json"))
 new = {}
-for f in glob.glob(f"{W}/bl_audit/rerun/jobs_rerun_selection.json") + [f"{W}/bl_audit/expA/jobs_expA_selection.json", f"{W}/bl_audit/reap/jobs_reap_selection.json"]:
+for f in glob.glob(f"{W}/bl_audit/rerun/jobs_rerun_selection.json") + [f"{W}/bl_audit/expA/jobs_expA_selection.json", f"{W}/bl_audit/reap/jobs_reap_selection.json"] + sorted(glob.glob(f"{W}/bl_audit/expB/jobs_*_selection.json")):
     new[f] = jl(f) and json.load(open(f))
 newsel = [s for v in new.values() for s in (v or [])]
 R = set(ROOTS); res = {}
-pairs = [("em4m", "em4m"), ("mosegman", "mosegman"), ("msmcts", "msmcts"), ("disco_s0", "disco_s0"), ("disco_s1", None), ("disco_s2", None), ("nor", "nor"), ("reap", "reap")]
+pairs = [("em4m", "em4m"), ("mosegman", "mosegman"), ("msmcts", "msmcts"), ("disco_s0", "disco_s0"), ("disco_s1", None), ("disco_s2", None), ("nor", "nor"), ("reap", "reap"),
+         ("disco_expB_s0", "disco_s0"), ("disco_expB_s1", None), ("disco_expB_s2", None), ("nor_expB_s0", "nor"), ("nor_expB_s1", None), ("nor_expB_s2", None), ("reap_expB", "reap")]
 for m, om in pairs:
     N = outcomes(newsel, m, R); O = outcomes(orig, om, R) if om else {}
     if m == "reap":                                   # REAP is natively variable-length: BENCH_COMP rows are the original ones, fresh long are new

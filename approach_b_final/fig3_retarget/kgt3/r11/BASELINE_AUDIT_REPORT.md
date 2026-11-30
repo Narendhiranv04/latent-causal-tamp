@@ -223,7 +223,56 @@ appears in BENCH_COMP-99, fresh-118, TEST_SHORT-370 or the BENCH_SHORT union.
 - Total 39.
 
 New generation (namespaces r11x/r11y/r11z, new slot ids hence new seeds and families) is running under the frozen deadline rule in
-`BASELINE_RERUN_PROTOCOL.md`. Status and results: EXPB_PLACEHOLDER
+`BASELINE_RERUN_PROTOCOL.md`. Status and results below.
+
+**Experiment B results.** The frozen protocol is in `BASELINE_RERUN_PROTOCOL.md` (Exp B section, frozen 00:15 IST).
+
+*Training set: 79 roots* (`baseline_audit/expB/EXPB_TRAINING_SET.json`).
+- 40 new: 34 K4 + 6 K5, from 19 new families (Blackwell r11y 28, gvlab r11x 10, gvlab2 r11z 2).
+- 39 inventory roots, of which 11 are STOP_DEV / pilot roots: our policy-development data, disclosed.
+- Family-disjointness check against BENCH_COMP-99, fresh-118, TEST_SHORT-370 and the BENCH_SHORT union: 0 overlaps.
+- The CUTOFF fired by the 40th-root clause at 2026-11-29T21:50:51Z (03:20 IST). Derivation ran on to 07:00, because the automatic stop
+  on the 40th root was not armed. The 41 roots accepted after the CUTOFF are excluded, as the frozen rule requires. Disclosed.
+
+*Reductions (disclosed):*
+- DISCO: one collection round instead of two.
+- REAP: one 3 h fine-tune segment instead of 6 h.
+- Generation was thermally throttled on Blackwell and gvlab2, and stopped on the laptop.
+
+*DISCO.*
+- Collection: unchanged PW-MCTS, max depth 6, 64 sim calls, 48 iterations, frozen R1 s0 prior, one tree per training root. 79 trees:
+  29 with a verified solution, 53 successful terminal nodes, 24.5 CPU-h.
+- Distillation: the unchanged `campaign.fit_worker` on R0 86 + R1 86 + 79 new = 251 trees, warm-started from the frozen R1 fits,
+  45 epochs, seeds 0-2, ~0.6 CPU-h in total (`expB/disco_fit_results.json`).
+- Reported arm under the frozen rule: successful_only, since there are 53 >= 10 successful paths.
+- Additional horizon constant found and fixed: `disco_grid/distill.py:110` checked `remaining_steps == 3 - depth`. It now accepts each
+  tree's own horizon (3 or H). O0 features are unchanged (saturated feature as in Exp A).
+
+*NOR.*
+- Training rollout extended to depth 6, plus the 79 roots: OSNet / RPNet targets from collision-ignorant reference paths and verified
+  witness prefixes.
+- STOP labels: S0 = 0 (decided: the root needs repair) and witness endpoint = 1. These two labels are the only additions; the
+  "never invent a negative" rule still holds.
+- Tensors: 18,444 states (vs 16,069 originally), OSNet 10,869 targets, RPNet 24,409, STOP 7,829.
+- Retrained with 3 seeds on the Blackwell GPU, same hyper-parameters. T recalibrated on decided VAL endpoints by the original rule.
+
+*Evaluation.* Same 117 roots, H = 12 inference, predictions sealed (`expB/pred/SHA256SUMS_*` on gvlab2), R11_EXT_12 on gvlab2,
+0 unverified.
+
+| Method | Exp A (frozen, H 12) | **Exp B (retrained)** | Wilson 95% (Exp B) | comp99 / fresh18 (Exp B) | failures (Exp B) |
+|---|---|---|---|---|---|
+| DISCO s0 | 6 / 117 | **9 / 117** | .041-.140 | 7 / 2 | fail_X 104, fail_Y 3, no-repair 1 |
+| DISCO s1 | 7 / 117 | **9 / 117** | .041-.140 | 8 / 1 | fail_X 101, fail_Y 7 |
+| DISCO s2 | 6 / 117 | **5 / 117** | .018-.096 | 4 / 1 | fail_X 104, fail_Y 8 |
+| NOR s0 | 2 / 117 | **0 / 117** | .000-.032 | 0 / 0 | no-repair 102, fail_X 15 |
+| NOR s1 | — | **0 / 117** | .000-.032 | 0 / 0 | no-repair 82, fail_X 34, fail_Y 1 |
+| NOR s2 | — | **1 / 117** | .002-.047 | 1 / 0 | no-repair 94, fail_X 21, fail_Y 1 |
+| REAP | 29 / 117 (native) | REAP_EXPB_PLACEHOLDER |
+
+- Retraining on independent K4/K5 data does not materially change either learned baseline: DISCO goes from 6-7 to 5-9, NOR from 2 to
+  0-1.
+- DISCO's long open-loop plans remain physically non-executable (fail_X), and NOR mostly abstains.
+- Verification cost: DISCO 350 jobs, 6.6 CPU-h; NOR 73 jobs, 0.7 CPU-h.
 
 ## 9. Confirmed defects
 
