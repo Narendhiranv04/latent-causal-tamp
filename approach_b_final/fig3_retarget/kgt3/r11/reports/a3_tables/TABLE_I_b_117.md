@@ -15,16 +15,18 @@
 | MS-MCTS | 2 corr. cap 12 | 4/99 [0.02, 0.10] | 4/18 [0.09, 0.45] | 8/117 [0.04, 0.13] | 228 | CPU only |
 | REAP (native var.-len.) | 1 original | 23/99 [0.16, 0.33] | not converted (D3) | — | ~257 | CPU only |
 | REAP (native var.-len.) | 2 native | 23/99 [0.16, 0.33] | 6/18 [0.16, 0.56] | 29/117 [0.18, 0.33] | ~257 | CPU only |
-| REAP (native var.-len.) | 3 Exp B retrained | pending (~12:00) | pending | pending | — | — |
+| REAP (native var.-len.) | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) [Q-only fine-tune; harness control 28/117] | 6/99 [0.03, 0.13] | 2/18 [0.03, 0.33] | 8/117 [0.04, 0.13] | ~257 | CPU only |
 | DISCO-Grid s0 | 1 original (H=3, our restriction) | 1/99 [0.00, 0.06] | 1/18 [0.01, 0.26] | 2/117 [0.01, 0.06] | <1 | CPU only |
 | DISCO-Grid s0 | 2 Exp A H=12 | 5/99 [0.02, 0.11] | 1/18 [0.01, 0.26] | 6/117 [0.02, 0.11] | <1 | CPU only |
-| DISCO-Grid s0 | 3 Exp B retrained | pending (~12:00) | pending | pending | — | — |
+| DISCO-Grid s0 | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) | 7/99 [0.04, 0.14] | 2/18 [0.03, 0.33] | 9/117 [0.04, 0.14] | <1 | CPU only |
 | DISCO-Grid s1 | 2 Exp A H=12 | 7/99 [0.04, 0.14] | 0/18 [0.00, 0.18] | 7/117 [0.03, 0.12] | <1 | CPU only |
-| DISCO-Grid s1 | 3 Exp B retrained | pending (~12:00) | pending | pending | — | — |
+| DISCO-Grid s1 | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) | 8/99 [0.04, 0.15] | 1/18 [0.01, 0.26] | 9/117 [0.04, 0.14] | <1 | CPU only |
 | DISCO-Grid s2 | 2 Exp A H=12 | 4/99 [0.02, 0.10] | 2/18 [0.03, 0.33] | 6/117 [0.02, 0.11] | <1 | CPU only |
-| DISCO-Grid s2 | 3 Exp B retrained | pending (~12:00) | pending | pending | — | — |
+| DISCO-Grid s2 | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) | 4/99 [0.02, 0.10] | 1/18 [0.01, 0.26] | 5/117 [0.02, 0.10] | <1 | CPU only |
 | NOR-Grid | 1 original (H=3, our restriction) | 2/99 [0.01, 0.07] | 0/18 [0.00, 0.18] | 2/117 [0.01, 0.06] | <1 | CPU only |
 | NOR-Grid | 2 Exp A H=12 | 2/99 [0.01, 0.07] | 0/18 [0.00, 0.18] | 2/117 [0.01, 0.06] | <1 | CPU only |
-| NOR-Grid | 3 Exp B retrained | pending (~12:00) | pending | pending | — | — |
+| NOR-Grid | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) s0 | 0/99 [0.00, 0.04] | 0/18 [0.00, 0.18] | 0/117 [0.00, 0.03] | <1 | CPU only |
+| NOR-Grid | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) s1 | 0/99 [0.00, 0.04] | 0/18 [0.00, 0.18] | 0/117 [0.00, 0.03] | <1 | CPU only |
+| NOR-Grid | 3 Exp B retrained (+79 K4/K5 TRAIN roots, H=12) s2 | 1/99 [0.00, 0.06] | 0/18 [0.00, 0.18] | 1/117 [0.00, 0.05] | <1 | CPU only |
 
-Verified success under the same R11_EXT_12 evaluator (X + endpoint Y + continuous replay) on the same 117 long roots. Ours: sealed MIXED / FRESH per-root outcomes (GPU planning process + CPU; per-root CPU-s not instrumented, aggregate in out/resources_a3.jsonl). Analytical baselines: 300 CPU-s budget, one core, physics included. Column 1 analytical = INVALID (D1: inherited disco_grid/data.py:214 length_gt_3 made the declared cap 12 an effective cap 3). DISCO / NOR column 1 = H = 3, a restriction of OUR adaptation (not native); column 2 = frozen K<=3 checkpoints with H = 12 inference (Exp A, no retraining). fresh18 = 6 AUDIT + 12 TEST long roots.
+Verified success under the same R11_EXT_12 evaluator (X + endpoint Y + continuous replay) on the same 117 long roots. Ours: sealed MIXED / FRESH per-root outcomes (GPU planning process + CPU; per-root CPU-s not instrumented, aggregate in out/resources_a3.jsonl). Analytical baselines: 300 CPU-s budget, one core, physics included. Column 1 analytical = INVALID (D1: inherited disco_grid/data.py:214 length_gt_3 made the declared cap 12 an effective cap 3). DISCO / NOR column 1 = H = 3, a restriction of OUR adaptation (not native); column 2 = frozen K<=3 checkpoints with H = 12 inference (Exp A, no retraining). fresh18 = 6 AUDIT + 12 TEST long roots. Column 3 = Exp B: DISCO one depth-6 collection round + unchanged distillation (succonly arm), NOR depth-6 relabel + retrain, REAP one 3 h fine-tune; training set 79 roots (40 new + 39 inventory incl. 11 STOP_DEV), family-disjoint from all evaluation sets.
