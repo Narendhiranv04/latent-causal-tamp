@@ -1,0 +1,9 @@
+            state = E.RepairEnv.restore(parent.state_blob)
+            if state.state_hash() != parent.state_hash or state.prefix != parent.prefix:
+                raise ValueError("Physical state/observation lineage mismatch")
+            if (state.root_id!=obs.root_id or state.domain!=dom_l or state.cells!=obs.cells
+                or state.moved_mask!=obs.moved_mask or state.depth!=parent.depth
+                or obs.remaining_steps+state.depth not in (3,D.H_MAX) or obs.is_predicted_edit):
+                raise ValueError("Executed observation/state identity mismatch")
+            obs = dataclasses.replace(obs, q_t_optional=list(state.q_t))
+Exp B: disco_grid/distill.py:110 changed from 'obs.remaining_steps!=3-state.depth' to 'obs.remaining_steps+state.depth not in (3,D.H_MAX)' (accept each tree's own horizon).
