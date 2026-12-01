@@ -85,32 +85,53 @@ for f in glob.glob(f"{I}/pred_extra/legolas_bs395_*/selection_*.json.txt"):
         r12emit(s["root_id"], "LEGOLAS:" + s["arm"], "R10_freeze", 0, s["decision"], s.get("job"), s.get("m"), "blackwell", extra=dict(point=s["point"], sel_status=s["status"]))
 # ---- per-root planning wall / CPU / planning-time physics calls ("TIMING" rows, joined by build_registry.py) ----
 import csv as _csv
-def trow(fam, rid, wall, cpu, calls, detail, host):
-    out.write(json.dumps(dict(src="TIMING", fam=fam, root_id=rid, arm=fam, dom="3d", outcome=None, wall_s=wall, cpu_s=cpu, calls=calls, calls_detail=detail, plan_host=host)) + "\n")
+JH = {}
+for jf, hn in [(f"{I}/planning_jobs_gvlab.jsonl", "gvlab"), (f"{I}/planning_jobs_laptop.jsonl", "laptop"), (f"{I}/planning_jobs_user1_10_4_25_63.jsonl", "blackwell"), (f"{W}/r12/gq/jobs.jsonl", "gvlab2")]:
+    if os.path.exists(jf):
+        for l in open(jf):
+            try: j = json.loads(l)
+            except ValueError: continue
+            if j.get("rc") == 0: JH[j["job"]] = hn
+TAG = {"ts370": "1ts", "bs395": "2bs", "fr100": "3fr", "l117": "1l117"}
+def job_host(name, default="?"): return JH.get(name, default)
+def trow(fam, rid, wall, cpu, mp, phq, detail, host):
+    out.write(json.dumps(dict(src="TIMING", fam=fam, root_id=rid, arm=fam, dom="3d", outcome=None, wall_s=wall, cpu_s=cpu, mp_calls=mp, phys_queries=phq,
+                              calls_detail=detail, plan_host=host)) + "\n")
 def an_stats(glob_pat, fam_fmt, host):
+    # MP calls = online motion-planning executions during planning (relocation transitions + free-gripper connector plans);
+    # physics queries = every physics/feasibility backend query during planning (phys.physical_calls: transitions, terminal X/Y checks, grasp tries)
     for f in glob.glob(glob_pat, recursive=True):
-        m = os.path.basename(os.path.dirname(f)).split("_")[0]
+        m = os.path.basename(os.path.dirname(f)).split("_")[0]; part = f.split("/")[-3]
+        coh = f.split("/out_")[1].split("/")[0] if "/out_" in f else None
+        h = host if coh is None else job_host(f"2_ie_{TAG.get(coh, '?')}_an_{m}_p{int(part.split('_')[1]):02d}.sh", job_host(f"2_ie_an_{coh}_{m}_p{int(part.split('_')[1]):02d}.sh", "?"))
         for l in open(f):
             try: r = json.loads(l)
             except ValueError: continue
             ph = r.get("phys") or {}
-            trow(fam_fmt.format(m=m), r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), ph.get("physical_calls"),
-                 {k: ph.get(k) for k in ("transition_calls", "terminal_queries", "connector_calls", "grasp_attempts", "ref_plan_calls")}, host)
+            mp = (ph.get("transition_calls") or 0) + (ph.get("connector_calls") or 0) if ph else None
+            trow(fam_fmt.format(m=m), r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), mp, ph.get("physical_calls"),
+                 {k: ph.get(k) for k in ("transition_calls", "terminal_queries", "connector_calls", "grasp_attempts", "ref_plan_calls")}, h)
 an_stats(f"{W}/r11/bl_audit/rerun/part_*/*_b300/stats_3d.jsonl", "an_cap12:{m}", "gvlab2")
-an_stats(f"{I}/analytical/out_*/*/part_*/*_b300/stats_3d.jsonl", "an_cap12:{m}", "gvlab|laptop|gvlab2")
+an_stats(f"{I}/analytical/out_*/*/part_*/*_b300/stats_3d.jsonl", "an_cap12:{m}", None)
 for f in glob.glob(f"{I}/nor_out/*/*/stats*.jsonl"):
-    md = f.split("/")[-2]
+    md = f.split("/")[-2]; coh = f.split("/")[-3]; pt = os.path.basename(f)[len("stats_"):-len(".jsonl")]
+    h = "?"
+    if "of" in pt:
+        i = int(pt.split("of")[0]); pf = {"l117": "1_ie_1l117", "ts370": "2_ie_1ts", "bs395": "2_ie_2bs", "fr100": "2_ie_3fr"}.get(coh, "?")
+        h = job_host(f"{pf}_nor_{coh}_{md}_p{i:02d}.sh")
     for l in open(f):
         try: r = json.loads(l)
         except ValueError: continue
         ph = r.get("phys") or {}
-        trow("nor_r12final:" + md, r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), ph.get("physical_calls"),
-             {"terminal_queries": ph.get("terminal_queries"), "net_calls": r.get("net_calls")}, "gvlab|laptop")
+        mp = (ph.get("transition_calls") if ph.get("transition_calls") is not None else (r.get("n_executed") or 0)) + (ph.get("connector_calls") or 0)
+        trow("nor_r12final:" + md, r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), mp, ph.get("physical_calls"),
+             {"terminal_queries": ph.get("terminal_queries"), "n_executed": r.get("n_executed"), "net_calls": r.get("net_calls")}, h)
 def reap_csv(pat, fam, host):
     for f in glob.glob(pat, recursive=True):
         for r in _csv.DictReader(open(f)):
             rid = r["problem"][:-5] if r["problem"].endswith(".pddl") else r["problem"]
             trow(fam, rid, float(r["wall_time"]) if r.get("wall_time") else None, None, int(r["mp_calls"]) if r.get("mp_calls") else None,
+                 int(r["total_filter_calls"]) if r.get("total_filter_calls") else None,
                  {"mp_calls": r.get("mp_calls"), "total_filter_calls": r.get("total_filter_calls"), "expanded": r.get("expanded")}, host)
 reap_csv(f"{W}/r10/reap/out/test/chunk_*.csv", "reap_orig", "gvlab2")
 for d in ("comp99", "fresh", "fresh2"): reap_csv(f"{W}/r11/reap/out/{d}/chunk_*.csv", "reap_orig", "gvlab2")

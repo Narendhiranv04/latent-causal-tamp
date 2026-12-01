@@ -108,8 +108,9 @@ def main():
         t = T.get((fam, r["root_id"])) if fam else None
         if t:
             r["wall_s"] = r.get("wall_s") if r.get("wall_s") is not None else t["wall_s"]
-            r.update(cpu_s=r.get("cpu_s") or t["cpu_s"], calls=t["calls"], calls_detail=t["calls_detail"])
-        elif r["method"].startswith(("LEGOLAS", "MCTS:")): r["calls"] = 0
+            r.update(cpu_s=r.get("cpu_s") or t["cpu_s"], mp_calls=t.get("mp_calls"), phys_queries=t.get("phys_queries"), calls_detail=t["calls_detail"])
+            if t.get("plan_host") not in (None, "?"): r["plan_host"] = t["plan_host"]
+        elif r["method"].startswith(("LEGOLAS", "MCTS:")): r.update(mp_calls=0, phys_queries=0)
     with gzip.open(out / "R12_RESULTS_REGISTRY.jsonl.gz", "wt") as f:
         for r in recs: f.write(json.dumps(r) + "\n")
     # missing-cells matrix: final R12 method rows x 3D cohorts (seed 0 primary; extra seeds listed)
