@@ -1,0 +1,124 @@
+{
+ "experiment": "R12 ordered (Variant A) vs assignment (Variant B) MCTS",
+ "utc": "2026-12-01T01:43:43Z",
+ "git_head": "f0ac34630d54bd363726055966748a513e157886",
+ "files_sha256": {
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/ordered_mcts.py": "d258b9314b204c912962478899b1f02269a6b0fc549b9626ea70ce056e7b3081",
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/ova.py": "bfea457cb4e9e93b1b4fce4d8428815da0d20b093ed0d2b238d35a7af18b1e02",
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/g2env.sh": "8af53c8b3498f40eb84166274bcff0b1a9d58d300bdf54a278df08dc3408ce6f",
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/mkjobs.py": "6a650eb60cb1dcf51674d3c7f8e3e2fe66532c8380af5f68046f321fc4e741fd",
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/analyze.py": "f06f18313a63b4467e1e9c0bb027891f0c994ccd672133d1cad75c63e35c925f",
+  "fig3_retarget/kgt3/r12/ordered_vs_assign/tests/test_ordered_mcts.py": "b8cc26258b01e650b7d0c27b96e93cf4cfb096c1895db5064f8d039ea98e2dd8",
+  "fig3_retarget/kgt3/mcts_poc/mcts_ga.py": "88c91f38cc7587c00f2313d89c90992287f6b943399b1622147fec44fdd37766",
+  "fig3_retarget/kgt3/compose.py": "6e4d1edf5a8083cf4031d38a94ae29349ea19add67b53c383dce477e6f565c72",
+  "fig3_retarget/kgt3/planners.py": "6f27b62cfbb3ebedaa3a71572e51c2fe104cd32c1819c5805ba00481f9813aea",
+  "fig3_retarget/views.py": "13b305c60628375621e9131451e7871d40b15f376879d23afa3d3e9012b35630",
+  "fig3_retarget/kgt3/r11/hcap.py": "9160db23711453d4541f49752d0a4e3b9c400254022ce99555ad43088d5a0029",
+  "fig3_retarget/kgt3/r11/pwfix.py": "b82eb9147b82174f3d8555e1cbd7a2040c526b14efeb1198c00ed914aee4bad4",
+  "fig3_retarget/kgt3/r11/trace.py": "da02ea93778a87fc4130cfa34e6e8071456aa311d73f4704469492b9fce8c06a",
+  "fig3_retarget/kgt3/r11/pilot.py": "ea5b4351f3d7061b541abc0142d6f8c4df8df5564b1d31b67023d5665a5152d3",
+  "fig3_retarget/kgt3/r11/phys_ext.py": "20658644e44c560b9d58d38fcd91b9bba23a0d0cad8197b0062034fef1aba037",
+  "fig3_retarget/models.py": "f78c6f7d438ec3e22a219b0fb352fe3904f52fa30812b83058bebbb33158aa18",
+  "fig3_retarget/kgt3/reports/r10/comp_configs/main.json": "640333616b313068c9903c461cf47e2c2c67e7069072f9e0668c53005c543c90"
+ },
+ "checkpoints_sha256": {
+  "X/Y (R7:3d_G1_hi_base_s2)": "d601b07de6aba9f1ad8a27bf87d7b159f30e13840b4c2f9e549a626beb23c4a6",
+  "cVAE (q2init_all_s1)": "4ea33f79fde1b7c4170e2b00004975c2fe2bc4d7008c0ef8ee58fe192da72469",
+  "base (D_s2)": "d9f482ef2921a8eef0851f261f76953312aa466bd5843ea52a376d9af93a5059",
+  "load_assertion": "R10_STRICT=1"
+ },
+ "mcts_config_both_arms": {
+  "c": 0.2,
+  "expand": "PW",
+  "pw_k": 2.0,
+  "pw_alpha": 0.5,
+  "batch": 32,
+  "w_y": 1.0,
+  "w_x": 1.0,
+  "w_r": 0.25,
+  "tau": 0.1,
+  "y_prior_frac": 0.5,
+  "seed": 0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "H_max": 12,
+ "H_eff": "min(H_max, eligible movers, vacant legal non-goal cells)",
+ "horizon_s": 300,
+ "select_reserve_s": 5.0,
+ "checkpoints_s": [
+  1,
+  2,
+  5,
+  10,
+  20,
+  30,
+  60,
+  120,
+  180,
+  300
+ ],
+ "anytime": "incumbents are exact truncations of ONE trace per (root, arm, seed) (timestamped sink); verified points = time grid + final",
+ "arms": {
+  "A-ORDERED": "ordered_mcts.OSearch: ordered nodes, append-only expansion, E = sum_j -log pX_singleton(a_j | S~_{<j}, q_ref) - log Y_global(endpoint); partition [1]*m; guidance = Y prior + SINGLETON pX at S0 (B uses ordered-pair pX at S0) + cVAE rank + Gumbel",
+  "B-ASSIGN": "mcts_poc.mcts_ga.Search unchanged (canonical unordered assignments; m <= 3 exact joint p11 over all orders; m > 3 exact chunk subset DP (has_multi, chunks <= 3) for m <= 8 and the declared hcap beam DP above; R11 pwfix)"
+ },
+ "shared": [
+  "frozen cVAE S1 top-4 proposal pool (prop_GA = S1) and its legality filter (mcts_ga.domain)",
+  "grammar: move-once, distinct initially-vacant destinations, target never moved",
+  "UCT c = 0.2, PW (pw_k 2, alpha 0.5) + all-children-done unstick, batch 32, virtual visits, reward exp(-E), same seed derivation",
+  "planners.plan deadline + production NOOP gate + argmin ckey selection",
+  "no adaptive stopping",
+  "no oracle K / witness / labels"
+ ],
+ "fallback": "DISABLED in both arms (planners.plan floor = None): the production K <= 3 floor (r53.floor_fn, rank.b0 F0 scorer) is not run and not a candidate. Production LEGOLAS (R11 GA-MCTS with floor, Blackwell) is kept as a separate reference row only (not protocol-identical: floor + host).",
+ "pre_search_noop_gate": "both arms: p_noop(S0) >= 0.5 -> NOOP without search (planners.select returns NOOP independently of candidates; compute saving only)",
+ "verification": "R11_EXT_12 (kgt3/r11/phys_ext.py, unchanged physical3d.job): X_CHUNKED with the plan's own reset bounds (A: q_ref after every relocation), endpoint Y, continuous replay; SUCCESS iff X = Y = replay = 1; exact-key reuse of earlier R11_EXT_12 records only",
+ "hosts": {
+  "benchmark planning + timing + verification": "gvlab2 (RTX 5090, single-thread queue lanes, thermally gated; lane/concurrency logged)",
+  "implementation gates": "Blackwell CPUs 20-23 + GPU share (DEV / VAL roots only)"
+ },
+ "cohorts_3d": {
+  "comp99": "BENCH_COMP_3D (L4 68, L5 31)",
+  "fresh18L": "R11 fresh long (L4 12, L5 6)",
+  "test370": "TEST_SHORT_3D",
+  "bench395": "BENCH_SHORT_3D",
+  "fresh100S": "R11 fresh short (AUDIT + TEST)"
+ },
+ "roster_sha256": {
+  "PUBLIC_bench395.jsonl": "68b02a22b5979200041959d44f9b092e6026a99223fe4660ca57650a2efe349c",
+  "PUBLIC_comp99.jsonl": "9e8d6a7e44abb05a50a1208c4f1ec2c979212f14e8ed8f2070d0249dc75da058",
+  "PUBLIC_fresh118.jsonl": "fcc8dfaf6c93780f7d8a8ba94a69618f670ed91672a9a7ecaea8783e0d799b7b",
+  "PUBLIC_gate.jsonl": "2fd5bde797d0db116b3a7c918a59ab148186a7f472ec86358c2069922b19520a",
+  "PUBLIC_test370.jsonl": "6fe1ca6977c2c527d1f845fcfefb9962c0070c66f68266dd5c59918f335a9160",
+  "roots_fresh100S.txt": "83234f8b017f3db12e77303ebbc6927c880c0b16ada9d4e684b1ac8c6ab35e74",
+  "roots_fresh18L.txt": "cdd37adbe445d65b43fd5bfa1fc5c6d6f8f226dd2477c8abf02bc7b1d9a3c9b5",
+  "PRIVATE_bench395_gvlab2.json": "4c6a1e1b9ed9ba306cc1e1db6f534e5a6cf44934d25a565425b177d500e41052",
+  "PRIVATE_r11sets_gvlab2.json": "ea63f2d5d025b1200e01d423f49d83b9ae53f6c6711402ea078cf30ff1e32c05"
+ },
+ "excluded": [
+  "21 new R12 roots and any sealed R12 test set",
+  "no scene generation"
+ ],
+ "gates": {
+  "G01": true,
+  "G02": true,
+  "G03": true,
+  "G04": true,
+  "G05": true,
+  "G06": true,
+  "G07": true,
+  "G08": false,
+  "G09": false,
+  "G10": true,
+  "G11": true,
+  "G12": true,
+  "G13": true,
+  "G14": true,
+  "G15": true
+ },
+ "gates_all_pass": false
+}

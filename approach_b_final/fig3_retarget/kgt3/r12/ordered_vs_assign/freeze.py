@@ -15,7 +15,7 @@ def sha(p):
 
 
 FILES = [HERE / f for f in ("ordered_mcts.py", "ova.py", "g2env.sh", "mkjobs.py", "analyze.py", "tests/test_ordered_mcts.py")] + \
-    [KG / "mcts_poc/mcts_ga.py", KG / "compose.py", KG / "planners.py", KG / "views.py", KG / "r11/hcap.py", KG / "r11/pwfix.py", KG / "r11/trace.py",
+    [KG / "mcts_poc/mcts_ga.py", KG / "compose.py", KG / "planners.py", KG.parent / "views.py", KG / "r11/hcap.py", KG / "r11/pwfix.py", KG / "r11/trace.py",
      KG / "r11/pilot.py", KG / "r11/phys_ext.py", KG.parent / "models.py", KG / "reports/r10/comp_configs/main.json"]
 
 
