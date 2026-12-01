@@ -4,18 +4,18 @@
 # (*.jsonl, .t.*) stream back to the gvlab mirror and the claim is closed (done_laptop / back to pending on failure).
 LQ=/home/naren/kgt3_runs/r12/lq; LM=/home/naren/kgt3_runs/r12/lm; GM=/home/nav/r12/gqp/m; GQ=/home/nav/r12/gqp/q
 while [ ! -f $LQ/PARITY_OK ]; do [ -f $LQ/PARITY_FAILED ] && exit 1; sleep 60; done
-ssh gvlab "mkdir -p $GQ/claimed_laptop $GQ/done_laptop"
+ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "mkdir -p $GQ/claimed_laptop $GQ/done_laptop"
 while [ ! -f $LQ/ctl/STOP ]; do
   np=$(ls $LQ/pending | wc -l); lanes=$(cat $LQ/ctl/max_lanes 2>/dev/null || echo 20); av=$(df --output=avail -k /home | tail -1)
   if [ $np -lt 3 ] && [ $av -gt 700000 ]; then
-    for f in $(ssh gvlab "cd $GQ && for f in \$(ls pending | grep -E '^2_ie_(2bs|3fr)_(an|nor)_' | sort -r | head -3); do mv pending/\$f claimed_laptop/\$f 2>/dev/null && echo \$f; done"); do
-      n=${f%.sh}; ssh gvlab "cat $GQ/claimed_laptop/$f" | sed -e "s#$GM/#$LM/#g" -e "s#/usr/bin/time #$LQ/timeshim #g"  > $LQ/jobsrc/$f
+    for f in $(ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "cd $GQ && for f in \$(ls pending | grep -E '^2_ie_(2bs|3fr)_(an|nor)_' | sort -r | head -3); do mv pending/\$f claimed_laptop/\$f 2>/dev/null && echo \$f; done"); do
+      n=${f%.sh}; ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "cat $GQ/claimed_laptop/$f" | sed -e "s#$GM/#$LM/#g" -e "s#/usr/bin/time #$LQ/timeshim #g"  > $LQ/jobsrc/$f
       cat > $LQ/pending/.t_$n <<JOB
 #!/bin/bash
 # laptop-run (timing host = laptop, co-loaded) of gvlab job $f
 touch \$GQ_OUT/.start; bash $LQ/jobsrc/$f; rc=\$?
-cd $LM && find home/projects/long-horizon/naren_workspace/r12/ie -newer \$GQ_OUT/.start -type f \( -name '*.jsonl' -o -name '.t.*' \) | tar cf - -T - | ssh gvlab 'cd $GM && tar xf -' || rc=9
-if [ \$rc = 0 ]; then ssh gvlab "mv $GQ/claimed_laptop/$f $GQ/done_laptop/$f"; else ssh gvlab "mv $GQ/claimed_laptop/$f $GQ/pending/$f"; fi
+cd $LM && find home/projects/long-horizon/naren_workspace/r12/ie -newer \$GQ_OUT/.start -type f \( -name '*.jsonl' -o -name '.t.*' \) | tar cf - -T - | ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab 'cd $GM && tar xf -' || rc=9
+if [ \$rc = 0 ]; then ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "mv $GQ/claimed_laptop/$f $GQ/done_laptop/$f"; else ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "mv $GQ/claimed_laptop/$f $GQ/pending/$f"; fi
 exit \$rc
 JOB
       chmod +x $LQ/pending/.t_$n; mv $LQ/pending/.t_$n $LQ/pending/$f
