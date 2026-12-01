@@ -83,3 +83,13 @@ Run: `r12_run.sh` with taskset 0-19 nice 10 (only difference to gvlab2), 18 work
   L5 root once (worker 10, 2026-11-30 23:03, solved, 9 actions) -> its experience is in the Arm B weights. Both roots of that family are
   therefore excluded from Arm B checkpoint selection (Arm B selection VAL = 61 of the 63 R12 VAL long roots) and must be flagged
   "Arm B training-exposed" in any VAL table. No TEST/benchmark root was ever in any Arm B training list.
+
+## G6 Superseded / degraded REAP results (kept, not final)
+- **R11 Exp B "REAP fine-tune" 8/117** (`naren/r11-baseline-audit` ac49437298, Table I(b) col. 3 ec11c86288): 3 h walltime-killed
+  segment, validation-best checkpoint from the first validation pass copied (early partial model). SUPERSEDED as the extended-training
+  comparison by R12 Arm B; it stays in the R11 artifacts as a disclosed degraded partial fine-tune, never as "REAP retrained on K4/K5".
+- **R12 stage-1 / p2 partial Arm B weights** (gvlab2 `outputs/model/confined_s0_30-11_20-10-31_472882` = 187 chunks,
+  `confined_s0_01-12_05-44-23_418878` = iter 130 weights of p2): intermediates of the same run at 5 % of the schedule, thermally limited
+  (~21 chunks/h on gvlab2). Never evaluated; not results. Kept on gvlab2.
+- **Arm A** = original fully trained 12 h model `orig_12h` (unchanged; evaluated by INVENTORY+EVAL). **Arm B** = the Blackwell
+  continuation `r12_reapB_s0_bw` to 3,707 chunks. Matched short-only control (Arm C): not run (directive §8 asks for original + extended only).
