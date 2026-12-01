@@ -31,3 +31,22 @@ distillation (moved to gvlab long_roots_quarantine/; no R1 tree had been started
 srvNt-w0014-s017, D3H_GVLAB_92e6ce4c04) were among the 26 historical R11 trees used as budget evidence; recomputing without them
 (23 trees, first-solution calls 7,10,13,13,13,24,31,48) gives the same C_long = 32 (PILOT_RESULT.json recheck). D3H_GVLAB_92e6ce4c04 was
 also one of the 10 DEV witness positive controls in the implementation gates (env/verifier only; never training data).
+
+## 06:00 decision (2026-12-01T00:14:11Z, 05:4x IST; written before any R2B outcome)
+Measured: R1 short 86/86, long R1 96/156 (manifest TRAIN L>=4 = 156), R2A 42/86. chain_B stalled 3.5 h waiting for a SPLIT_FROZEN marker
+file that DATA never wrote on gvlab (manifest present) -> the 8-15 lanes were idle 20:31Z-00:15Z (our defect, disclosed).
+Projection for full schedule: long R1 17 + R2A 9 + R2B 62 lane-h on 12 lanes = ~7.3 h -> ~13:00 IST > 11:00 -> fallback applies.
+Arm-B R2 = all 86 short roots + the first 45 long TRAIN roots in sha256(root_id) order (45/156 = 28.8 %); long R1 is completed for all 156.
+
+## Final-directive restoration (2026-12-01T01:17Z, 06:47 IST; R12_FINAL_DIRECTIVE.md §2/§9: no arbitrary cutoffs, complete the intended schedule)
+- The 06:00 fallback above (Arm-B R2 = 86 short + first 45 long) was purely deadline-driven -> REVERTED. chain_B2.sh (pgid 3802580) killed
+  while still waiting for R1 (no R2B tree had been started); replaced by hosts/chain_B3.sh. Arm-B R2 = all 242 Arm-B roots (86 short + 156
+  long), as in the pre-deadline chain_gvlab_B.sh. B_P2 fits R1 + R2B on all 242 roots.
+- Defect fixed (pre-deadline chain_gvlab_B.sh and chain_B2.sh ran R2B on short roots with 96 iterations): R2B short roots use this rule's
+  short budget (24 iterations / 32 calls; 10/86 R1 short trees were iteration-bound, so the cap matters), long roots 96 / 32.
+- A lanes (17-19) join the shared R2B claim queue after A_P2 (hosts/join_A_to_R2B.sh); tree seeds use only the tag prefix "R2B".
+- Kept: C_long = 32 (Amendment 1). The rule was outcome-blind and its trees are valid DISCO search experience; restoring the {64,96,128}
+  P0-pilot rule would mean rerunning the pilot and all 156 long R1 trees (+~10-20 h on 12 lanes). Disclosed as a deviation from the
+  original pre-stated rule; flagged to MAIN for an explicit decision.
+- Round 3: unchanged rule (seed-0 P2 vs P1 long-VAL DEV success >= +5 pp); "compute allows" is now always true. Dev validation: hosts/devlane.sh
+  (closed loop, seed 0, 103 VAL roots, gvlab; VAL-only selection is not benchmark evaluation, §7).
