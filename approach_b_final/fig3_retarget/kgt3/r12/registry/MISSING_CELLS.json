@@ -1,0 +1,471 @@
+{
+ "meta": {
+  "n_records": 63633,
+  "cohort_sizes": {
+   "TEST_SHORT": 370,
+   "BENCH_SHORT": 395,
+   "BENCH_COMP": 99,
+   "FRESH_LONG18": 18,
+   "FRESH_SHORT100": 100
+  },
+  "contaminated_r12_val": "R12 VAL roots 3ds66-lap3-w0151-s013-r8bk4j4 and 3ds66-lap3-w0151-s013-r8bk4j4-k5j2 are in REAP R12 Arm B stage-1 training data and DISCO R1 trees: any REAP/DISCO R12 VAL metric on them is contaminated; neither is in any evaluation cohort",
+  "status_legend": [
+   "VALID          contract identical to the R12 final protocol (same ckpt, H_max 12 effective, R11_EXT_12 or R10 teacher verifier)",
+   "  CAP3_CONTRACT  analytical run whose effective cap was 3 (R10 / R11 original, D1) -> HOLD (user decision on cap-12 rerun)",
+   "  NOT_GVLAB2     LEGOLAS planning on Blackwell (R11): success valid, timing not gvlab2 -> HOLD (user decision)",
+   "  HISTORICAL     superseded arm (old K<=3 learned ckpts, Exp A/B, original cap-3 analytical on 117), kept for the record",
+   "  ABLATION       R10 architectural ablation arms (reused as-is, 2D and 3D short)"
+  ]
+ },
+ "matrix": {
+  "LEGOLAS:GA-MCTS|BENCH_COMP": {
+   "status": "NOT_GVLAB2",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "NOT_GVLAB2": 99
+   }
+  },
+  "LEGOLAS:GA-MCTS|FRESH_LONG18": {
+   "status": "NOT_GVLAB2",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "NOT_GVLAB2": 18
+   }
+  },
+  "LEGOLAS:GA-MCTS|TEST_SHORT": {
+   "status": "NOT_GVLAB2",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "NOT_GVLAB2": 370
+   }
+  },
+  "LEGOLAS:GA-MCTS|BENCH_SHORT": {
+   "status": "MISSING",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "LEGOLAS:GA-MCTS|FRESH_SHORT100": {
+   "status": "NOT_GVLAB2",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "NOT_GVLAB2": 100
+   }
+  },
+  "LEGOLAS:GA-MCTS-ADAPT|BENCH_COMP": {
+   "status": "NOT_GVLAB2",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "NOT_GVLAB2": 99
+   }
+  },
+  "LEGOLAS:GA-MCTS-ADAPT|FRESH_LONG18": {
+   "status": "NOT_GVLAB2",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "NOT_GVLAB2": 18
+   }
+  },
+  "LEGOLAS:GA-MCTS-ADAPT|TEST_SHORT": {
+   "status": "NOT_GVLAB2",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "NOT_GVLAB2": 370
+   }
+  },
+  "LEGOLAS:GA-MCTS-ADAPT|BENCH_SHORT": {
+   "status": "MISSING",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "LEGOLAS:GA-MCTS-ADAPT|FRESH_SHORT100": {
+   "status": "NOT_GVLAB2",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "NOT_GVLAB2": 100
+   }
+  },
+  "LEGOLAS:REC-PERM|BENCH_COMP": {
+   "status": "NOT_GVLAB2",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "NOT_GVLAB2": 99
+   }
+  },
+  "LEGOLAS:REC-PERM|FRESH_LONG18": {
+   "status": "NOT_GVLAB2",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "NOT_GVLAB2": 18
+   }
+  },
+  "LEGOLAS:REC-PERM|TEST_SHORT": {
+   "status": "NOT_GVLAB2",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "NOT_GVLAB2": 370
+   }
+  },
+  "LEGOLAS:REC-PERM|BENCH_SHORT": {
+   "status": "MISSING",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "LEGOLAS:REC-PERM|FRESH_SHORT100": {
+   "status": "NOT_GVLAB2",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "NOT_GVLAB2": 100
+   }
+  },
+  "E-M4M|BENCH_COMP": {
+   "status": "VALID",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "HISTORICAL": 99,
+    "VALID": 99
+   }
+  },
+  "E-M4M|FRESH_LONG18": {
+   "status": "VALID",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "HISTORICAL": 18,
+    "VALID": 18
+   }
+  },
+  "E-M4M|TEST_SHORT": {
+   "status": "CAP3_CONTRACT",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "HISTORICAL": 370,
+    "CAP3_CONTRACT": 370
+   }
+  },
+  "E-M4M|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "E-M4M|FRESH_SHORT100": {
+   "status": "CAP3_CONTRACT",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "CAP3_CONTRACT": 100
+   }
+  },
+  "MO-SeGMan|BENCH_COMP": {
+   "status": "VALID",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "HISTORICAL": 99,
+    "VALID": 99
+   }
+  },
+  "MO-SeGMan|FRESH_LONG18": {
+   "status": "VALID",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "HISTORICAL": 18,
+    "VALID": 18
+   }
+  },
+  "MO-SeGMan|TEST_SHORT": {
+   "status": "CAP3_CONTRACT",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "HISTORICAL": 370,
+    "CAP3_CONTRACT": 370
+   }
+  },
+  "MO-SeGMan|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "MO-SeGMan|FRESH_SHORT100": {
+   "status": "CAP3_CONTRACT",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "CAP3_CONTRACT": 100
+   }
+  },
+  "MS-MCTS|BENCH_COMP": {
+   "status": "VALID",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "HISTORICAL": 99,
+    "VALID": 99
+   }
+  },
+  "MS-MCTS|FRESH_LONG18": {
+   "status": "VALID",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "HISTORICAL": 18,
+    "VALID": 18
+   }
+  },
+  "MS-MCTS|TEST_SHORT": {
+   "status": "CAP3_CONTRACT",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "HISTORICAL": 370,
+    "CAP3_CONTRACT": 370
+   }
+  },
+  "MS-MCTS|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "MS-MCTS|FRESH_SHORT100": {
+   "status": "CAP3_CONTRACT",
+   "n": 100,
+   "of": 100,
+   "by_status": {
+    "CAP3_CONTRACT": 100
+   }
+  },
+  "REAP|BENCH_COMP": {
+   "status": "VALID",
+   "n": 99,
+   "of": 99,
+   "by_status": {
+    "VALID": 99
+   }
+  },
+  "REAP|FRESH_LONG18": {
+   "status": "VALID",
+   "n": 18,
+   "of": 18,
+   "by_status": {
+    "VALID": 18
+   }
+  },
+  "REAP|TEST_SHORT": {
+   "status": "VALID",
+   "n": 370,
+   "of": 370,
+   "by_status": {
+    "HISTORICAL": 370,
+    "VALID": 370
+   }
+  },
+  "REAP|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "REAP|FRESH_SHORT100": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 100,
+   "by_status": {}
+  },
+  "NOR r12final A s0|BENCH_COMP": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 99
+  },
+  "NOR r12final A s1,s2|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 99
+  },
+  "NOR r12final A s0|FRESH_LONG18": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 18
+  },
+  "NOR r12final A s1,s2|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 18
+  },
+  "NOR r12final A s0|TEST_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 370
+  },
+  "NOR r12final A s1,s2|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 370
+  },
+  "NOR r12final A s0|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395
+  },
+  "NOR r12final A s1,s2|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 395
+  },
+  "NOR r12final A s0|FRESH_SHORT100": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 100
+  },
+  "NOR r12final A s1,s2|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 100
+  },
+  "NOR r12final B s0|BENCH_COMP": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 99
+  },
+  "NOR r12final B s1,s2|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 99
+  },
+  "NOR r12final B s0|FRESH_LONG18": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 18
+  },
+  "NOR r12final B s1,s2|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 18
+  },
+  "NOR r12final B s0|TEST_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 370
+  },
+  "NOR r12final B s1,s2|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 370
+  },
+  "NOR r12final B s0|BENCH_SHORT": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 395
+  },
+  "NOR r12final B s1,s2|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 395
+  },
+  "NOR r12final B s0|FRESH_SHORT100": {
+   "status": "QUEUED",
+   "n": 0,
+   "of": 100
+  },
+  "NOR r12final B s1,s2|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seeds, prio 3)",
+   "n": 0,
+   "of": 100
+  },
+  "DISCO R12 A s0-2|BENCH_COMP": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 99
+  },
+  "DISCO R12 A s0-2|FRESH_LONG18": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 18
+  },
+  "DISCO R12 A s0-2|TEST_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 370
+  },
+  "DISCO R12 A s0-2|BENCH_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 395
+  },
+  "DISCO R12 A s0-2|FRESH_SHORT100": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 100
+  },
+  "DISCO R12 B s0-2|BENCH_COMP": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 99
+  },
+  "DISCO R12 B s0-2|FRESH_LONG18": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 18
+  },
+  "DISCO R12 B s0-2|TEST_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 370
+  },
+  "DISCO R12 B s0-2|BENCH_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 395
+  },
+  "DISCO R12 B s0-2|FRESH_SHORT100": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 100
+  },
+  "REAP R12 extended (Arm B)|BENCH_COMP": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 99
+  },
+  "REAP R12 extended (Arm B)|FRESH_LONG18": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 18
+  },
+  "REAP R12 extended (Arm B)|TEST_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 370
+  },
+  "REAP R12 extended (Arm B)|BENCH_SHORT": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 395
+  },
+  "REAP R12 extended (Arm B)|FRESH_SHORT100": {
+   "status": "AWAITING_CHECKPOINT",
+   "n": 0,
+   "of": 100
+  }
+ }
+}
