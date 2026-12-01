@@ -1,0 +1,1170 @@
+{
+ "stage": "R13 stage 1 (low-cost): trace replay + controlled profiling; NOTHING adopted or frozen",
+ "phaseA": {
+  "dev": {
+   "n": 124,
+   "label_keys": 1025,
+   "incumbents": 653,
+   "labelled": 650,
+   "budget_final_succ": 86,
+   "deadline_runs": 44,
+   "H_eff>=5": 61,
+   "final_m>=5": 37,
+   "by_cohort": {
+    "PILOT": 32,
+    "STAGE1": 92
+   }
+  },
+  "comp99": {
+   "n": 99,
+   "incumbents": 627,
+   "labelled": 410,
+   "unlabelled_incumbents": 217,
+   "budget_final_succ": 66,
+   "note": "dev-exposed; budget-only GA-MCTS path of R11 A3 (R10 models, H_max 12, floor on, 10 planners/GPU); descriptive only"
+  },
+  "selected_on_dev": {
+   "S2 horizon-aware (tau<=3 fixed)": {
+    "tau": [
+     0.8,
+     0.8,
+     0.7,
+     0.4
+    ]
+   },
+   "S2-free (sensitivity)": {
+    "tau": [
+     0.6,
+     0.8,
+     0.7,
+     0.5
+    ]
+   },
+   "S3 S1d + convergence": {
+    "tau": [
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "conv": {
+     "P": 15,
+     "Q": 0,
+     "Tmin": 0,
+     "Nmin": 512,
+     "Lmin": 0,
+     "rho": 0.5
+    }
+   },
+   "S4 S2 + convergence": {
+    "tau": [
+     0.8,
+     0.8,
+     0.7,
+     0.4
+    ],
+    "conv": {
+     "P": 15,
+     "Q": 0,
+     "Tmin": 0,
+     "Nmin": 512,
+     "Lmin": 0,
+     "rho": 0.5
+    }
+   }
+  },
+  "R_star_candidate": {
+   "tau": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "conv": {
+    "P": 0,
+    "Q": 256,
+    "Tmin": 0,
+    "Nmin": 512,
+    "Lmin": 64,
+    "rho": 0.5
+   }
+  },
+  "dev_results": {
+   "S0 fixed budget 295 s": {
+    "succ_pes": 86,
+    "succ_opt": 86,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 44,
+     "EXHAUSTED": 80
+    },
+    "wall_mean": 126.14,
+    "wall_median": 23.59,
+    "wall_p90": 295.0
+   },
+   "S0@180": {
+    "succ_pes": 85,
+    "succ_opt": 85,
+    "unknown": 0,
+    "loss": 1,
+    "loss_known": 1,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 46,
+     "DEADLINE": 0,
+     "EXHAUSTED": 78
+    },
+    "wall_mean": 85.21,
+    "wall_median": 23.59,
+    "wall_p90": 180.0
+   },
+   "S0@120": {
+    "succ_pes": 86,
+    "succ_opt": 86,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 54,
+     "DEADLINE": 0,
+     "EXHAUSTED": 70
+    },
+    "wall_mean": 60.83,
+    "wall_median": 23.59,
+    "wall_p90": 120.0
+   },
+   "S0@60": {
+    "succ_pes": 83,
+    "succ_opt": 83,
+    "unknown": 0,
+    "loss": 3,
+    "loss_known": 3,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 60,
+     "DEADLINE": 0,
+     "EXHAUSTED": 64
+    },
+    "wall_mean": 33.04,
+    "wall_median": 23.59,
+    "wall_p90": 60.0
+   },
+   "S0@30": {
+    "succ_pes": 82,
+    "succ_opt": 82,
+    "unknown": 0,
+    "loss": 4,
+    "loss_known": 4,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 61,
+     "DEADLINE": 0,
+     "EXHAUSTED": 63
+    },
+    "wall_mean": 18.41,
+    "wall_median": 23.59,
+    "wall_p90": 30.0
+   },
+   "S1 tau .8 checkpoint grid (as deployed)": {
+    "succ_pes": 88,
+    "succ_opt": 88,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 2,
+    "rel_stops": 38,
+    "rel_fail_pes": 1,
+    "rel_fail_known": 1,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 38,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 40,
+     "EXHAUSTED": 46
+    },
+    "wall_mean": 104.27,
+    "wall_median": 1.0,
+    "wall_p90": 295.0
+   },
+   "S1d tau .8 dense": {
+    "succ_pes": 89,
+    "succ_opt": 89,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 3,
+    "rel_stops": 69,
+    "rel_fail_pes": 1,
+    "rel_fail_known": 1,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 69,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 40,
+     "EXHAUSTED": 15
+    },
+    "wall_mean": 103.93,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "S2 horizon-aware (tau<=3 fixed)": {
+    "succ_pes": 89,
+    "succ_opt": 89,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 3,
+    "rel_stops": 75,
+    "rel_fail_pes": 2,
+    "rel_fail_known": 2,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 75,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 36,
+     "EXHAUSTED": 13
+    },
+    "wall_mean": 96.96,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "S2-free (sensitivity)": {
+    "succ_pes": 89,
+    "succ_opt": 89,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 3,
+    "rel_stops": 81,
+    "rel_fail_pes": 4,
+    "rel_fail_known": 4,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 81,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 36,
+     "EXHAUSTED": 7
+    },
+    "wall_mean": 91.27,
+    "wall_median": 0.14,
+    "wall_p90": 295.0
+   },
+   "S3 S1d + convergence": {
+    "succ_pes": 88,
+    "succ_opt": 88,
+    "unknown": 0,
+    "loss": 1,
+    "loss_known": 1,
+    "rescue": 3,
+    "rel_stops": 69,
+    "rel_fail_pes": 1,
+    "rel_fail_known": 1,
+    "conv_stops": 14,
+    "conv_succ_pes": 9,
+    "why": {
+     "RELIABILITY": 69,
+     "CONVERGENCE": 14,
+     "CAP": 0,
+     "DEADLINE": 32,
+     "EXHAUSTED": 9
+    },
+    "wall_mean": 83.63,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "S4 S2 + convergence": {
+    "succ_pes": 88,
+    "succ_opt": 88,
+    "unknown": 0,
+    "loss": 1,
+    "loss_known": 1,
+    "rescue": 3,
+    "rel_stops": 74,
+    "rel_fail_pes": 2,
+    "rel_fail_known": 2,
+    "conv_stops": 12,
+    "conv_succ_pes": 7,
+    "why": {
+     "RELIABILITY": 74,
+     "CONVERGENCE": 12,
+     "CAP": 0,
+     "DEADLINE": 29,
+     "EXHAUSTED": 9
+    },
+    "wall_mean": 79.59,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "R* candidate (S3 form, eval-count patience)": {
+    "succ_pes": 88,
+    "succ_opt": 88,
+    "unknown": 0,
+    "loss": 1,
+    "loss_known": 1,
+    "rescue": 3,
+    "rel_stops": 69,
+    "rel_fail_pes": 1,
+    "rel_fail_known": 1,
+    "conv_stops": 14,
+    "conv_succ_pes": 9,
+    "why": {
+     "RELIABILITY": 69,
+     "CONVERGENCE": 14,
+     "CAP": 0,
+     "DEADLINE": 32,
+     "EXHAUSTED": 9
+    },
+    "wall_mean": 85.65,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   }
+  },
+  "comp99_descriptive": {
+   "S0 fixed budget 295 s": {
+    "succ_pes": 66,
+    "succ_opt": 66,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 65,
+     "EXHAUSTED": 34
+    },
+    "wall_mean": 232.68,
+    "wall_median": 295.0,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 16,
+     "succ_opt": 16,
+     "wall_mean": 287.24
+    }
+   },
+   "S0@180": {
+    "succ_pes": 63,
+    "succ_opt": 63,
+    "unknown": 0,
+    "loss": 3,
+    "loss_known": 3,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 76,
+     "DEADLINE": 0,
+     "EXHAUSTED": 23
+    },
+    "wall_mean": 148.04,
+    "wall_median": 180.0,
+    "wall_p90": 180.0,
+    "L5": {
+     "succ_pes": 14,
+     "succ_opt": 14,
+     "wall_mean": 177.07
+    }
+   },
+   "S0@120": {
+    "succ_pes": 62,
+    "succ_opt": 62,
+    "unknown": 0,
+    "loss": 4,
+    "loss_known": 4,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 77,
+     "DEADLINE": 0,
+     "EXHAUSTED": 22
+    },
+    "wall_mean": 101.63,
+    "wall_median": 120.0,
+    "wall_p90": 120.0,
+    "L5": {
+     "succ_pes": 14,
+     "succ_opt": 14,
+     "wall_mean": 119.01
+    }
+   },
+   "S0@60": {
+    "succ_pes": 57,
+    "succ_opt": 57,
+    "unknown": 0,
+    "loss": 9,
+    "loss_known": 9,
+    "rescue": 0,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 78,
+     "DEADLINE": 0,
+     "EXHAUSTED": 21
+    },
+    "wall_mean": 54.67,
+    "wall_median": 60.0,
+    "wall_p90": 60.0,
+    "L5": {
+     "succ_pes": 11,
+     "succ_opt": 11,
+     "wall_mean": 60.0
+    }
+   },
+   "S0@30": {
+    "succ_pes": 54,
+    "succ_opt": 54,
+    "unknown": 0,
+    "loss": 17,
+    "loss_known": 17,
+    "rescue": 5,
+    "rel_stops": 0,
+    "rel_fail_pes": 0,
+    "rel_fail_known": 0,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 0,
+     "CONVERGENCE": 0,
+     "CAP": 96,
+     "DEADLINE": 0,
+     "EXHAUSTED": 3
+    },
+    "wall_mean": 29.51,
+    "wall_median": 30.0,
+    "wall_p90": 30.0,
+    "L5": {
+     "succ_pes": 9,
+     "succ_opt": 9,
+     "wall_mean": 30.0
+    }
+   },
+   "S1 tau .8 checkpoint grid (as deployed)": {
+    "succ_pes": 65,
+    "succ_opt": 65,
+    "unknown": 0,
+    "loss": 3,
+    "loss_known": 3,
+    "rescue": 2,
+    "rel_stops": 42,
+    "rel_fail_pes": 7,
+    "rel_fail_known": 7,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 42,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 51,
+     "EXHAUSTED": 6
+    },
+    "wall_mean": 175.98,
+    "wall_median": 295.0,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 15,
+     "succ_opt": 15,
+     "wall_mean": 267.26
+    }
+   },
+   "S1d tau .8 dense": {
+    "succ_pes": 52,
+    "succ_opt": 67,
+    "unknown": 15,
+    "loss": 17,
+    "loss_known": 3,
+    "rescue": 3,
+    "rel_stops": 45,
+    "rel_fail_pes": 20,
+    "rel_fail_known": 5,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 45,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 48,
+     "EXHAUSTED": 6
+    },
+    "wall_mean": 171.36,
+    "wall_median": 279.53,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 12,
+     "succ_opt": 15,
+     "wall_mean": 261.29
+    }
+   },
+   "S2 horizon-aware (tau<=3 fixed)": {
+    "succ_pes": 51,
+    "succ_opt": 70,
+    "unknown": 19,
+    "loss": 18,
+    "loss_known": 3,
+    "rescue": 3,
+    "rel_stops": 59,
+    "rel_fail_pes": 26,
+    "rel_fail_known": 7,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 59,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 36,
+     "EXHAUSTED": 4
+    },
+    "wall_mean": 139.9,
+    "wall_median": 71.29,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 12,
+     "succ_opt": 18,
+     "wall_mean": 176.67
+    }
+   },
+   "S2-free (sensitivity)": {
+    "succ_pes": 52,
+    "succ_opt": 65,
+    "unknown": 13,
+    "loss": 18,
+    "loss_known": 6,
+    "rescue": 4,
+    "rel_stops": 63,
+    "rel_fail_pes": 27,
+    "rel_fail_known": 14,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 63,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 32,
+     "EXHAUSTED": 4
+    },
+    "wall_mean": 121.32,
+    "wall_median": 36.35,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 12,
+     "succ_opt": 16,
+     "wall_mean": 161.73
+    }
+   },
+   "S3 S1d + convergence": {
+    "succ_pes": 53,
+    "succ_opt": 65,
+    "unknown": 12,
+    "loss": 16,
+    "loss_known": 4,
+    "rescue": 3,
+    "rel_stops": 40,
+    "rel_fail_pes": 16,
+    "rel_fail_known": 5,
+    "conv_stops": 42,
+    "conv_succ_pes": 24,
+    "why": {
+     "RELIABILITY": 40,
+     "CONVERGENCE": 42,
+     "CAP": 0,
+     "DEADLINE": 17,
+     "EXHAUSTED": 0
+    },
+    "wall_mean": 89.24,
+    "wall_median": 49.33,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 14,
+     "succ_opt": 15,
+     "wall_mean": 143.94
+    }
+   },
+   "S4 S2 + convergence": {
+    "succ_pes": 52,
+    "succ_opt": 68,
+    "unknown": 16,
+    "loss": 17,
+    "loss_known": 4,
+    "rescue": 3,
+    "rel_stops": 53,
+    "rel_fail_pes": 21,
+    "rel_fail_known": 6,
+    "conv_stops": 30,
+    "conv_succ_pes": 16,
+    "why": {
+     "RELIABILITY": 53,
+     "CONVERGENCE": 30,
+     "CAP": 0,
+     "DEADLINE": 16,
+     "EXHAUSTED": 0
+    },
+    "wall_mean": 85.93,
+    "wall_median": 40.78,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 14,
+     "succ_opt": 18,
+     "wall_mean": 135.81
+    }
+   },
+   "R* candidate (S3 form, eval-count patience)": {
+    "succ_pes": 54,
+    "succ_opt": 65,
+    "unknown": 11,
+    "loss": 15,
+    "loss_known": 4,
+    "rescue": 3,
+    "rel_stops": 41,
+    "rel_fail_pes": 16,
+    "rel_fail_known": 5,
+    "conv_stops": 40,
+    "conv_succ_pes": 24,
+    "why": {
+     "RELIABILITY": 41,
+     "CONVERGENCE": 40,
+     "CAP": 0,
+     "DEADLINE": 18,
+     "EXHAUSTED": 0
+    },
+    "wall_mean": 108.14,
+    "wall_median": 95.07,
+    "wall_p90": 295.0,
+    "L5": {
+     "succ_pes": 14,
+     "succ_opt": 15,
+     "wall_mean": 180.35
+    }
+   }
+  },
+  "LORO": {
+   "S2": {
+    "succ_pes": 89,
+    "succ_opt": 89,
+    "unknown": 0,
+    "loss": 0,
+    "loss_known": 0,
+    "rescue": 3,
+    "rel_stops": 77,
+    "rel_fail_pes": 4,
+    "rel_fail_known": 4,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 77,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 35,
+     "EXHAUSTED": 12
+    },
+    "wall_mean": 96.66,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "S2-free": {
+    "succ_pes": 88,
+    "succ_opt": 88,
+    "unknown": 0,
+    "loss": 1,
+    "loss_known": 1,
+    "rescue": 3,
+    "rel_stops": 82,
+    "rel_fail_pes": 7,
+    "rel_fail_known": 7,
+    "conv_stops": 0,
+    "conv_succ_pes": 0,
+    "why": {
+     "RELIABILITY": 82,
+     "CONVERGENCE": 0,
+     "CAP": 0,
+     "DEADLINE": 35,
+     "EXHAUSTED": 7
+    },
+    "wall_mean": 90.06,
+    "wall_median": 0.12,
+    "wall_p90": 295.0
+   },
+   "S3": {
+    "succ_pes": 85,
+    "succ_opt": 85,
+    "unknown": 0,
+    "loss": 4,
+    "loss_known": 4,
+    "rescue": 3,
+    "rel_stops": 69,
+    "rel_fail_pes": 1,
+    "rel_fail_known": 1,
+    "conv_stops": 15,
+    "conv_succ_pes": 7,
+    "why": {
+     "RELIABILITY": 69,
+     "CONVERGENCE": 15,
+     "CAP": 0,
+     "DEADLINE": 31,
+     "EXHAUSTED": 9
+    },
+    "wall_mean": 80.94,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   },
+   "S4": {
+    "succ_pes": 85,
+    "succ_opt": 85,
+    "unknown": 0,
+    "loss": 4,
+    "loss_known": 4,
+    "rescue": 3,
+    "rel_stops": 73,
+    "rel_fail_pes": 2,
+    "rel_fail_known": 2,
+    "conv_stops": 13,
+    "conv_succ_pes": 5,
+    "why": {
+     "RELIABILITY": 73,
+     "CONVERGENCE": 13,
+     "CAP": 0,
+     "DEADLINE": 29,
+     "EXHAUSTED": 9
+    },
+    "wall_mean": 77.13,
+    "wall_median": 0.44,
+    "wall_p90": 295.0
+   }
+  },
+  "dev_reliability_support_by_group[stops,failures]": {
+   "m<=3": {
+    "0.4": [
+     82,
+     6
+    ],
+    "0.5": [
+     78,
+     5
+    ],
+    "0.6": [
+     76,
+     4
+    ],
+    "0.7": [
+     68,
+     3
+    ],
+    "0.8": [
+     58,
+     1
+    ],
+    "0.9": [
+     45,
+     1
+    ]
+   },
+   "m=4": {
+    "0.4": [
+     42,
+     11
+    ],
+    "0.5": [
+     39,
+     10
+    ],
+    "0.6": [
+     37,
+     10
+    ],
+    "0.7": [
+     32,
+     5
+    ],
+    "0.8": [
+     26,
+     1
+    ],
+    "0.9": [
+     12,
+     2
+    ]
+   },
+   "m=5": {
+    "0.4": [
+     11,
+     4
+    ],
+    "0.5": [
+     9,
+     4
+    ],
+    "0.6": [
+     5,
+     2
+    ],
+    "0.7": [
+     3,
+     0
+    ],
+    "0.8": [
+     0,
+     0
+    ],
+    "0.9": [
+     0,
+     0
+    ]
+   },
+   "m>=6": {
+    "0.4": [
+     3,
+     1
+    ],
+    "0.5": [
+     0,
+     0
+    ],
+    "0.6": [
+     0,
+     0
+    ],
+    "0.7": [
+     0,
+     0
+    ],
+    "0.8": [
+     0,
+     0
+    ],
+    "0.9": [
+     0,
+     0
+    ]
+   }
+  },
+  "replay_validation": {
+   "S1_on_comp99_budget_path": "65/99, 42 reliability stops (7 failures) vs the online A3 run 65/99, 42 stops (6 failures)",
+   "S1d_on_DEV": "69 accepted, 1 failure (R11 freeze, LORO: 69 accepted, 2 failures)"
+  },
+  "verification_load": {
+   "all_unlabelled_incumbents": 217,
+   "roots": 76,
+   "returned_unlabelled_by_rule": {
+    "S0 fixed budget 295 s": 0,
+    "S0@180": 0,
+    "S0@120": 0,
+    "S0@60": 0,
+    "S0@30": 0,
+    "S1 tau .8 checkpoint grid (as deployed)": 0,
+    "S1d tau .8 dense": 15,
+    "S2 horizon-aware (tau<=3 fixed)": 19,
+    "S2-free (sensitivity)": 13,
+    "S3 S1d + convergence": 12,
+    "S4 S2 + convergence": 16,
+    "R* candidate (S3 form, eval-count patience)": 11
+   }
+  }
+ },
+ "phaseC": {
+  "gvlab2_RTX5090_isolated_1proc": {
+   "n_runs": 1,
+   "need_wall_s": 0.56,
+   "x_unique": 2321,
+   "scenes": 246,
+   "ms_per_readout": 0.241,
+   "ms_per_scene": 2.27,
+   "readouts_per_scene": 9.43,
+   "plan_wall_s": [
+    0.906
+   ],
+   "root": [
+    "3ds66-k45-b2c2-148"
+   ],
+   "source": "R12 ova gate_g2/cap_two.jsonl (readout-capped production GA-MCTS, 1 process)",
+   "aggregate_readouts_per_ms": 4.15
+  },
+  "blackwell_gate_cap_unknown_load": {
+   "n_runs": 3,
+   "need_wall_s": 9.02,
+   "x_unique": 2525,
+   "scenes": 248,
+   "ms_per_readout": 3.573,
+   "ms_per_scene": 36.38,
+   "readouts_per_scene": 10.18,
+   "plan_wall_s": [
+    14.941,
+    1.983,
+    1.599
+   ],
+   "root": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-srv3-w0049-s022",
+    "3ds66-srv3-w0049-s022"
+   ],
+   "source": "R12 ova gate/cap (same capped work; Blackwell shared with REAP training at the time, concurrency not logged)"
+  },
+  "blackwell_RTXPRO5000_20proc": {
+   "n_runs": 99,
+   "need_wall_s": 22714.45,
+   "x_unique": 5087296,
+   "scenes": 649877,
+   "ms_per_readout": 4.465,
+   "ms_per_scene": 34.95,
+   "readouts_per_scene": 7.83,
+   "source": "R12 ova B-ASSIGN comp99 seed 0 (production GA-MCTS, H12, no floor), lanes.txt conc=20, GPU util ~98 %",
+   "aggregate_readouts_per_ms": 4.48
+  },
+  "blackwell_RTXPRO5000_10proc": {
+   "ms_per_readout": 2.954,
+   "ms_per_scene": 23.28,
+   "readouts_per_scene": 7.88,
+   "source": "R11 A3 GA-MCTS-ADAPT comp99 (R12 diagnostic section 6)",
+   "aggregate_readouts_per_ms": 3.39
+  },
+  "blackwell_4proc_R9models": {
+   "ms_per_readout": 1.583,
+   "source": "R11 mcts_rerun s0 (R9 models, H5) - different models, indicative only"
+  },
+  "laptop_CPU_1thread_1proc": {
+   "n_runs": 4,
+   "ms_per_readout": 0.657,
+   "ms_per_scene": 6.45,
+   "readouts_per_scene": 9.83,
+   "share_of_wall": {
+    "rebase": 0.0161,
+    "make_view": 0.0359,
+    "collate": 0.0283,
+    "forward": 0.8255,
+    "need": 0.6437
+   },
+   "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+   "aggregate_readouts_per_ms": 1.52
+  },
+  "laptop_CPU_1thread_2proc": {
+   "n_runs": 8,
+   "ms_per_readout": 0.697,
+   "ms_per_scene": 6.85,
+   "readouts_per_scene": 9.83,
+   "share_of_wall": {
+    "rebase": 0.0153,
+    "make_view": 0.0365,
+    "collate": 0.0276,
+    "forward": 0.8275,
+    "need": 0.6359
+   },
+   "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+   "aggregate_readouts_per_ms": 2.87
+  },
+  "laptop_CPU_1thread_4proc": {
+   "n_runs": 16,
+   "ms_per_readout": 0.735,
+   "ms_per_scene": 7.22,
+   "readouts_per_scene": 9.83,
+   "share_of_wall": {
+    "rebase": 0.0157,
+    "make_view": 0.0371,
+    "collate": 0.027,
+    "forward": 0.8279,
+    "need": 0.6297
+   },
+   "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+   "aggregate_readouts_per_ms": 5.44
+  },
+  "equivalence_cpu_vs_gpu_root148": {
+   "cpu_E": 0.01938971556308842,
+   "gpu_E": 0.019389717681794913,
+   "abs_dE": 2.118706491499589e-09,
+   "same_seq": true,
+   "cpu_counters": {
+    "proposal_calls": 1,
+    "latent_draws": 320,
+    "x_unique": 2881,
+    "y_unique": 383,
+    "batches": 310,
+    "cache_hits": 682
+   },
+   "gpu_counters": {
+    "proposal_calls": 1,
+    "latent_draws": 320,
+    "x_unique": 2881,
+    "y_unique": 383,
+    "batches": 310,
+    "cache_hits": 682
+   },
+   "n_evals": [
+    158,
+    158
+   ]
+  },
+  "laptop_CPU_cross_scene_batching": {
+   "root_id": "3ds66-k45-b2c2-148",
+   "n_scenes": 310,
+   "n_readouts": 3391,
+   "dev": "cpu",
+   "K": {
+    "1": {
+     "wall_s": 1.9989,
+     "ms_per_scene": 6.4479,
+     "ms_per_readout": 0.5895,
+     "view_s": 0.1151,
+     "collate_s": 0.0602,
+     "forward_s": 1.8189,
+     "to_cpu_s": 0.0042
+    },
+    "4": {
+     "wall_s": 1.3858,
+     "ms_per_scene": 4.4703,
+     "ms_per_readout": 0.4087,
+     "view_s": 0.1073,
+     "collate_s": 0.0304,
+     "forward_s": 1.2451,
+     "to_cpu_s": 0.0012
+    },
+    "16": {
+     "wall_s": 1.4829,
+     "ms_per_scene": 4.7835,
+     "ms_per_readout": 0.4373,
+     "view_s": 0.1054,
+     "collate_s": 0.0245,
+     "forward_s": 1.3496,
+     "to_cpu_s": 0.0004
+    },
+    "64": {
+     "wall_s": 2.0033,
+     "ms_per_scene": 6.4623,
+     "ms_per_readout": 0.5908,
+     "view_s": 0.1049,
+     "collate_s": 0.0221,
+     "forward_s": 1.8734,
+     "to_cpu_s": 0.0001
+    }
+   }
+  }
+ },
+ "phaseB": {
+  "status": "plan and cost only; no compatible R10 H5 run exists",
+  "roots_where_H5_differs(H_eff>5)": {
+   "DEV": 44,
+   "comp99": 45
+  }
+ },
+ "next_stage_budget": {
+  "E1_verify_comp99_unlabelled_incumbents": {
+   "jobs": 217,
+   "roots": 76,
+   "cpu_h": 1.5,
+   "cpu_h_upper": 2.5,
+   "gpu_h": 0,
+   "host": "R12 inbox (gvlab2), MAIN approval"
+  },
+  "E2_STOP_CAL_SELECT_dev_traces": {
+   "roots": 147,
+   "planning_process_h": 5.1,
+   "planning_process_h_upper": 12.3,
+   "verif_jobs": 610,
+   "verif_cpu_h": 4.3,
+   "verif_cpu_h_upper": 7.0
+  },
+  "E2b_STOP_CAL_AUDIT_untouched_confirmation": {
+   "roots": 107,
+   "planning_process_h": 3.7,
+   "planning_process_h_upper": 8.9,
+   "verif_jobs": 450,
+   "verif_cpu_h": 3.2
+  },
+  "E2c_optional_new_long_families": {
+   "roots": 60,
+   "generation_cpu_h": 400,
+   "note": "only if E1/E2 leave m>=5 unsupported; separate approval"
+  },
+  "E3_phaseB_depth_H5_vs_H12": {
+   "runs": "comp99 45 roots x 3 seeds (H5; H12 reused from R12 ova B-ASSIGN) + DEV 44 roots x 3 seeds x 2 arms",
+   "planning_process_h": 33.0,
+   "verif_jobs_upper": 2000,
+   "verif_cpu_h_upper": 14.0,
+   "host": "Blackwell 20 lanes after panel (g)"
+  },
+  "E4_panel_f_GA_vs_MCTS": {
+   "runs": "GA (planners.ga, R10, H_max 12, no floor) 99 roots x 1 trajectory (+2 timing replicates optional)",
+   "planning_process_h": 8.25,
+   "planning_process_h_upper": 24.75,
+   "verif_jobs": 450,
+   "verif_cpu_h": 3.2,
+   "pair_with": "R12 ova B-ASSIGN seeds 0-2"
+  },
+  "E5_phaseC_gpu_profiling": {
+   "gpu_h": 0.5,
+   "cpu_h": 1.0,
+   "wall_min": 45,
+   "host": "gvlab2 when Tctl < 80 C (blocked all session at 86 C) or Blackwell after panel (g)"
+  },
+  "totals": {
+   "planning_process_h": "~52 (upper ~80)",
+   "verification_cpu_h": "~22 (upper ~35)",
+   "generation_cpu_h_optional": 400
+  }
+ }
+}

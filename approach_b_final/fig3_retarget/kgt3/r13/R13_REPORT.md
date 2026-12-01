@@ -1,0 +1,298 @@
+# R13 inference and adaptive-search optimization: stage 1 (draft)
+
+Written 2026-12-02. This is the directive's low-cost stage only:
+- trace-based stopping replay (Phase A);
+- small controlled profiling (Phase C);
+- plan and cost for Phase B and panel (f).
+
+**Nothing was adopted or frozen.** No benchmark run was launched, no verification job was submitted, and no threshold was refit. The cVAE and X/Y models were loaded only by the Phase C bench, which asserts their sha256 against the R10 freeze:
+
+| Model | sha256 prefix |
+|---|---|
+| X | `d601b07d…` |
+| cVAE | `4ea33f79…` |
+| base | `d9f482ef…` |
+
+The same shas were used in R11 A3 and R12.
+
+**Files.** Everything lives in `approach_b_final/fig3_retarget/kgt3/r13/`:
+- code: `extract.py`, `replay.py`, `bench.py`, `figs.py`, `summarize.py`;
+- data: `phaseA_replay.json`, `phaseC_profile.json`, `R13_STAGE1_SUMMARY.json`, `comp99_unlabelled_incumbent_keys.json`, `phaseC_data/`;
+- plots: `phaseA_pareto.png`, `phaseA_termination_length.png`, `phaseC_contention.png`.
+
+## 0. Bottom line
+
+1. **Stopping (Phase A).** On the existing DEV traces, no rule that changes the long-horizon behaviour is supported well enough to freeze.
+   - **Horizon-aware thresholds (S2) are support-limited.** DEV contains 3 reliability stops of length 5 at τ = 0.7, none at 0.8, and 3 of length ≥ 6 at τ = 0.4.
+   - **Convergence stopping (S3/S4) cuts DEV mean wall from 126 s (S0) and 104 s (S1) to 80–86 s, but it does not generalise.** In-sample it loses 1 of 124 roots. Leave-one-root-out (LORO) re-selection loses 4 of 124 (3.2 %) against the predeclared ≤ 1 % target.
+   - **On comp99 (dev-exposed, descriptive only) the same rules cut mean wall from 233 s (S0) and 176 s (S1) to 86–108 s.** Success lies in [52–54, 65–68] vs 66 / 65. The interval comes from 11–16 returned incumbents that were never verified. 4 known losses vs S0 remain.
+   - **Recommendation:** keep S1 for now. Carry **R\*** (§2) as the stage-2 candidate. Confirm it with experiments E1 + E2 before any freeze.
+2. **Compute (Phase C).** The dominant latency cost is GPU sharing, not scene construction or repeated evaluations.
+   - **Cost per readout across the logged configurations:**
+
+     | Configuration | ms per readout |
+     |---|---|
+     | Isolated RTX 5090 | 0.24 |
+     | Blackwell, 10 planners sharing the GPU | 2.95 |
+     | Blackwell, 20 planners sharing the GPU | 4.47 |
+     | One laptop CPU thread, no GPU | 0.66 |
+
+   - **Aggregate Blackwell throughput is flat at 3.4–4.5 readouts/ms at 10 and 20 planners**, roughly one isolated GPU process. CPU lanes scale almost linearly: 1.5 → 5.4 readouts/ms from 1 to 4 lanes.
+   - **A CPU-only planner reproduces the GPU plan exactly** on the capped gate root: same order, same partition, same counters, |ΔE| = 2.1e-9.
+   - **Scene construction is cheap:** `views.rebase` is 1.6 % of wall and make_view + collate 6 %. The network forward is 83 %.
+3. **Phase B (depth 5 vs 12) and panel (f) (GA vs MCTS under R10) have no compatible existing result.** Plans and costs are in §5. Both are best run on Blackwell at the panel (g) concurrency once panel (g) finishes, reusing the R12 ova B-ASSIGN H12 traces as the MCTS / H12 arm.
+
+## 1. Phase A: trace-based replay of S0–S4
+
+### Method
+
+A stopping rule only truncates the search. The path before the stop is unchanged. So the plan that a rule returns at time t is exactly the trace incumbent at t: the argmin of `planners.ckey` over the candidates plus the floor, which is `trace.select_offline`. Its label is the sealed verified label of the exact `(root, ordered seq, chunk bounds)` key.
+
+**Checks.** Rules are checked at every assignment-evaluation event. Dense grids come from the `eval` events: `extract.py`.
+
+**Unknown labels.** A returned incumbent that was never verified is UNKNOWN. It counts as a failure for selection (pessimistic), and the optimistic bound is reported alongside.
+
+**Data.**
+
+| Set | Contents | Use |
+|---|---|---|
+| **DEV** | R11 STOP_DEV GA-MCTS traces: pilot (32 REPAIR roots, `~/r11/out/pilot_traces.tgz`, sha checked) and Stage 1 (92 REPAIR roots, `reports/stage1/traces.tgz`). 124 roots, 653 incumbents, 650 verified. Budget-only final: 86 successes. 44 runs hit the deadline; 37 return m ≥ 5. | Selection |
+| **comp99** | The budget-only GA-MCTS path of the R11 A3 run: R10 models, H_max 12, floor on, 10 planners per GPU. 627 incumbents, 410 verified. | Frozen rules only, descriptive |
+
+**Replay validation.**
+- S1 replayed on the comp99 budget path gives 65/99 with 42 reliability stops, 7 of them failures. The online A3 run gave 65/99 with 42 stops, 6 of them failures. The one-stop difference is the documented same-seed path nondeterminism.
+- S1d on DEV gives 69 accepted stops with 1 failure. The R11 freeze (LORO) reported 69 accepted with 2 failures.
+
+### Stopping rules (mathematical form)
+
+**Quantities at a check time t:**
+- c_t: the incumbent; E_t: its energy; m_t: its length. m_t is the *predicted candidate length*; the reference K is never used.
+- p_t = G-CAL(E_t, m_t) = σ(−1.377 − 1.449·log(E_t + 1e-3) − 0.594·m_t + 0.255·[m_t ≥ 6]). This is the frozen R11 model.
+- N_t: evaluated assignments so far.
+- L_t: evaluated assignments with |A| ≥ min(5, H_eff). This is the long-horizon exploration counter.
+- t_imp, N_imp: the time and evaluation count of the last incumbent change.
+
+**Families:**
+
+| Family | Rule |
+|---|---|
+| **S0** | Fixed budget: return c at exhaustion or at the 295 s search deadline. S0@T is a hard cap at T. |
+| **S1** | The current rule: stop at the first checkpoint t ∈ {1, 2, 5, 10, 20, 30, 60, 120, 180} s with p_t ≥ 0.8. **S1d** checks the same rule densely. |
+| **S2** | Horizon-aware: stop when p_t ≥ τ_g(m_t), g ∈ {≤3, 4, 5, ≥6}. τ_≤3 is fixed at 0.8, preserving the short-horizon behaviour. τ_4, τ_5, τ_≥6 ∈ {.4, …, .9, ∞}. **S2-free** also frees τ_≤3; it is a sensitivity analysis only. |
+| **S3** | S1d **or** the convergence stop C. |
+| **S4** | S2 **or** the convergence stop C. |
+| **C** | (t − t_imp ≥ P) ∧ (N_t − N_imp ≥ Q) ∧ t ≥ T_min ∧ N_t ≥ N_min ∧ L_t ≥ L_min ∧ p_t ≥ ρ. Grid: P ∈ {0, 15, 30, 60} s; Q ∈ {0, 256, 512, 1024, 2048} evaluations (P = Q = 0 excluded); T_min ∈ {0, 20}; N_min ∈ {0, 512}; L_min ∈ {0, 64, 256}; ρ ∈ {0, .3, .5}. |
+
+Every family also stops at exhaustion or at 295 s.
+
+The threshold on p is equivalent to an energy threshold: p ≥ τ ⇔ E ≤ ε_τ(m) = exp((logit τ + 1.377 + 0.594·m − 0.255·[m ≥ 6]) / 1.449) − 1e-3. At τ = 0.8, ε = .042 / .028 / .018 / .014 for m = 3 / 4 / 5 / 6.
+
+**Selection rule (DEV only; written in `replay.py` before comp99 was evaluated with it):**
+- **Feasibility:**
+  - (C1) loss vs the same trace's budget-only final ≤ max(1, 1 % of roots), with unknown labels counted as failures;
+  - (C2) failure rate among reliability stops ≤ 5 %.
+- **Objective:** minimise DEV mean wall. Ties go to the lower median, then to fewer components.
+- **Staging:** S2 is selected first. The C grid is then searched on top of S1d (giving S3) and on top of the selected S2 (giving S4).
+- **LORO:** the whole selection is repeated per held-out root.
+
+### Results
+
+Figures: `phaseA_pareto.png` (Pareto plots) and `phaseA_termination_length.png` (termination reasons, returned length, success by length).
+
+**DEV (selection data; no unknown labels among the returned plans):**
+
+| Rule | Success | Loss / rescue | Reliability stops (fail) | Convergence stops (success) | Mean / median / p90 wall, s | Idle after last improvement (median) |
+|---|---|---|---|---|---|---|
+| S0 fixed 295 s | 86 | 0 / 0 | – | – | 126.1 / 23.6 / 295 | 19.0 |
+| S0@120 | 86 | 0 / 0 | – | – | 60.8 / 23.6 / 120 | 16.8 |
+| S0@60 | 83 | 3 / 0 | – | – | 33.0 / 23.6 / 60 | 15.3 |
+| S1 (as deployed) | 88 | 0 / 2 | 38 (1) | – | 104.3 / 1.0 / 295 | 0.9 |
+| S1d | 89 | 0 / 3 | 69 (1) | – | 103.9 / 0.4 / 295 | 0 |
+| S2: τ = [.8, .8, .7, .4] | 89 | 0 / 3 | 75 (2) | – | 97.0 / 0.4 / 295 | 0 |
+| S2-free: τ = [.6, .8, .7, .5] | 89 | 0 / 3 | 81 (4) | – | 91.3 / 0.1 / 295 | 0 |
+| S3: S1d + C(P 15 s, N_min 512, ρ .5) | 88 | 1 / 3 | 69 (1) | 14 (9) | 83.6 / 0.4 / 295 | 0 |
+| S4: S2 + C(same) | 88 | 1 / 3 | 74 (2) | 12 (7) | 79.6 / 0.4 / 295 | 0 |
+| **R\*** (§2) | 88 | 1 / 3 | 69 (1) | 14 (9) | 85.7 / 0.4 / 295 | 0 |
+
+**LORO (the generalisation estimate of the selection procedure):**
+
+| Rule | Success | Loss | Reliability-stop fail rate | Mean wall |
+|---|---|---|---|---|
+| S2 | 89 | 0 | 5.2 % | 96.7 s |
+| S2-free | 88 | 1 | 8.5 % | 90.1 s |
+| S3 | 85 | **4** | 1.5 % | 80.9 s |
+| S4 | 85 | **4** | 2.7 % | 77.1 s |
+
+- The S2 thresholds are stable: 120 of 124 folds pick the same τ.
+- The convergence stop overfits. Its out-of-sample loss is 3.2 %, against the 1 % target.
+
+**Support behind the horizon-aware thresholds.** The table gives DEV reliability stops (failures) per length group, if only that group could stop:
+
+| Group | τ = .4 | .5 | .6 | .7 | .8 |
+|---|---|---|---|---|---|
+| m ≤ 3 | 82 (6) | 78 (5) | 76 (4) | 68 (3) | 58 (1) |
+| m = 4 | 42 (11) | 39 (10) | 37 (10) | 32 (5) | 26 (1) |
+| m = 5 | 11 (4) | 9 (4) | 5 (2) | **3 (0)** | 0 |
+| m ≥ 6 | **3 (1)** | 0 | 0 | 0 | 0 |
+
+So τ_5 = 0.7 rests on 3 stops and τ_≥6 = 0.4 on 3 stops with 1 failure. The selected long thresholds pass the feasibility rule only because they almost never fire on DEV. That is not evidence that they are safe, so **S2 is not adopted**.
+
+**comp99 (dev-exposed). Frozen rules, descriptive; nothing was selected on it:**
+
+| Rule | Success [pessimistic, optimistic] | Unverified returns | Known loss vs S0 | Reliability stops (known fail) | Convergence stops (known success) | L5 success | Mean / median wall, s | Idle median, s |
+|---|---|---|---|---|---|---|---|---|
+| S0 fixed 295 s | 66 | 0 | – | – | – | 16 | 232.7 / 295 | 137.0 |
+| S0@180 | 63 | 0 | 3 | – | – | 14 | 148.0 / 180 | 78.7 |
+| S0@120 | 62 | 0 | 4 | – | – | 14 | 101.6 / 120 | 58.3 |
+| S0@60 | 57 | 0 | 9 | – | – | 11 | 54.7 / 60 | 31.8 |
+| S1 (as deployed) | 65 | 0 | 3 | 42 (7) | – | 15 | 176.0 / 295 | 64.1 |
+| S1d | [52, 67] | 15 | 3 | 45 (5) | – | [12, 15] | 171.4 / 280 | 54.9 |
+| S2 | [51, 70] | 19 | 3 | 59 (7) | – | [12, 18] | 139.9 / 71 | 0 |
+| S3 | [53, 65] | 12 | 4 | 40 (5) | 42 (24) | [14, 15] | 89.2 / 49 | 15.9 |
+| S4 | [52, 68] | 16 | 4 | 53 (6) | 30 (16) | [14, 18] | 85.9 / 41 | 0 |
+| **R\*** | [54, 65] | 11 | 4 | 41 (5) | 40 (24) | [14, 15] | 108.1 / 95 | 49.1 |
+
+**Reading:**
+- **Most of the time saved is on L5 scenes that today run to the deadline.** S0 spends 287 s on L5; R\* spends 180 s and S4 136 s. On DEV, the returned-length mix and success by length are almost unchanged (`phaseA_termination_length.png`).
+- **The success effect cannot be stated yet.** The unverified returns (11–19 per rule) span the gap between "−12" and "+4" scenes.
+  - **E1** verifies the 217 unlabelled incumbents on the comp99 budget path (76 roots). That makes *every* truncation rule exactly labelled on comp99.
+  - Per rule, only the returned subset is needed: 11 for R\*, 15 for S1d, 19 for S2, 12 for S3, 16 for S4. The full 217 removes all ambiguity for about 1.5 CPU-h.
+- **Premature-stop failures** (budget-only success, rule returns a non-success):
+  - DEV: R\*, S3 and S4 have 1 each, `D3H_GVLAB4_a64ab8b1d4`, a convergence stop at m = 4.
+  - comp99 R\*: 4 known plus 11 unknown, listed in `phaseA_replay.json`.
+- **Timing is host- and concurrency-specific.**
+  - DEV walls come from the R11 pilot and Stage-1 Blackwell runs. comp99 walls come from A3 at 10 planners per GPU.
+  - The time-patience variants (P = 15 s, selected by about 1 s of mean wall over the evaluation-count variant) are therefore not portable. §3 shows per-readout cost varies 18× across logged configurations.
+
+### What the existing traces cannot answer (directive: "identify exactly what additional evidence is required")
+
+1. **Long-horizon calibration support.** DEV has 3 reliability stops of length 5 and 3 of length ≥ 6 at any usable τ. A length-conditioned threshold for m ≥ 5 needs about 30 or more accepted stops at the candidate τ. That is the R11 precision target: with 0 failures in 40 accepted stops, the one-sided 95 % bound is 7.2 %.
+   - The cheapest source is the never-traced **VAL STOP_CAL_SELECT** bucket: 147 roots, the same generator and template family as Stage 1 (**E2**).
+   - **VAL STOP_CAL_AUDIT** (107 roots, untouched for stopping) is the untouched confirmation cohort.
+   - Both buckets are K_legacy ≤ 3 (short-reference) templates. Judging by Stage 1, about a third of their corrective roots run to the deadline (33/92), and few return m ≥ 5. Truly long support needs new L_ref 4/5 families, at 6.6 CPU-h per accepted root in R11 Stage 1 (**E2c**, optional).
+2. **Convergence-stop generalisation.** The LORO loss of 4/124 needs a second dev cohort (E2) to settle whether Q = 256 / ρ = .5 should be tightened, for example to Q = 512 with L_min = 256.
+3. **Exact comp99 descriptive labels** (E1).
+
+## 2. Recommended configuration (stage-2 candidate; NOT adopted)
+
+**R\* (an S3-form rule).** At every assignment evaluation, stop and return c_t if
+
+  (R)  p_t ≥ 0.8 for every m (unchanged S1 threshold, but checked densely), i.e. E_t ≤ ε_0.8(m_t);
+
+  **or** (C)  N_t − N_imp ≥ 256  ∧  N_t ≥ 512  ∧  L_t ≥ 64  ∧  p_t ≥ 0.5;
+
+  **or** exhaustion, **or** t ≥ 295 s.
+
+**Rationale:**
+- The S2 lowering of τ for m ≥ 5 is not supported (§1), so all lengths keep τ = 0.8. The short-horizon behaviour is unchanged.
+- Patience is counted in evaluations, not seconds, so the rule means the same thing on any host and at any concurrency.
+- L_t ≥ 64 is the explicit long-horizon exploration guard. It costs +1 s of DEV mean wall and blocks convergence stops before 64 sets of the longest admissible size (min(5, H_eff)) have been evaluated.
+- ρ = 0.5 stops a stagnant search only when the incumbent is at least moderately reliable. Low-reliability searches keep going to the deadline. That is the "reliability requirement" of the directive's S3.
+- The rule uses public inputs and frozen model outputs only, so it makes zero motion-planning queries before commitment.
+
+**Evidence:**
+- DEV: 88/124 vs 86, mean wall 85.7 s vs 126.1 (S0) and 104.3 (S1).
+- comp99 (descriptive): [54, 65] vs 66 / 65, mean wall 108 s vs 233 / 176.
+
+**Do not adopt yet.** LORO loss is 3.2 %, the comp99 effect is unresolved, and long-horizon support is thin. The decision gate for adoption:
+- after E1 and E2, R\* (re-selected on DEV + STOP_CAL_SELECT with the same predeclared rule) must lose ≤ 1 % on the combined DEV;
+- it must also show no net loss on STOP_CAL_AUDIT.
+
+## 3. Phase C: controlled profiling of X/Y chunk scoring
+
+**Setup (`bench.py`):**
+- Production GA-MCTS (`ova.run_one` B-ASSIGN, i.e. `mcts_ga` with hcap 8, pwfix, H_max 12) with a deterministic readout cap (`--xcap 3000`).
+- 4 DEV gate roots, never comp99.
+- Instrumented with timers on `views.rebase`, `XY.make_view`, `XY.collate` and `net.coeffs` (device-synchronised), plus `Scores.need`.
+- `bench.py batch` replays the recorded `(U, chunks)` batches either per scene (production) or as K scenes per forward (cross-scene batching).
+
+**Results** (`phaseC_profile.json`, `phaseC_contention.png`):
+
+| Configuration | ms / unique readout | ms / scene batch | Readouts / scene | Aggregate readouts / ms |
+|---|---|---|---|---|
+| gvlab2 RTX 5090, 1 planner (R12 gate capped run, existing) | **0.24** | 2.27 | 9.4 | 4.15 |
+| laptop CPU, 1 thread, 1 / 2 / 4 planners (R13) | **0.66** / 0.70 / 0.74 | 6.5 / 6.9 / 7.2 | 9.8 | 1.5 / 2.9 / 5.4 |
+| Blackwell RTX PRO 5000, 10 planners (R11 A3, existing) | **2.95** | 23.3 | 7.9 | 3.4 |
+| Blackwell, 20 planners (R12 ova B-ASSIGN comp99 s0, existing; GPU util ~98 %) | **4.47** | 35.0 | 7.8 | 4.5 |
+| Blackwell, same capped work as the gvlab2 row, load not logged | 3.57 | 36.4 | 10.2 | – |
+
+**Findings:**
+- **Concurrency is the bottleneck.**
+  - Aggregate GPU throughput is pinned at about 3.4–4.5 readouts/ms whether 1, 10 or 20 planners share the GPU (the 1-planner point is the 5090).
+  - The batches are tiny, about 8 readouts per forward, so the GPU work is latency-bound and the planners serialise on it.
+  - Each of 20 GPU-sharing planners scores about 7× slower than a single CPU thread. The same capped work took 0.9 s on the isolated 5090 vs 14.9 s on Blackwell under load.
+- **Where the time goes (CPU, 1 thread, share of planner wall):**
+
+  | Step | Share |
+  |---|---|
+  | `views.rebase` | 1.6 % |
+  | `XY.make_view` | 3.6 % |
+  | `XY.collate` | 2.8 % |
+  | network forward (`net.coeffs`) | 82.6 % |
+
+  Scene construction and transfer are not the cost. Repeated evaluations are already absent: the R12 diagnostic found 66 % cache hits and no exact repeats.
+- **Equivalence.** The capped production planner on CPU and on the 5090 GPU produced:
+  - the same returned order [[5,29],[4,23],[1,30],[2,27]] and the same partition;
+  - the same 158 evaluations and identical counters (x_unique 2881, batches 310, cache hits 682);
+  - |ΔE| = 2.1e-9.
+- **Cross-scene batching (CPU)** helps a little: K = 4 scenes per forward is 1.44× faster than per scene (4.47 vs 6.45 ms/scene), and K = 64 gains nothing. On GPU, where the forward is launch-latency-bound, the gain should be larger, but it is **not measured yet**.
+- **Not done this stage: GPU profiling.**
+  - Blackwell is off-limits: panel (g) and DISCO are timing-sensitive.
+  - gvlab2's Tctl sat at 86.0–86.6 °C throughout the session (polled every 2 min from 22:58 UTC; log in `/home/naren/kgt3_runs/r13/gvlab2_tctl_poll.log`), with only the 1-lane verification sweep running. The start gate (< 80 °C) never cleared.
+  - So the GPU-side items of the directive are pending (**E5**): synchronisation and transfer overhead, cross-scene batching on GPU, shared encoder reuse, the order-invariant Y cache, and matched GPU concurrency 1/2/4/8/10/20 on one GPU.
+  - Y readouts are already cached per endpoint set (`fz.y_global`, `_ek` sorted key), so Y is order-invariant by construction and needs no change.
+- **Implication for the paper.** Every wall-clock budget (60 / 180 / 300 s) depends on host and concurrency: per-readout cost differs 18.6× between an isolated 5090 and 20 planners on Blackwell. Budgets must be compared at matched concurrency, as the directive requires.
+
+**Candidate optimisations (implement only after E5 confirms on GPU):**
+1. **CPU-lane planning.** A device switch only; no scoring code change. Measured equivalent to 2e-9.
+   - Expected about 4–7× per-planner speed-up vs 10–20-way GPU sharing, at one core per planner. The A3 configuration already spent one busy core per planner.
+   - Under fixed time budgets this changes the anytime search (more evaluations per second), so evaluation results are not identical to the old runs. It must be reported as a configuration change, and Phase D must re-run both arms.
+2. **Cross-scene batching in `Scores.need`:** one `collate` + forward per `need()` call instead of one per scene U.
+   - Behaviour-preserving up to float tolerance.
+   - Equivalence must be checked on energies, DP results, orders and partitions, on readout-capped DEV roots.
+3. **CUDA MPS** for GPU lanes. No code change.
+
+## 4. Verification load
+
+| Item | Jobs | CPU-h (median / p90-based) | Note |
+|---|---|---|---|
+| E1: all unlabelled comp99 budget-path incumbents | 217 (76 roots) | 1.5 / 2.5 | Makes every rule's comp99 replay exact. Keys in `comp99_unlabelled_incumbent_keys.json`. Must go through the R12 inbox (MAIN approval). |
+| DEV unlabelled incumbents | 3 | < 0.1 | None is returned by any selected rule. |
+| E2 STOP_CAL_SELECT incumbents | about 610 | 4.3 / 7.0 | |
+| E2b STOP_CAL_AUDIT incumbents | about 450 | 3.2 / 5.2 | |
+| E3 Phase B checkpoints | ≤ 2,000 before exact-key reuse | ≤ 14 | |
+| E4 panel (f) GA checkpoints | about 450 per trajectory | 3.2 | |
+
+The cost per job is 25.6 CPU-s mean (median 23.9, p90 41.6), from 1,822 A3 jobs under R11_EXT_12. At gvlab2's current single thermally gated lane, verification wall time is the bottleneck, about 1 h per 140 jobs.
+
+## 5. Exact next-stage experiments and budget (awaiting approval)
+
+| ID | What | Cohort / seeds | Host | Planning GPU-process-h (= CPU-h) | Verification CPU-h | Wall |
+|---|---|---|---|---|---|---|
+| **E1** | Verify 217 unlabelled comp99 incumbents | comp99 budget path, seed 0 | gvlab2 inbox | 0 | 1.5 (≤ 2.5) | 1.5–2.5 h at 1 lane |
+| **E2** | Production GA-MCTS 300 s anytime traces, then verify every incumbent. Config as A3 budget-only: R10, H_max 12, floor on, pwfix, trace on. | VAL STOP_CAL_SELECT, 147 roots, seed 0 | Blackwell (after panel g) or another parity-checked host at a fixed, logged concurrency | 5.1 (≤ 12.3) | 4.3 (≤ 7) | about 1 h planning at 8 lanes, plus about 4 h verification |
+| **E2b** | Same as E2, used only for the frozen-rule confirmation | VAL STOP_CAL_AUDIT, 107 roots, seed 0 | Same | 3.7 (≤ 8.9) | 3.2 | about 1 h + 3 h |
+| E2c (optional) | New L_ref 4/5 families (R8B derivation), only if E2 leaves m ≥ 5 unsupported | 60 roots | gvlab CPU | — | generation about 400 CPU-h | days; separate approval |
+| **E3** | Phase B depth: `ova.py --arms B-ASSIGN --H 5`. Adaptive stop off, no reference K, 300 s, same pools and verifier. H12 arm reused from R12 ova B-ASSIGN (same code, host and 20-lane concurrency). Only roots with H_eff > 5 differ (comp99 45, DEV 44); the rest are identical configurations. Logs per-size evaluated sets, nodes by depth, eval_need split by \|A\| (logging only) and first discovery of the final plan. | comp99 45 roots × seeds 0–2 (H5); DEV 44 roots × seeds 0–2 × {H5, H12} | Blackwell, 20 lanes, after panel (g) | 33 | ≤ 14 | about 1.7 h planning |
+| **E4** | Panel (f): GA (`planners.ga` AUTO) under the *same* R10 configuration as the MCTS arm (R10 models, H_max 12 hcap, no floor, R11_EXT_12 verifier, checkpoints 1–300 s). GA is seed-free, so 1 trajectory, plus 2 optional timing replicates. MCTS arm = R12 ova B-ASSIGN seeds 0–2. No R9 result is mixed in. | comp99, 99 roots | Blackwell, 20 lanes, after panel (g) (matched to the MCTS arm) | 8.25 (24.75 with replicates) | 3.2 (≤ 9.6) | 25–75 min planning |
+| **E5** | Phase C GPU profiling: `bench.py plan` at concurrency 1/2/4/8/10/20 on one GPU; `bench.py batch` K = 1–64 on GPU; CPU lanes on the same host. Then the prototype in §3 item 2, with equivalence tests. | 4–8 DEV gate roots, xcap 3000 | gvlab2 when Tctl < 80 °C, or Blackwell after panel (g) | about 1.5 | ≤ 1 | about 1.5 h |
+| **Total** | | | | **about 52 (upper about 80)** | **about 22 (upper about 35)** | |
+
+**Order of work:**
+1. E1 and E5. They are cheap and decide whether R\* and the compute change are worth evaluating.
+2. E2, then re-select on DEV + STOP_CAL_SELECT with the predeclared rule, then freeze and commit.
+3. E2b as the confirmation.
+4. E3 and E4 when Blackwell is free.
+
+Phase D (TEST_SHORT 241 + BENCH_COMP 99, both acknowledged as exposed, plus STOP_CAL_AUDIT as the untouched cohort) is costed after the freeze.
+
+## 6. Limitations
+
+- **DEV is mostly short.** 80/124 roots exhaust the search space within budget, and the median budget-only wall is 23.6 s. Its m ≥ 5 support is minimal (§1).
+- **comp99 differs from DEV.** It was outcome-exposed at the R12 diagnostic level. Its incumbents are 35 % unverified. It ran at 10 planners per GPU, while the DEV traces came from other R11 runs whose concurrency was not logged. Wall times are not comparable across these sets.
+- **The selection objective (mean wall) is dominated by the deadline runs.** Feasibility uses pessimistic labels, so rules that return unverified incumbents are penalised on comp99 but not on DEV (DEV has 0 unverified returns).
+- **Time-patience variants depend on the logged host speed.** Evaluation-count patience is used in R\* for that reason. Its grid (Q ≥ 256) is coarser than the observed evaluation batch (32 sets per MCTS iteration).
+- **Check granularity.** The replay checks at evaluation events, while an online hook checks after each 32-set batch. This shifts stop times by less than one batch, a median of about 1 s on comp99.
+- **The CPU microbenchmark ran on a shared laptop** (load about 12 on 32 threads). Absolute CPU numbers are indicative. The ratios (scaling, the batching gain, the share of wall in the forward pass) are the evidence.
+- **GPU-side profiling is pending** (E5).
+- **The directive file was initially an empty stub.** The work was started from the MAIN brief. Family names were aligned to the directive (S0 fixed, S1 current, S2 horizon-aware, S3 convergence, S4 combined) once its full text appeared.

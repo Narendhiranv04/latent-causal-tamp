@@ -1,0 +1,176 @@
+{
+ "gvlab2_RTX5090_isolated_1proc": {
+  "n_runs": 1,
+  "need_wall_s": 0.56,
+  "x_unique": 2321,
+  "scenes": 246,
+  "ms_per_readout": 0.241,
+  "ms_per_scene": 2.27,
+  "readouts_per_scene": 9.43,
+  "plan_wall_s": [
+   0.906
+  ],
+  "root": [
+   "3ds66-k45-b2c2-148"
+  ],
+  "source": "R12 ova gate_g2/cap_two.jsonl (readout-capped production GA-MCTS, 1 process)",
+  "aggregate_readouts_per_ms": 4.15
+ },
+ "blackwell_gate_cap_unknown_load": {
+  "n_runs": 3,
+  "need_wall_s": 9.02,
+  "x_unique": 2525,
+  "scenes": 248,
+  "ms_per_readout": 3.573,
+  "ms_per_scene": 36.38,
+  "readouts_per_scene": 10.18,
+  "plan_wall_s": [
+   14.941,
+   1.983,
+   1.599
+  ],
+  "root": [
+   "3ds66-k45-b2c2-148",
+   "3ds66-srv3-w0049-s022",
+   "3ds66-srv3-w0049-s022"
+  ],
+  "source": "R12 ova gate/cap (same capped work; Blackwell shared with REAP training at the time, concurrency not logged)"
+ },
+ "blackwell_RTXPRO5000_20proc": {
+  "n_runs": 99,
+  "need_wall_s": 22714.45,
+  "x_unique": 5087296,
+  "scenes": 649877,
+  "ms_per_readout": 4.465,
+  "ms_per_scene": 34.95,
+  "readouts_per_scene": 7.83,
+  "source": "R12 ova B-ASSIGN comp99 seed 0 (production GA-MCTS, H12, no floor), lanes.txt conc=20, GPU util ~98 %",
+  "aggregate_readouts_per_ms": 4.48
+ },
+ "blackwell_RTXPRO5000_10proc": {
+  "ms_per_readout": 2.954,
+  "ms_per_scene": 23.28,
+  "readouts_per_scene": 7.88,
+  "source": "R11 A3 GA-MCTS-ADAPT comp99 (R12 diagnostic section 6)",
+  "aggregate_readouts_per_ms": 3.39
+ },
+ "blackwell_4proc_R9models": {
+  "ms_per_readout": 1.583,
+  "source": "R11 mcts_rerun s0 (R9 models, H5) - different models, indicative only"
+ },
+ "laptop_CPU_1thread_1proc": {
+  "n_runs": 4,
+  "ms_per_readout": 0.657,
+  "ms_per_scene": 6.45,
+  "readouts_per_scene": 9.83,
+  "share_of_wall": {
+   "rebase": 0.0161,
+   "make_view": 0.0359,
+   "collate": 0.0283,
+   "forward": 0.8255,
+   "need": 0.6437
+  },
+  "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+  "aggregate_readouts_per_ms": 1.52
+ },
+ "laptop_CPU_1thread_2proc": {
+  "n_runs": 8,
+  "ms_per_readout": 0.697,
+  "ms_per_scene": 6.85,
+  "readouts_per_scene": 9.83,
+  "share_of_wall": {
+   "rebase": 0.0153,
+   "make_view": 0.0365,
+   "collate": 0.0276,
+   "forward": 0.8275,
+   "need": 0.6359
+  },
+  "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+  "aggregate_readouts_per_ms": 2.87
+ },
+ "laptop_CPU_1thread_4proc": {
+  "n_runs": 16,
+  "ms_per_readout": 0.735,
+  "ms_per_scene": 7.22,
+  "readouts_per_scene": 9.83,
+  "share_of_wall": {
+   "rebase": 0.0157,
+   "make_view": 0.0371,
+   "collate": 0.027,
+   "forward": 0.8279,
+   "need": 0.6297
+  },
+  "source": "R13 bench.py plan, 4 DEV gate roots, xcap 3000, taskset 1 core / process, BENCH_DEV=cpu",
+  "aggregate_readouts_per_ms": 5.44
+ },
+ "equivalence_cpu_vs_gpu_root148": {
+  "cpu_E": 0.01938971556308842,
+  "gpu_E": 0.019389717681794913,
+  "abs_dE": 2.118706491499589e-09,
+  "same_seq": true,
+  "cpu_counters": {
+   "proposal_calls": 1,
+   "latent_draws": 320,
+   "x_unique": 2881,
+   "y_unique": 383,
+   "batches": 310,
+   "cache_hits": 682
+  },
+  "gpu_counters": {
+   "proposal_calls": 1,
+   "latent_draws": 320,
+   "x_unique": 2881,
+   "y_unique": 383,
+   "batches": 310,
+   "cache_hits": 682
+  },
+  "n_evals": [
+   158,
+   158
+  ]
+ },
+ "laptop_CPU_cross_scene_batching": {
+  "root_id": "3ds66-k45-b2c2-148",
+  "n_scenes": 310,
+  "n_readouts": 3391,
+  "dev": "cpu",
+  "K": {
+   "1": {
+    "wall_s": 1.9989,
+    "ms_per_scene": 6.4479,
+    "ms_per_readout": 0.5895,
+    "view_s": 0.1151,
+    "collate_s": 0.0602,
+    "forward_s": 1.8189,
+    "to_cpu_s": 0.0042
+   },
+   "4": {
+    "wall_s": 1.3858,
+    "ms_per_scene": 4.4703,
+    "ms_per_readout": 0.4087,
+    "view_s": 0.1073,
+    "collate_s": 0.0304,
+    "forward_s": 1.2451,
+    "to_cpu_s": 0.0012
+   },
+   "16": {
+    "wall_s": 1.4829,
+    "ms_per_scene": 4.7835,
+    "ms_per_readout": 0.4373,
+    "view_s": 0.1054,
+    "collate_s": 0.0245,
+    "forward_s": 1.3496,
+    "to_cpu_s": 0.0004
+   },
+   "64": {
+    "wall_s": 2.0033,
+    "ms_per_scene": 6.4623,
+    "ms_per_readout": 0.5908,
+    "view_s": 0.1049,
+    "collate_s": 0.0221,
+    "forward_s": 1.8734,
+    "to_cpu_s": 0.0001
+   }
+  }
+ }
+}
