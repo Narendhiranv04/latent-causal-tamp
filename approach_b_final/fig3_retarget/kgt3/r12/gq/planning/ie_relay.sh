@@ -9,6 +9,10 @@ while [ ! -f /home/naren/kgt3_runs/r12/ie_relay.STOP ]; do
   timeout 600 bash -c "ssh user1@10.4.25.63 'cd $BW && find $R/verify -type f \( -name \"phys_*.jsonl\" -o -name \"SEALS_*.jsonl\" \) 2>/dev/null | grep -v phys_cstar | grep -v phys_r12 | grep -v phys_gvlab_ | tar cf - -T -' | ssh gvlab2.iiit.ac.in 'cd / && tar xf -'" && echo "$(date -u +%FT%TZ) bw-verify->g2 ok" >> $L || echo "$(date -u +%FT%TZ) bw-verify->g2 FAIL" >> $L
   timeout 600 bash -c "ssh user1@10.4.25.63 'cd $BW && find $R/pred_extra -type f 2>/dev/null | tar cf - -T -' | ssh gvlab2.iiit.ac.in 'cd / && tar xf -'" && echo "$(date -u +%FT%TZ) bw-inbox->g2 ok" >> $L
   timeout 600 bash -c "ssh user1@10.4.25.63 'cd $BW && find $R/pred_extra -type f 2>/dev/null | tar cf - -T -' | ssh gvlab 'cd $GV && tar xf -'" && echo "$(date -u +%FT%TZ) bw-inbox->gvlab ok" >> $L
+  # laptop verifier: inputs from the gvlab mirror (predictions, inbox, all ledgers) -> laptop mirror; laptop ledgers -> every host
+  LM=/home/naren/kgt3_runs/r12/lm
+  timeout 600 bash -c "ssh gvlab 'cd $GV && find $R/analytical $R/nor_out $R/pred_extra $R/verify -type f \( -name \"predictions*.jsonl\" -o -name \"*.jsonl\" -o -name \"jobs*.json\" \) 2>/dev/null | grep -v phys_pop-os_ | grep -v SEALS | grep -v \"/jobs_\" | tar cf - -T -' | (cd $LM && tar xf -)" && echo "$(date -u +%FT%TZ) gvlab->laptop ok" >> $L
+  for H in gvlab:$GV user1@10.4.25.63:$BW gvlab2.iiit.ac.in:/; do h=${H%%:*}; d=${H#*:}; (cd $LM && ls $R/verify/phys_pop-os_*.jsonl $R/verify/SEALS_pop-os.jsonl 2>/dev/null | tar cf - -T -) | timeout 300 ssh $h "cd $d && tar xf -"; done
   # other hosts' ledgers -> each host (never its own files)
   timeout 600 bash -c "ssh gvlab2.iiit.ac.in 'cd / && ls $R/verify/phys_*.jsonl | grep -v phys_gvlab_ | tar cf - -T -' | ssh gvlab 'cd $GV && tar xf -'"
   timeout 600 bash -c "ssh gvlab2.iiit.ac.in 'cd / && ls $R/verify/phys_*.jsonl | grep -v phys_Server_ | tar cf - -T -' | ssh user1@10.4.25.63 'mkdir -p $BW && cd $BW && tar xf -'"

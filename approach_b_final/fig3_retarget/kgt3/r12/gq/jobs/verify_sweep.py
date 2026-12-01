@@ -43,7 +43,8 @@ if os.path.isdir(RB):
         subprocess.run(["python3", f"{W}/r12/reap/conv_r12.py", f"{RB}/{c}", ros[c], tmp, "reapB_c03500", "--allow-missing"], check=True, stdout=subprocess.DEVNULL)
         rows = []
         for l in open(tmp):
-            r = json.loads(l)
+            try: r = json.loads(l)
+            except ValueError: continue
             if r.get("abstain_reason") in ("no_result_eval_failed", "missing", "no_result_row") or r["root_id"] in seen_r: continue  # unplanned roster rows / duplicates across fresh sets
             seen_r[r["root_id"]] = c; r.update(method="reapB_c03500", ckpt="R12_armB_c03500", host="blackwell"); rows.append(json.dumps(r))
         open(f"{X}/{c}.jsonl.tmp", "w").write("\n".join(rows) + ("\n" if rows else "")); os.replace(f"{X}/{c}.jsonl.tmp", f"{X}/{c}.jsonl"); os.remove(tmp)
@@ -69,7 +70,8 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
             sf.write(json.dumps(dict(t=time.strftime("%FT%TZ", time.gmtime()), host=HOST, file=f[len(MR):], sha256=hashlib.sha256(open(f, "rb").read()).hexdigest())) + "\n")
             for l in open(f):
                 if not l.strip(): continue
-                r = json.loads(l); rid = r["root_id"]
+                try: r = json.loads(l); rid = r["root_id"]
+                except (ValueError, KeyError): continue  # partial line of a file still being written / relayed
                 if r.get("decision") != "REPAIR" or not r.get("moves"): continue
                 order = [[mv["object_id"], [int(mv["destination_cell"]) // 6, int(mv["destination_cell"]) % 6]] for mv in r["moves"]]
                 b = [int(x) for x in r.get("bounds") or [len(order)]]
@@ -80,7 +82,9 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
                 jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": b, "y": {"target": "t0", "goal": rec["goal"]}})
     for f in sorted(glob.glob(f"{I}/pred_extra/*/jobs*.json")):
         sf.write(json.dumps(dict(t=time.strftime("%FT%TZ", time.gmtime()), host=HOST, file=f[len(MR):], sha256=hashlib.sha256(open(f, "rb").read()).hexdigest())) + "\n")
-        for j in json.load(open(f)):
+        try: JL = json.load(open(f))
+        except ValueError: JL = []  # inbox job list mid-copy: next sweep
+        for j in JL:
             key = j["key"]
             if key in seen or key in done or int(hashlib.sha256(key.encode()).hexdigest(), 16) % n != k: continue
             seen.add(key); jobs.append({**j, "path": fix(j["path"])})
