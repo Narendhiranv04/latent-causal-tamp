@@ -55,7 +55,7 @@ def main():
         if s == "TIMING":
             T[(r["fam"], r["root_id"])] = r; continue
         if s == "R12":
-            X = {k: r.get(k) for k in ("plan_host", "verify_host", "cpu_s", "termination", "point", "sel_status", "abstain_reason") if r.get(k) is not None}
+            X = {k: r.get(k) for k in ("plan_host", "verify_host", "cpu_s", "termination", "point", "sel_status", "abstain_reason", "t_incumbent_s", "plan_wall_s") if r.get(k) is not None}
             X.setdefault("verify_host", None)
             if a in AN:
                 add("3d", r["root_id"], AN[a], "none", 0, "R12/cap12", "VALID", o, r["decision"], r["m"], extra=X)

@@ -78,7 +78,8 @@ for f in glob.glob(f"{I}/pred_extra/*/*.jsonl"):
     for l in open(f):
         r = json.loads(l)
         r12emit(r["root_id"], r.get("method", name), r.get("ckpt", "R10_freeze"), r.get("seed", 0), r["decision"],
-                bkey(r["root_id"], r.get("moves") or [], r.get("bounds")), len(r.get("moves") or []), r.get("host", "blackwell"), wall=r.get("wall_s"))
+                bkey(r["root_id"], r.get("moves") or [], r.get("bounds")), len(r.get("moves") or []), r.get("host", "blackwell"), wall=r.get("wall_s"),
+                extra={k: r[k] for k in ("t_incumbent_s", "plan_wall_s", "cohort") if k in r})
 for f in glob.glob(f"{I}/pred_extra/legolas_bs395_*/selection_*.json.txt"):
     for s in json.load(open(f)):  # every anytime checkpoint of the shared trace (t1..t300, final); registry/tables pick the point
         r12emit(s["root_id"], "LEGOLAS:" + s["arm"], "R10_freeze", 0, s["decision"], s.get("job"), s.get("m"), "blackwell", extra=dict(point=s["point"], sel_status=s["status"]))
