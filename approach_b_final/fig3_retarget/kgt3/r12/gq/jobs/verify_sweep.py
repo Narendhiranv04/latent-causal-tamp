@@ -31,6 +31,22 @@ for c, ros in ROSTER.items():
         tmp = f"{I}/reap/pred/.reap_orig12h_{c}.{HOST}.jsonl"
         subprocess.run(["python3", f"{W}/r12/reap/conv_r12.py", f"{I}/reap/out_orig12h/{c}", ros, tmp, "reap", "--allow-missing"], check=True, stdout=subprocess.DEVNULL)
         os.replace(tmp, f"{I}/reap/pred/reap_orig12h_{c}.jsonl")
+# REAP Arm B (selected checkpoint c03500; REAP stream, Blackwell ~/r12/reap/benchB/out/<set>): same conv_r12.py -> inbox pred_extra/reapB_c03500
+RB = os.path.expanduser("~/r12/reap/benchB/out"); RBR = os.path.expanduser("~/r12/ova/inputs")
+if os.path.isdir(RB):
+    ros = {"bs395": f"{I}/analytical/public_bs395.jsonl", "fresh100": f"{I}/public_fresh100.jsonl", "test370": f"{RBR}/PUBLIC_test370.jsonl",
+           "comp99": f"{RBR}/PUBLIC_comp99.jsonl", "fresh": f"{RBR}/PUBLIC_fresh118.jsonl", "fresh2": f"{RBR}/PUBLIC_fresh118.jsonl"}
+    X = f"{I}/pred_extra/reapB_c03500"; os.makedirs(X, exist_ok=True); seen_r = {}
+    for c in ("bs395", "test370", "comp99", "fresh100", "fresh", "fresh2"):
+        if not glob.glob(f"{RB}/{c}/*/*.csv"): continue
+        tmp = f"{X}/.{c}.tmp"
+        subprocess.run(["python3", f"{W}/r12/reap/conv_r12.py", f"{RB}/{c}", ros[c], tmp, "reapB_c03500", "--allow-missing"], check=True, stdout=subprocess.DEVNULL)
+        rows = []
+        for l in open(tmp):
+            r = json.loads(l)
+            if r.get("abstain_reason") in ("no_result_eval_failed", "missing", "no_result_row") or r["root_id"] in seen_r: continue  # unplanned roster rows / duplicates across fresh sets
+            seen_r[r["root_id"]] = c; r.update(method="reapB_c03500", ckpt="R12_armB_c03500", host="blackwell"); rows.append(json.dumps(r))
+        open(f"{X}/{c}.jsonl.tmp", "w").write("\n".join(rows) + ("\n" if rows else "")); os.replace(f"{X}/{c}.jsonl.tmp", f"{X}/{c}.jsonl"); os.remove(tmp)
 SPECS = [(f"an_{m}", f"{I}/analytical/out_*/{m}/part_*/{m}_paper_s0_b300/predictions_3d.jsonl") for m in ("em4m", "mosegman", "msmcts")]
 SPECS += [("nor_r12final", f"{I}/nor_out/*/*/predictions_*.jsonl"), ("reap_orig12h", f"{I}/reap/pred/reap_orig12h_*.jsonl")]
 SPECS += [(os.path.basename(d), f"{d}/*.jsonl") for d in glob.glob(f"{I}/pred_extra/*")]
