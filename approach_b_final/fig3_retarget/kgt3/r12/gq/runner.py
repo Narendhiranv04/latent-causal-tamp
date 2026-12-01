@@ -18,7 +18,10 @@ import json, os, signal, subprocess, sys, time
 Q = os.environ.get("GQ", "/home/projects/long-horizon/naren_workspace/r12/gq")
 # lane i -> one physical core; order alternates CCDs (CCD0 0-5, CCD1 6-11, CCD2 12-17, CCD3 18-23; SMT 24-47 unused)
 LANE_CPUS = [2, 14, 8, 20, 4, 16, 10, 22, 0, 12, 6, 18]
-LAUNCH_MAX, BACKOFF, HARD, HARD_S = 80.0, 85.0, 95.0, 30
+try: LANE_CPUS = [int(x) for x in open(f"{Q}/ctl/lane_cpus").read().replace(",", " ").split()]  # planning hosts: own CPU list
+except OSError: pass
+LAUNCH_MAX, BACKOFF, HARD = (float(os.environ.get(k, d)) for k, d in (("GQ_TLAUNCH", 80), ("GQ_TBACK", 85), ("GQ_THARD", 95)))
+HARD_S = 30
 GROW_MAX, GROW_S, SHRINK_COOL_S = 76.0, 600, 120
 TICK = 1  # reap/launch resolution (s); tctl.log every 5 ticks
 
@@ -31,12 +34,18 @@ def log(m):
 
 
 def tctl():
+    """k10temp Tctl (AMD) or the hottest coretemp sensor (Intel planning hosts)."""
+    best = None
     for h in os.listdir("/sys/class/hwmon"):
         p = f"/sys/class/hwmon/{h}"
         try:
-            if open(f"{p}/name").read().strip() == "k10temp": return int(open(f"{p}/temp1_input").read()) / 1000.0
+            n = open(f"{p}/name").read().strip()
+            if n == "k10temp": return int(open(f"{p}/temp1_input").read()) / 1000.0
+            if n == "coretemp":
+                for f in os.listdir(p):
+                    if f.startswith("temp") and f.endswith("_input"): v = int(open(f"{p}/{f}").read()) / 1000.0; best = v if best is None else max(best, v)
         except OSError: pass
-    return 99.0  # unknown -> treat as hot
+    return 99.0 if best is None else best  # unknown -> treat as hot
 
 
 def ctl_int(name, default):
@@ -80,7 +89,7 @@ def main():
             if pid == 0: continue
             rc = os.waitstatus_to_exitcode(status)
             ts = j["temps"]; dst = "done" if rc == 0 else "failed"
-            rec = dict(job=n, lane=j["lane"], cpu=j["cpu"], conc_start=j["conc0"], conc_max=j["cmax"], exclusive=j["excl"],
+            rec = dict(host=os.uname().nodename, job=n, lane=j["lane"], cpu=j["cpu"], conc_start=j["conc0"], conc_max=j["cmax"], exclusive=j["excl"],
                        start_utc=j["start"], end_utc=now(), wall_s=round(t - j["t0"], 2), cpu_s=round(ru.ru_utime + ru.ru_stime, 2),
                        maxrss_mb=round(ru.ru_maxrss / 1024, 1), rc=rc, tctl_min=min(ts), tctl_mean=round(sum(ts) / len(ts), 1),
                        tctl_max=max(ts), paused_s=round(j["paused_s"], 1), status=dst)
@@ -93,7 +102,9 @@ def main():
         if (len(jobs) >= N and N < len(LANE_CPUS) and t - last_grow > GROW_S and t - last_shrink > GROW_S
                 and max(h[1] for h in hist) < GROW_MAX and os.listdir(f"{Q}/pending")):
             N += 1; last_grow = t; log(f"GROW N={N} (Tmax{GROW_S}s<{GROW_MAX})")
-        N = min(N, ctl_int("max_lanes", len(LANE_CPUS))); fixed = ctl_int("lanes_fixed", 0)
+        try: LANE_CPUS[:] = [int(x) for x in open(f"{Q}/ctl/lane_cpus").read().replace(",", " ").split()]  # live-editable (hosts grow)
+        except (OSError, ValueError): pass
+        N = min(N, ctl_int("max_lanes", len(LANE_CPUS)), len(LANE_CPUS)); fixed = ctl_int("lanes_fixed", 0)
         if fixed: N = fixed
         # hard pause / resume
         hot_since = (hot_since or t) if T >= HARD else None
@@ -120,7 +131,9 @@ def main():
             except OSError: excl = False
             if not (excl and jobs):
                 used = {j["lane"] for j in jobs.values()}
-                lane = min(i for i in range(len(LANE_CPUS)) if i not in used); cpu = LANE_CPUS[lane]
+                free = [i for i in range(len(LANE_CPUS)) if i not in used]
+                if not free: time.sleep(TICK); continue
+                lane = free[0]; cpu = LANE_CPUS[lane]
                 os.replace(f"{Q}/pending/{n}", f"{Q}/running/{n}")
                 name = n[:-3]; out = f"{Q}/out/{name}"; os.makedirs(out, exist_ok=True)
                 env = dict(os.environ, GQ_LANE=str(lane), GQ_CPU=str(cpu), GQ_JOB=name, GQ_OUT=out, GQ_CONC=str(len(jobs) + 1))

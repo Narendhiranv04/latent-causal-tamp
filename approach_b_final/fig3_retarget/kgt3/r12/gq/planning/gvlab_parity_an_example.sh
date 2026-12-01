@@ -1,0 +1,5 @@
+#!/bin/bash
+# PARITY (dev diag roots, R11 audit fixed layer): analytical 3 methods, part 0/10 -> compare with gvlab2 r11/bl_audit/diag/fixed
+W=/home/nav/r12/gqp/m/home/projects/long-horizon/naren_workspace/r11/bl_audit; o=$W/diag/fixed/part_0; mkdir -p $o
+export ABF_ROOT=/home/nav/r12/gqp/m/home/projects/long-horizon/naren_workspace/r10/baselines/analytical/empty_abf_root FIN3D_CODE=/home/nav/r12/gqp/m/home/projects/long-horizon/approachb_final_gen/final3d_v4/code FIN3D_SRC=/home/nav/r12/gqp/m/home/projects/long-horizon/approachb_final_gen/final3d_v4/src/dataset_bd_classquota_without_home_position_no_overpass MUJOCO_GL=disable CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 R11_KMAX=12 ANALYTICAL_WORKTREES=$W/wt_fix AB_OUT=$W/diag/fixed DISCO_ROOT=$W/diag/fixed/disco_root
+cd $W/wt_fix/analytical-baselines && /home/nav/r12/gqp/m/home/projects/long-horizon/abf_v2/env3d/bin/python $W/diag_run.py run --domain 3d --public $W/public_diag.jsonl --out $o --methods em4m,mosegman,msmcts --config paper --seeds 0 --budget 300 --part 0/10 --raw-paths $W/raw_paths_diag.json

@@ -4,7 +4,7 @@
 # yadu checker, CPU GNN), one job = one 12-root chunk, 1 worker pinned to the lane CPU.  Resumable (finished chunk CSV is skipped).
 #   gen_reap.sh COHORT PREFIX   (inputs r12/ie/reap/data/COHORT/chunk_XX from reap_prep_r12.py)
 set -e
-C=$1 PFX=$2; Q=/home/projects/long-horizon/naren_workspace/r12/gq; I=/home/projects/long-horizon/naren_workspace/r12/ie
+C=$1 PFX=$2; Q=${GQJ:-/home/projects/long-horizon/naren_workspace/r12/gq}; I=/home/projects/long-horizon/naren_workspace/r12/ie
 for c in $(ls -d $I/reap/data/$C/chunk_* | xargs -n1 basename); do f=$Q/pending/.tmp_reap_$$; cat > $f <<JOB
 #!/bin/bash
 # REAP original 12h on $C $c

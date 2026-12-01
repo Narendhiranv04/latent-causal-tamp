@@ -57,8 +57,9 @@ if jobs:
     rc = subprocess.run(["/home/projects/long-horizon/abf_v2/env3d/bin/python", "phys_ext.py", "work", jf, f"{V}/phys_r12.jsonl", "1",
                          os.environ.get("GQ_CPU", "23"), "50000", "30.0"], cwd=f"{W}/r11/code/approach_b_final/fig3_retarget/kgt3/r11", env=env).returncode
 # re-submit while R12 planning jobs of this stream remain (pending or running)
-left = [n for d in ("pending", "running") for n in os.listdir(f"{Q}/{d}") if n.startswith(("1_ie_", "2_ie_", "3_ie_")) and "verify" not in n]
-if left and not os.path.exists(f"{V}/NO_RESUBMIT"):
+# planning now runs on gvlab / Blackwell (user decision): keep sweeping until NO_RESUBMIT; idle sweeps wait 600 s (lane otherwise idle)
+if not jobs: time.sleep(600)
+if not os.path.exists(f"{V}/NO_RESUBMIT"):
     me = os.environ.get("GQ_JOB", "2_ie_0verify_sweep"); src = f"{Q}/running/{me}.sh"
     nxt = "2_ie_0verify_sweep" if me.endswith("_b") else "2_ie_0verify_sweep_b"
     if os.path.exists(src):

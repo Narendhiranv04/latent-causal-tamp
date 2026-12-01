@@ -4,7 +4,7 @@
 # i.e. identical to the corrected 117-root rerun (BASELINE_RERUN_PROTOCOL.md).  One job = one method x one hash part (run.py --part i/K;
 # run.py skips roots already in predictions -> resumable).  Usage (on gvlab2): gen_analytical.sh COHORT PUBLIC RAWPATHS K PRIO
 set -e
-C=$1 PUB=$2 RAW=$3 K=$4 PRIO=$5; Q=/home/projects/long-horizon/naren_workspace/r12/gq; O=/home/projects/long-horizon/naren_workspace/r12/ie/analytical/out_$C
+C=$1 PUB=$2 RAW=$3 K=$4 PRIO=$5; Q=${GQJ:-/home/projects/long-horizon/naren_workspace/r12/gq}; O=/home/projects/long-horizon/naren_workspace/r12/ie/analytical/out_$C
 for m in em4m mosegman msmcts; do for i in $(seq 0 $((K-1))); do
   f=$Q/pending/.tmp_an_$$; cat > $f <<JOB
 #!/bin/bash
