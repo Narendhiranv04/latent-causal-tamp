@@ -18,6 +18,16 @@ a = ap.parse_args()
 import torch  # noqa: E402
 torch.set_num_threads(int(os.environ.get("FIT_THREADS", "1")))
 import data as D, distill as DS  # noqa: E402
+# R12 long TRAIN roots are not in the historical snapshot: register them (manifest split TRAIN only) for distill's lineage/split check.
+_snap = D.load_snapshot_rows
+_man = os.environ.get("R12_MANIFEST", "/home/nav/r12/data/R12_DATASET_MANIFEST.json")
+def _rows(dom, _f=_snap):
+    rows = list(_f(dom)); have = {r["root_id"] for r in rows}
+    if os.path.exists(_man):
+        rows += [{"root_id": r["root_id"], "split": "train", "K_legacy": f"L{r['L']}", "root_sha256": r["sha256"], "family": r["family"]}
+                 for r in json.load(open(_man))["roots"] if r["split"] == "TRAIN" and r["root_id"] not in have]
+    return rows
+D.load_snapshot_rows = _rows
 
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 keep = {l.split()[0].replace("snap:", "") for l in open(a.roots) if l.strip()}
