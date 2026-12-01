@@ -1,0 +1,190 @@
+{
+ "G01": {
+  "gate": "known executable positive controls (existing witnesses) verify",
+  "pass": true,
+  "counts": {
+   "CHAINED:OK": 7,
+   "SINGLETON:OK": 12
+  },
+  "note": "SINGLETON = q_ref after every relocation (Variant A contract); CHAINED = witness chained execution (m <= 3). A witness may legitimately fail under the singleton reset contract; the gate requires the pipeline to run and to verify positives."
+ },
+ "G02": {
+  "gate": "operates on reference lengths 1-5 (both arms, 15 roots x 2 arms)",
+  "pass": true,
+  "K_covered": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "returned_lengths": {
+   "A-ORDERED": {
+    "3": 8,
+    "5": 2,
+    "0": 1,
+    "7": 1,
+    "4": 1,
+    "1": 1,
+    "2": 1
+   },
+   "B-ASSIGN": {
+    "4": 7,
+    "0": 1,
+    "3": 4,
+    "5": 1,
+    "1": 1,
+    "2": 1
+   }
+  }
+ },
+ "G03": {
+  "gate": "no hidden K = 3 restriction (sizes > 3 evaluated / returned; H_eff up to 12)",
+  "pass": true,
+  "evaluated_sizes": {
+   "A-ORDERED": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "B-ASSIGN": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "H_eff": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_returned": {
+   "A-ORDERED": 7,
+   "B-ASSIGN": 5
+  }
+ },
+ "G04": {
+  "gate": "action representation: (object index, cell) in the frozen D4 pool, target never moved, evaluator names / (row, col) match",
+  "pass": true,
+  "bad": [],
+  "bad_jobs": [],
+  "n_jobs": 88
+ },
+ "G05": {
+  "gate": "hypothetical scene updates (views.rebase: moved objects at their cells, others unchanged)",
+  "pass": true,
+  "bad": []
+ },
+ "G06": {
+  "gate": "sequence / partition energies equal an independent recomputation (A: sum singleton -log pX + -log Y; B: p11 or chunk DP energy)",
+  "pass": true,
+  "n": 28,
+  "bad": []
+ },
+ "G07": {
+  "gate": "X and Y both queried and both enter the energy (A: endpoint Y every node, never a prune)",
+  "pass": true,
+  "note": "E includes -log Y_global(endpoint); intermediate low Y is a reward, not a prune (unit test test_returns_designed_length_k)"
+ },
+ "G08": {
+  "gate": "robot reference-configuration (q_ref) boundaries: A after every relocation; B at chunk ends; connectors in the physical trace match",
+  "pass": true,
+  "n_checked": 53,
+  "bad": []
+ },
+ "G09": {
+  "gate": "physical verification + continuous replay run on both arms' plans (R11_EXT_12 contract)",
+  "pass": true,
+  "verified": 88,
+  "jobs": 88,
+  "outcomes": {
+   "A-ORDERED:OK": 20,
+   "A-ORDERED:XFAIL": 19,
+   "A-ORDERED:YFAIL_OR_REPLAY": 8,
+   "B-ASSIGN:OK": 21,
+   "B-ASSIGN:XFAIL": 16,
+   "B-ASSIGN:YFAIL_OR_REPLAY": 4
+  }
+ },
+ "G10": {
+  "gate": "no ground-truth repair information opened or present in planner records",
+  "pass": true,
+  "opened_bad": [],
+  "tokens": [],
+  "n_opened": 1017
+ },
+ "G11": {
+  "gate": "frozen checkpoints loaded under R10_STRICT sha256 assertion",
+  "pass": true,
+  "shas": {
+   "R7_SHA_X_3D": "d601b07de6aba9f1ad8a27bf87d7b159f30e13840b4c2f9e549a626beb23c4a6",
+   "R7_SHA_CVAE_3D": "4ea33f79fde1b7c4170e2b00004975c2fe2bc4d7008c0ef8ee58fe192da72469",
+   "R7_SHA_BASE_3D": "d9f482ef2921a8eef0851f261f76953312aa466bd5843ea52a376d9af93a5059"
+  },
+  "spec": "R7:3d_G1_hi_base_s2"
+ },
+ "G12": {
+  "gate": "cache keys: no stale cross-root reuse (R2 after R1 in-process == R2 fresh; readout-capped, deterministic)",
+  "pass": true,
+  "rows": [
+   {
+    "key": [
+     "3ds66-srv3-w0049-s022",
+     "A-ORDERED"
+    ],
+    "identical": true,
+    "stop": null
+   },
+   {
+    "key": [
+     "3ds66-srv3-w0049-s022",
+     "B-ASSIGN"
+    ],
+    "identical": true,
+    "stop": null
+   }
+  ]
+ },
+ "G13": {
+  "gate": "timeout / abstention accounting (decision x budget_stop; deadline overrun bounded; final pick == offline reconstruction)",
+  "pass": true,
+  "decisions": {
+   "A-ORDERED|NOOP|stop=False": 1,
+   "A-ORDERED|REPAIR|stop=False": 4,
+   "A-ORDERED|REPAIR|stop=True": 10,
+   "B-ASSIGN|NOOP|stop=False": 1,
+   "B-ASSIGN|REPAIR|stop=False": 4,
+   "B-ASSIGN|REPAIR|stop=True": 10
+  },
+  "max_overrun_s": 0.0,
+  "recon_final_ok": true
+ },
+ "G14": {
+  "gate": "resume: killed run restarts, skips finished (root, arm), no duplicates",
+  "pass": true,
+  "state": "killed after 1 records\nafter resume 4 records",
+  "n": 4
+ },
+ "G15": {
+  "gate": "gate roots are DEV / VAL only and disjoint from every benchmark roster",
+  "pass": true,
+  "tracks": {
+   "VAL_STOP_DEV": 9,
+   "DEV_EXPOSED": 6
+  },
+  "n_bench_ids": 982,
+  "overlap": []
+ },
+ "ALL_PASS": true
+}
