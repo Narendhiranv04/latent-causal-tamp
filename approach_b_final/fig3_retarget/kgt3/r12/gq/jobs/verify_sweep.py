@@ -31,6 +31,11 @@ for c, ros in ROSTER.items():
 SPECS = [(f"an_{m}", f"{I}/analytical/out_*/{m}/part_*/{m}_paper_s0_b300/predictions_3d.jsonl") for m in ("em4m", "mosegman", "msmcts")]
 SPECS += [("nor_r12final", f"{I}/nor_out/*/*/predictions_*.jsonl"), ("reap_orig12h", f"{I}/reap/pred/reap_orig12h_*.jsonl")]
 SPECS += [(os.path.basename(d), f"{d}/*.jsonl") for d in glob.glob(f"{I}/pred_extra/*")]
+# Inbox r12/ie/pred_extra/<name>/:  *.jsonl prediction lines {root_id, decision, moves:[{object_id, destination_cell}], bounds?}
+#   bounds = the plan's own chunk ends (reference-configuration resets), e.g. ordered-singleton [1,2,..,L], LEGOLAS chunks [2,4];
+#   absent or [L] = one continuous chunk (baseline contract, key R11B).  Any other partition gets its own key R12P|root|order|bounds,
+#   so a label is never reused across a different partition.   jobs*.json = ready phys_ext job lists (e.g. R11 pilot.py jobs: R11P keys
+#   with the plan's own partition bounds), verified as given (path mapped to this host's mirror).
 done = set()
 for f in [f"{W}/r11/baselines/phys_b.jsonl", f"{W}/r11/baselines/phys_fresh.jsonl"] + glob.glob(f"{W}/r11/bl_audit/**/phys_*.jsonl", recursive=True) + glob.glob(f"{V}/phys_*.jsonl"):
     if os.path.exists(f):
@@ -48,10 +53,18 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
                 r = json.loads(l); rid = r["root_id"]
                 if r.get("decision") != "REPAIR" or not r.get("moves"): continue
                 order = [[mv["object_id"], [int(mv["destination_cell"]) // 6, int(mv["destination_cell"]) % 6]] for mv in r["moves"]]
-                key = f"R11B|{rid}|{json.dumps(order)}"
+                b = [int(x) for x in r.get("bounds") or [len(order)]]
+                assert b == sorted(set(b)) and b[-1] == len(order) and b[0] >= 1, f"bad bounds {rid} {b}"
+                key = f"R11B|{rid}|{json.dumps(order)}" if b == [len(order)] else f"R12P|{rid}|{json.dumps(order)}|{json.dumps(b)}"
                 if key in seen or key in done or int(hashlib.sha256(key.encode()).hexdigest(), 16) % n != k: continue
                 seen.add(key); path = fix(P[rid]); rec = json.load(open(path))
-                jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": [len(order)], "y": {"target": "t0", "goal": rec["goal"]}})
+                jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": b, "y": {"target": "t0", "goal": rec["goal"]}})
+    for f in sorted(glob.glob(f"{I}/pred_extra/*/jobs*.json")):
+        sf.write(json.dumps(dict(t=time.strftime("%FT%TZ", time.gmtime()), host=HOST, file=f[len(MR):], sha256=hashlib.sha256(open(f, "rb").read()).hexdigest())) + "\n")
+        for j in json.load(open(f)):
+            key = j["key"]
+            if key in seen or key in done or int(hashlib.sha256(key.encode()).hexdigest(), 16) % n != k: continue
+            seen.add(key); jobs.append({**j, "path": fix(j["path"])})
 if REV: jobs.reverse()
 print(HOST, f"shard {k}/{n}", "new verification jobs", len(jobs), flush=True)
 rc = 0

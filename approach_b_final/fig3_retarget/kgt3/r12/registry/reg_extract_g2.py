@@ -31,4 +31,55 @@ def emit(sel, src):
 emit(json.load(open(f"{W}/r11/baselines/jobs_b2_selection.json")) + json.load(open(f"{W}/r11/baselines/jobs_fresh_selection.json")), "R11/orig")
 for f in glob.glob(f"{W}/r11/bl_audit/rerun/jobs_rerun_selection.json") + [f"{W}/r11/bl_audit/expA/jobs_expA_selection.json", f"{W}/r11/bl_audit/reap/jobs_reap_selection.json"] + sorted(glob.glob(f"{W}/r11/bl_audit/expB/jobs_*_selection.json")):
     if os.path.exists(f): emit(json.load(open(f)), "R11audit/" + f.split("/bl_audit/")[1].split("/")[0])
+# ---- R12 rows (planning on gvlab / Blackwell / gvlab2, verification on any parity-checked host; relayed to gvlab2) ----
+import re
+I = f"{W}/r12/ie"; LED = {}
+for f in glob.glob(f"{I}/verify/phys_*.jsonl"):
+    vh = "gvlab2" if f.endswith("phys_r12.jsonl") else None
+    for l in open(f):
+        try: r = json.loads(l)
+        except ValueError: continue
+        if not r.get("censored"): LED.setdefault(r["key"], {**r, "host": r.get("host") or vh or "?"})
+HN = {"cstar": "gvlab2", "Server": "blackwell", "gvlab": "gvlab"}
+def r12emit(rid, arm, ckpt, seed, dec, key, m, plan_host, wall=None, cpu=None, extra=None):
+    if dec != "REPAIR" or key is None: o, vh = ("noop" if dec == "NOOP" else "no_repair"), None
+    else:
+        r = LED.get(key); vh = HN.get((r or {}).get("host"), (r or {}).get("host"))
+        o = "unverified" if r is None else ("success" if ok(r) else ("fail_X" if (r.get("X") or {}).get("x") != 1 else "fail_Y" if (r.get("Y") or {}).get("y") != 1 else "fail_replay"))
+    out.write(json.dumps(dict(src="R12", arm=arm, ckpt=ckpt, seed=seed, dom="3d", root_id=rid, outcome=o, decision=dec, m=m, wall_s=wall, cpu_s=cpu,
+                              plan_host=plan_host, verify_host=vh, **(extra or {}))) + "\n")
+def bkey(rid, moves, bounds=None):
+    order = [[mv["object_id"], [int(mv["destination_cell"]) // 6, int(mv["destination_cell"]) % 6]] for mv in moves]
+    b = bounds or [len(order)]
+    return f"R11B|{rid}|{json.dumps(order)}" if b == [len(order)] else f"R12P|{rid}|{json.dumps(order)}|{json.dumps(b)}"
+def stats_of(f):
+    s = f.replace("predictions", "stats"); return {json.loads(l)["root_id"]: json.loads(l) for l in open(s)} if os.path.exists(s) else {}
+for f in glob.glob(f"{I}/analytical/out_*/*/part_*/*_paper_s0_b300/predictions_3d.jsonl"):
+    m = f.split("/")[-2].split("_")[0]; part = f.split("/")[-3]; coh = f.split("/out_")[1].split("/")[0]
+    ph = "gvlab2" if (coh == "bs395" and m == "em4m" and part in ("part_0", "part_1")) else "gvlab"
+    S = stats_of(f)
+    for l in open(f):
+        r = json.loads(l); st = S.get(r["root_id"], {})
+        r12emit(r["root_id"], m, "cap12_corrected", 0, r["decision"], bkey(r["root_id"], r.get("moves") or []), len(r.get("moves") or []), ph,
+                cpu=(st.get("phys") or {}).get("cpu_s"), extra=dict(termination=r.get("termination") or st.get("termination")))
+for f in glob.glob(f"{I}/nor_out/*/*/predictions*.jsonl"):
+    md = f.split("/")[-2]; S = stats_of(f)
+    for l in open(f):
+        r = json.loads(l); st = S.get(r["root_id"], {})
+        r12emit(r["root_id"], "nor_r12final_" + md[0], "r12final/" + md, int(md[-1]), r["decision"], bkey(r["root_id"], r.get("moves") or []),
+                len(r.get("moves") or []), "gvlab", cpu=(st.get("phys") or {}).get("cpu_s"), extra=dict(termination=r.get("termination")))
+for f in glob.glob(f"{I}/reap/pred/reap_orig12h_*.jsonl"):
+    for l in open(f):
+        r = json.loads(l)
+        r12emit(r["root_id"], "reap", "orig_12h", 0, r["decision"], bkey(r["root_id"], r.get("moves") or []), len(r.get("moves") or []), "blackwell",
+                cpu=r.get("cpu_s"), extra=dict(abstain_reason=r.get("abstain_reason")))
+for f in glob.glob(f"{I}/pred_extra/*/*.jsonl"):
+    name = f.split("/")[-2]
+    for l in open(f):
+        r = json.loads(l)
+        r12emit(r["root_id"], r.get("method", name), r.get("ckpt", "R10_freeze"), r.get("seed", 0), r["decision"],
+                bkey(r["root_id"], r.get("moves") or [], r.get("bounds")), len(r.get("moves") or []), r.get("host", "blackwell"), wall=r.get("wall_s"))
+for f in glob.glob(f"{I}/pred_extra/legolas_bs395_*/selection_*.json.txt"):
+    for s in json.load(open(f)):  # every anytime checkpoint of the shared trace (t1..t300, final); registry/tables pick the point
+        r12emit(s["root_id"], "LEGOLAS:" + s["arm"], "R10_freeze", 0, s["decision"], s.get("job"), s.get("m"), "blackwell", extra=dict(point=s["point"], sel_status=s["status"]))
 out.close()

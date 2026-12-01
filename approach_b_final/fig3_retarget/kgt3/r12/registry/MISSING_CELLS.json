@@ -1,6 +1,6 @@
 {
  "meta": {
-  "n_records": 63633,
+  "n_records": 63686,
   "cohort_sizes": {
    "TEST_SHORT": 370,
    "BENCH_SHORT": 395,
@@ -12,124 +12,124 @@
   "status_legend": [
    "VALID          contract identical to the R12 final protocol (same ckpt, H_max 12 effective, R11_EXT_12 or R10 teacher verifier)",
    "  CAP3_CONTRACT  analytical run whose effective cap was 3 (R10 / R11 original, D1) -> HOLD (user decision on cap-12 rerun)",
-   "  NOT_GVLAB2     LEGOLAS planning on Blackwell (R11): success valid, timing not gvlab2 -> HOLD (user decision)",
+   "  REUSED_TIMING_BLACKWELL  LEGOLAS R11 results (planning + verification on Blackwell): reused (user decision), timing host Blackwell",
    "  HISTORICAL     superseded arm (old K<=3 learned ckpts, Exp A/B, original cap-3 analytical on 117), kept for the record",
    "  ABLATION       R10 architectural ablation arms (reused as-is, 2D and 3D short)"
   ]
  },
  "matrix": {
   "LEGOLAS:GA-MCTS|BENCH_COMP": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 99,
    "of": 99,
    "by_status": {
-    "NOT_GVLAB2": 99
+    "REUSED_TIMING_BLACKWELL": 99
    }
   },
   "LEGOLAS:GA-MCTS|FRESH_LONG18": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 18,
    "of": 18,
    "by_status": {
-    "NOT_GVLAB2": 18
+    "REUSED_TIMING_BLACKWELL": 18
    }
   },
   "LEGOLAS:GA-MCTS|TEST_SHORT": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 370,
    "of": 370,
    "by_status": {
-    "NOT_GVLAB2": 370
+    "REUSED_TIMING_BLACKWELL": 370
    }
   },
   "LEGOLAS:GA-MCTS|BENCH_SHORT": {
-   "status": "MISSING",
+   "status": "QUEUED",
    "n": 0,
    "of": 395,
    "by_status": {}
   },
   "LEGOLAS:GA-MCTS|FRESH_SHORT100": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 100,
    "of": 100,
    "by_status": {
-    "NOT_GVLAB2": 100
+    "REUSED_TIMING_BLACKWELL": 100
    }
   },
   "LEGOLAS:GA-MCTS-ADAPT|BENCH_COMP": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 99,
    "of": 99,
    "by_status": {
-    "NOT_GVLAB2": 99
+    "REUSED_TIMING_BLACKWELL": 99
    }
   },
   "LEGOLAS:GA-MCTS-ADAPT|FRESH_LONG18": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 18,
    "of": 18,
    "by_status": {
-    "NOT_GVLAB2": 18
+    "REUSED_TIMING_BLACKWELL": 18
    }
   },
   "LEGOLAS:GA-MCTS-ADAPT|TEST_SHORT": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 370,
    "of": 370,
    "by_status": {
-    "NOT_GVLAB2": 370
+    "REUSED_TIMING_BLACKWELL": 370
    }
   },
   "LEGOLAS:GA-MCTS-ADAPT|BENCH_SHORT": {
-   "status": "MISSING",
+   "status": "QUEUED",
    "n": 0,
    "of": 395,
    "by_status": {}
   },
   "LEGOLAS:GA-MCTS-ADAPT|FRESH_SHORT100": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 100,
    "of": 100,
    "by_status": {
-    "NOT_GVLAB2": 100
+    "REUSED_TIMING_BLACKWELL": 100
    }
   },
   "LEGOLAS:REC-PERM|BENCH_COMP": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 99,
    "of": 99,
    "by_status": {
-    "NOT_GVLAB2": 99
+    "REUSED_TIMING_BLACKWELL": 99
    }
   },
   "LEGOLAS:REC-PERM|FRESH_LONG18": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 18,
    "of": 18,
    "by_status": {
-    "NOT_GVLAB2": 18
+    "REUSED_TIMING_BLACKWELL": 18
    }
   },
   "LEGOLAS:REC-PERM|TEST_SHORT": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 370,
    "of": 370,
    "by_status": {
-    "NOT_GVLAB2": 370
+    "REUSED_TIMING_BLACKWELL": 370
    }
   },
   "LEGOLAS:REC-PERM|BENCH_SHORT": {
-   "status": "MISSING",
+   "status": "QUEUED",
    "n": 0,
    "of": 395,
    "by_status": {}
   },
   "LEGOLAS:REC-PERM|FRESH_SHORT100": {
-   "status": "NOT_GVLAB2",
+   "status": "VALID",
    "n": 100,
    "of": 100,
    "by_status": {
-    "NOT_GVLAB2": 100
+    "REUSED_TIMING_BLACKWELL": 100
    }
   },
   "E-M4M|BENCH_COMP": {
@@ -151,7 +151,7 @@
    }
   },
   "E-M4M|TEST_SHORT": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 370,
    "of": 370,
    "by_status": {
@@ -160,13 +160,15 @@
    }
   },
   "E-M4M|BENCH_SHORT": {
-   "status": "QUEUED",
-   "n": 0,
+   "status": "QUEUED(PARTIAL)",
+   "n": 22,
    "of": 395,
-   "by_status": {}
+   "by_status": {
+    "VALID": 22
+   }
   },
   "E-M4M|FRESH_SHORT100": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 100,
    "of": 100,
    "by_status": {
@@ -192,7 +194,7 @@
    }
   },
   "MO-SeGMan|TEST_SHORT": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 370,
    "of": 370,
    "by_status": {
@@ -207,7 +209,7 @@
    "by_status": {}
   },
   "MO-SeGMan|FRESH_SHORT100": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 100,
    "of": 100,
    "by_status": {
@@ -233,7 +235,7 @@
    }
   },
   "MS-MCTS|TEST_SHORT": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 370,
    "of": 370,
    "by_status": {
@@ -248,7 +250,7 @@
    "by_status": {}
   },
   "MS-MCTS|FRESH_SHORT100": {
-   "status": "CAP3_CONTRACT",
+   "status": "QUEUED(CAP3_CONTRACT)",
    "n": 100,
    "of": 100,
    "by_status": {
@@ -293,104 +295,186 @@
    "by_status": {}
   },
   "NOR r12final A s0|BENCH_COMP": {
-   "status": "QUEUED",
-   "n": 0,
-   "of": 99
-  },
-  "NOR r12final A s1,s2|BENCH_COMP": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 99
+   "status": "QUEUED(PARTIAL)",
+   "n": 31,
+   "of": 99,
+   "by_status": {
+    "VALID": 31
+   }
   },
   "NOR r12final A s0|FRESH_LONG18": {
    "status": "QUEUED",
    "n": 0,
-   "of": 18
-  },
-  "NOR r12final A s1,s2|FRESH_LONG18": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 18
+   "of": 18,
+   "by_status": {}
   },
   "NOR r12final A s0|TEST_SHORT": {
    "status": "QUEUED",
    "n": 0,
-   "of": 370
-  },
-  "NOR r12final A s1,s2|TEST_SHORT": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 370
+   "of": 370,
+   "by_status": {}
   },
   "NOR r12final A s0|BENCH_SHORT": {
    "status": "QUEUED",
    "n": 0,
-   "of": 395
-  },
-  "NOR r12final A s1,s2|BENCH_SHORT": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 395
+   "of": 395,
+   "by_status": {}
   },
   "NOR r12final A s0|FRESH_SHORT100": {
    "status": "QUEUED",
    "n": 0,
-   "of": 100
+   "of": 100,
+   "by_status": {}
   },
-  "NOR r12final A s1,s2|FRESH_SHORT100": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
+  "NOR r12final A s1|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seed)",
    "n": 0,
-   "of": 100
+   "of": 99,
+   "by_status": {}
+  },
+  "NOR r12final A s1|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 18,
+   "by_status": {}
+  },
+  "NOR r12final A s1|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 370,
+   "by_status": {}
+  },
+  "NOR r12final A s1|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "NOR r12final A s1|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 100,
+   "by_status": {}
+  },
+  "NOR r12final A s2|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 99,
+   "by_status": {}
+  },
+  "NOR r12final A s2|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 18,
+   "by_status": {}
+  },
+  "NOR r12final A s2|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 370,
+   "by_status": {}
+  },
+  "NOR r12final A s2|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "NOR r12final A s2|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 100,
+   "by_status": {}
   },
   "NOR r12final B s0|BENCH_COMP": {
    "status": "QUEUED",
    "n": 0,
-   "of": 99
-  },
-  "NOR r12final B s1,s2|BENCH_COMP": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 99
+   "of": 99,
+   "by_status": {}
   },
   "NOR r12final B s0|FRESH_LONG18": {
    "status": "QUEUED",
    "n": 0,
-   "of": 18
-  },
-  "NOR r12final B s1,s2|FRESH_LONG18": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 18
+   "of": 18,
+   "by_status": {}
   },
   "NOR r12final B s0|TEST_SHORT": {
    "status": "QUEUED",
    "n": 0,
-   "of": 370
-  },
-  "NOR r12final B s1,s2|TEST_SHORT": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 370
+   "of": 370,
+   "by_status": {}
   },
   "NOR r12final B s0|BENCH_SHORT": {
    "status": "QUEUED",
    "n": 0,
-   "of": 395
-  },
-  "NOR r12final B s1,s2|BENCH_SHORT": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
-   "n": 0,
-   "of": 395
+   "of": 395,
+   "by_status": {}
   },
   "NOR r12final B s0|FRESH_SHORT100": {
    "status": "QUEUED",
    "n": 0,
-   "of": 100
+   "of": 100,
+   "by_status": {}
   },
-  "NOR r12final B s1,s2|FRESH_SHORT100": {
-   "status": "NOT_QUEUED(extra seeds, prio 3)",
+  "NOR r12final B s1|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seed)",
    "n": 0,
-   "of": 100
+   "of": 99,
+   "by_status": {}
+  },
+  "NOR r12final B s1|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 18,
+   "by_status": {}
+  },
+  "NOR r12final B s1|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 370,
+   "by_status": {}
+  },
+  "NOR r12final B s1|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "NOR r12final B s1|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 100,
+   "by_status": {}
+  },
+  "NOR r12final B s2|BENCH_COMP": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 99,
+   "by_status": {}
+  },
+  "NOR r12final B s2|FRESH_LONG18": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 18,
+   "by_status": {}
+  },
+  "NOR r12final B s2|TEST_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 370,
+   "by_status": {}
+  },
+  "NOR r12final B s2|BENCH_SHORT": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 395,
+   "by_status": {}
+  },
+  "NOR r12final B s2|FRESH_SHORT100": {
+   "status": "NOT_QUEUED(extra seed)",
+   "n": 0,
+   "of": 100,
+   "by_status": {}
   },
   "DISCO R12 A s0-2|BENCH_COMP": {
    "status": "AWAITING_CHECKPOINT",
