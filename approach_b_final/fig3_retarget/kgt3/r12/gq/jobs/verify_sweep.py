@@ -45,7 +45,18 @@ if os.path.isdir(RB):
     for c in ("bs395", "test370", "comp99", "fresh100", "fresh", "fresh2"):
         if not glob.glob(f"{RB}/{c}/*/*.csv"): continue
         tmp = f"{X}/.{c}.tmp"
-        subprocess.run(["python3", f"{W}/r12/reap/conv_r12.py", f"{RB}/{c}", ros[c], tmp, "reapB_c03500", "--allow-missing"], check=True, stdout=subprocess.DEVNULL)
+        # roots outside the evaluation roster (e.g. the excluded 119th fresh wave-1 root) are dropped from a filtered CSV copy, never converted
+        import csv as _csv, shutil
+        keep = {json.loads(l)["root_id"] for l in open(ros[c])}; FD = f"{X}/.csv_{c}"; shutil.rmtree(FD, ignore_errors=True)
+        for f in glob.glob(f"{RB}/{c}/*/*__*.csv"):
+            rows = list(_csv.DictReader(open(f))); os.makedirs(f"{FD}/{os.path.basename(os.path.dirname(f))}", exist_ok=True)
+            with open(f"{FD}/{os.path.basename(os.path.dirname(f))}/{os.path.basename(f)}", "w", newline="") as g:
+                if rows:
+                    wr = _csv.DictWriter(g, fieldnames=list(rows[0])); wr.writeheader()
+                    wr.writerows(r for r in rows if r["problem"].rsplit(".pddl", 1)[0] in keep)
+        cp = subprocess.run(["python3", f"{W}/r12/reap/conv_r12.py", FD, ros[c], tmp, "reapB_c03500", "--allow-missing"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if cp.returncode != 0:
+            print("REAP-B conversion skipped for", c, cp.stderr.strip().splitlines()[-1:], flush=True); continue
         rows = []
         for l in open(tmp):
             try: r = json.loads(l)
