@@ -14,7 +14,10 @@ MR = os.environ.get("VS_MIRROR", ""); HOST = socket.gethostname().split(".")[0]
 k, n = map(int, os.environ.get("VS_SHARD", "0/1").split("/")); REV = os.environ.get("VS_REVERSE") == "1"
 W = MR + "/home/projects/long-horizon/naren_workspace"; I = f"{W}/r12/ie"; V = f"{I}/verify"; Q = os.environ.get("GQ", f"{W}/r12/gq")
 os.makedirs(V, exist_ok=True)
-fix = lambda p: MR + p if MR and p.startswith("/home/projects/") else p
+def fix(p):  # map a gvlab2 path, or another host's mirror path, to this host's mirror
+    for pre in ("/home/user1/r12/gqp/m", "/home/nav/r12/gqp/m", "/home/naren/kgt3_runs/r12/lm"):
+        if p.startswith(pre + "/home/projects/"): p = p[len(pre):]; break
+    return MR + p if MR and p.startswith("/home/projects/") else p
 P = {}
 for l in open(f"{W}/r10/k3eval/runs/public/private_r10u_3d.jsonl"):
     r = json.loads(l); P[r["root_id"]] = r["path"]
