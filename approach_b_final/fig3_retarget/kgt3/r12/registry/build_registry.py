@@ -48,9 +48,12 @@ def main():
                          seed=seed, src=src, status=status, outcome=outcome, decision=decision, m=m, wall_s=wall, **(extra or {})))
 
     AN = {"em4m": "E-M4M", "mosegman": "MO-SeGMan", "msmcts": "MS-MCTS"}
+    T = {}
     for l in gzip.open(g2, "rt"):
         r = json.loads(l); a, s = r["arm"], r["src"]
         o = r["outcome"]; o = {"SUCCESS": "success"}.get(o, o)
+        if s == "TIMING":
+            T[(r["fam"], r["root_id"])] = r; continue
         if s == "R12":
             X = {k: r.get(k) for k in ("plan_host", "verify_host", "cpu_s", "termination", "point", "sel_status", "abstain_reason") if r.get(k) is not None}
             X.setdefault("verify_host", None)
@@ -61,7 +64,7 @@ def main():
             elif a == "reap":
                 add("3d", r["root_id"], "REAP", "orig_12h", 0, "R12", "VALID", o, r["decision"], r["m"], extra=X)
             else:
-                add("3d", r["root_id"], a if a.startswith("LEGOLAS:") else "MCTS:" + a, r.get("ckpt") or "R10_freeze", r.get("seed") or 0, "R12", "VALID", o, r["decision"], r["m"], r.get("wall_s"), extra=X)
+                add("3d", r["root_id"], a if a.startswith("LEGOLAS:") else ("REAP armB c03500" if a.startswith("reapB") else "MCTS:" + a), r.get("ckpt") or "R10_freeze", r.get("seed") or 0, "R12", "VALID", o, r["decision"], r["m"], r.get("wall_s"), extra=X)
             continue
         if s.startswith("R10"):
             if a.startswith("BL_"):
@@ -94,6 +97,19 @@ def main():
                 if a.startswith("BL:") or "+G-" in a: continue  # baselines come from g2 extract; same-path diagnostics not registered
                 add("3d", rid, "LEGOLAS:" + a, "R10_freeze", 0, "R11/" + (key or "MIXED"), "REUSED_TIMING_BLACKWELL",
                     "success" if v.get("o") == 1 else "fail", v.get("dec"), v.get("m"), v.get("wall"), dict(stopped=v.get("stopped")))
+    # planning wall / CPU / planning-time physics ("calls" = motion-planner/physics calls DURING planning; Ours = 0 by construction)
+    RAN = {v: k for k, v in AN.items()}
+    for r in recs:
+        fam = None
+        if r["method"] in RAN and r["status"] == "VALID": fam = "an_cap12:" + RAN[r["method"]]
+        elif r["method"].startswith("NOR r12final"): fam = "nor_r12final:" + str(r["ckpt"]).split("/")[-1]
+        elif r["method"] == "REAP" and r["status"] == "VALID": fam = "reap_orig"
+        elif r["method"] == "REAP armB c03500": fam = "reap_armB_c03500"
+        t = T.get((fam, r["root_id"])) if fam else None
+        if t:
+            r["wall_s"] = r.get("wall_s") if r.get("wall_s") is not None else t["wall_s"]
+            r.update(cpu_s=r.get("cpu_s") or t["cpu_s"], calls=t["calls"], calls_detail=t["calls_detail"])
+        elif r["method"].startswith(("LEGOLAS", "MCTS:")): r["calls"] = 0
     with gzip.open(out / "R12_RESULTS_REGISTRY.jsonl.gz", "wt") as f:
         for r in recs: f.write(json.dumps(r) + "\n")
     # missing-cells matrix: final R12 method rows x 3D cohorts (seed 0 primary; extra seeds listed)

@@ -82,4 +82,37 @@ for f in glob.glob(f"{I}/pred_extra/*/*.jsonl"):
 for f in glob.glob(f"{I}/pred_extra/legolas_bs395_*/selection_*.json.txt"):
     for s in json.load(open(f)):  # every anytime checkpoint of the shared trace (t1..t300, final); registry/tables pick the point
         r12emit(s["root_id"], "LEGOLAS:" + s["arm"], "R10_freeze", 0, s["decision"], s.get("job"), s.get("m"), "blackwell", extra=dict(point=s["point"], sel_status=s["status"]))
+# ---- per-root planning wall / CPU / planning-time physics calls ("TIMING" rows, joined by build_registry.py) ----
+import csv as _csv
+def trow(fam, rid, wall, cpu, calls, detail, host):
+    out.write(json.dumps(dict(src="TIMING", fam=fam, root_id=rid, arm=fam, dom="3d", outcome=None, wall_s=wall, cpu_s=cpu, calls=calls, calls_detail=detail, plan_host=host)) + "\n")
+def an_stats(glob_pat, fam_fmt, host):
+    for f in glob.glob(glob_pat, recursive=True):
+        m = os.path.basename(os.path.dirname(f)).split("_")[0]
+        for l in open(f):
+            try: r = json.loads(l)
+            except ValueError: continue
+            ph = r.get("phys") or {}
+            trow(fam_fmt.format(m=m), r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), ph.get("physical_calls"),
+                 {k: ph.get(k) for k in ("transition_calls", "terminal_queries", "connector_calls", "grasp_attempts", "ref_plan_calls")}, host)
+an_stats(f"{W}/r11/bl_audit/rerun/part_*/*_b300/stats_3d.jsonl", "an_cap12:{m}", "gvlab2")
+an_stats(f"{I}/analytical/out_*/*/part_*/*_b300/stats_3d.jsonl", "an_cap12:{m}", "gvlab|laptop|gvlab2")
+for f in glob.glob(f"{I}/nor_out/*/*/stats*.jsonl"):
+    md = f.split("/")[-2]
+    for l in open(f):
+        try: r = json.loads(l)
+        except ValueError: continue
+        ph = r.get("phys") or {}
+        trow("nor_r12final:" + md, r["root_id"], ph.get("wall_s"), ph.get("cpu_s"), ph.get("physical_calls"),
+             {"terminal_queries": ph.get("terminal_queries"), "net_calls": r.get("net_calls")}, "gvlab|laptop")
+def reap_csv(pat, fam, host):
+    for f in glob.glob(pat, recursive=True):
+        for r in _csv.DictReader(open(f)):
+            rid = r["problem"][:-5] if r["problem"].endswith(".pddl") else r["problem"]
+            trow(fam, rid, float(r["wall_time"]) if r.get("wall_time") else None, None, int(r["mp_calls"]) if r.get("mp_calls") else None,
+                 {"mp_calls": r.get("mp_calls"), "total_filter_calls": r.get("total_filter_calls"), "expanded": r.get("expanded")}, host)
+reap_csv(f"{W}/r10/reap/out/test/chunk_*.csv", "reap_orig", "gvlab2")
+for d in ("comp99", "fresh", "fresh2"): reap_csv(f"{W}/r11/reap/out/{d}/chunk_*.csv", "reap_orig", "gvlab2")
+reap_csv(f"{I}/reap/out_orig12h/**/*__*.csv", "reap_orig", "blackwell")
+reap_csv(f"{I}/reap/out_armB/**/*__*.csv", "reap_armB_c03500", "blackwell")
 out.close()
