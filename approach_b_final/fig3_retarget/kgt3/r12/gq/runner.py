@@ -68,14 +68,16 @@ def main():
     except (OSError, ValueError): pass
     open(lockf, "w").write(str(os.getpid()))
     # recover orphans from a previous runner instance
+    jobs = {}  # name -> dict(p, lane, cpu, t0, temps, cmax, conc0, paused_s, pause_t, excl); p=None = adopted from a previous runner
     for n in sorted(os.listdir(f"{Q}/running")):
         st = f"{Q}/state/{n}.json"
-        try: pg = json.load(open(st))["pgid"]
-        except (OSError, ValueError, KeyError): pg = None
-        if pg and alive(pg): os.killpg(pg, signal.SIGTERM); time.sleep(2)
+        try: S = json.load(open(st)); pg = S["pgid"]
+        except (OSError, ValueError, KeyError): S, pg = {}, None
+        if pg and alive(pg):  # still running (own session): adopt it, no kill (runner restarts never lose work)
+            jobs[n] = dict(p=None, pgid=pg, lane=S.get("lane", 0), cpu=S.get("cpu"), t0=time.time(), start=S.get("start"), temps=[tctl()], cmax=1,
+                           conc0=0, paused_s=0.0, pause_t=None, excl=False); log(f"ADOPT {n} pgid={pg}"); continue
         os.replace(f"{Q}/running/{n}", f"{Q}/pending/{n}"); log(f"RECOVER {n} -> pending (previous runner died)")
     N = max(1, ctl_int("lanes_init", 2)); last_shrink = last_grow = time.time(); hot_since = None
-    jobs = {}  # name -> dict(p, lane, cpu, t0, temps, cmax, conc0, paused_s, pause_t, excl)
     log(f"START pid={os.getpid()} N={N} lane_cpus={LANE_CPUS}")
     hist = []  # (t, tctl)
     tick = 0
@@ -84,8 +86,11 @@ def main():
         T = tctl(); t = time.time(); hist.append((t, T)); hist = [h for h in hist if t - h[0] <= GROW_S]
         # reap finished jobs
         for n, j in list(jobs.items()):
-            pid, status, ru = os.wait4(j["p"].pid, os.WNOHANG)
             j["temps"].append(T); j["cmax"] = max(j["cmax"], len(jobs))
+            if j["p"] is None:  # adopted: no rusage / rc available
+                if alive(j["pgid"]): continue
+                os.replace(f"{Q}/running/{n}", f"{Q}/done/{n}"); del jobs[n]; log(f"END(adopted) {n} rc=unknown"); continue
+            pid, status, ru = os.wait4(j["p"].pid, os.WNOHANG)
             if pid == 0: continue
             rc = os.waitstatus_to_exitcode(status)
             ts = j["temps"]; dst = "done" if rc == 0 else "failed"
@@ -124,8 +129,18 @@ def main():
         stop = os.path.exists(f"{Q}/ctl/STOP")
         if stop and not jobs: log("STOP file present and idle -> exit"); os.remove(lockf); return
         excl_running = any(j["excl"] for j in jobs.values())
-        pend = sorted(p for p in os.listdir(f"{Q}/pending") if p.endswith(".sh"))
-        if not stop and pend and T < LAUNCH_MAX and len(jobs) < N and not excl_running:
+        pend = []
+        for p in sorted(os.listdir(f"{Q}/pending")):
+            if not p.endswith(".sh"): continue
+            try:  # "#GQ after=EPOCH": not before that time (idle verification sweeps re-submit themselves this way)
+                hd = open(f"{Q}/pending/{p}").read(4096); a = hd.split("#GQ after=")[1].split()[0] if "#GQ after=" in hd else "0"
+                if float(a) > time.time(): continue
+            except (OSError, ValueError, IndexError): pass
+            pend.append(p)
+        mem_ok = True
+        try: mem_ok = int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) / 1048576 >= float(os.environ.get("GQ_MEMMIN", 8))
+        except (OSError, IndexError, ValueError): pass
+        if not stop and pend and mem_ok and T < LAUNCH_MAX and len(jobs) < N and not excl_running:
             n = pend[0]
             try: excl = "#GQ exclusive" in open(f"{Q}/pending/{n}").read()
             except OSError: excl = False
