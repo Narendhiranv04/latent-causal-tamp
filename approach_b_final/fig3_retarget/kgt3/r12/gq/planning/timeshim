@@ -1,0 +1,6 @@
+#!/bin/bash
+# laptop stand-in for /usr/bin/time -f "%e %U %S" -o FILE CMD... (no GNU time on the laptop): runs CMD, writes "wall user sys" to FILE
+fmt=""; out=""; while [ $# -gt 0 ]; do case "$1" in -f) fmt=$2; shift 2;; -o) out=$2; shift 2;; *) break;; esac; done
+t0=$(date +%s.%N); "$@"; rc=$?; t1=$(date +%s.%N)
+read -r _ _ cu cs < <(times | tail -1 | tr -d 'ms' | awk '{print 0,0,$1,$2}')
+[ -n "$out" ] && python3 -c "print(round($t1-$t0,2),\"${cu:-0}\",\"${cs:-0}\")" > "$out"; exit $rc

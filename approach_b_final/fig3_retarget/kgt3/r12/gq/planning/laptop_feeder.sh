@@ -9,7 +9,7 @@ while [ ! -f $LQ/ctl/STOP ]; do
   np=$(ls $LQ/pending | wc -l); lanes=$(cat $LQ/ctl/max_lanes 2>/dev/null || echo 20); av=$(df --output=avail -k /home | tail -1)
   if [ $np -lt 3 ] && [ $av -gt 700000 ]; then
     for f in $(ssh gvlab "cd $GQ && for f in \$(ls pending | grep -E '^2_ie_(2bs|3fr)_(an|nor)_' | sort -r | head -3); do mv pending/\$f claimed_laptop/\$f 2>/dev/null && echo \$f; done"); do
-      n=${f%.sh}; ssh gvlab "cat $GQ/claimed_laptop/$f" | sed -e "s#$GM/#$LM/#g" -e 's#/usr/bin/time -f "%e %U %S" -o [^ ]*$(date +%s) ##'  > $LQ/jobsrc/$f
+      n=${f%.sh}; ssh gvlab "cat $GQ/claimed_laptop/$f" | sed -e "s#$GM/#$LM/#g" -e "s#/usr/bin/time #$LQ/timeshim #g"  > $LQ/jobsrc/$f
       cat > $LQ/pending/.t_$n <<JOB
 #!/bin/bash
 # laptop-run (timing host = laptop, co-loaded) of gvlab job $f
