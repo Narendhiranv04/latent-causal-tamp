@@ -1,0 +1,2112 @@
+{
+ "version": "R12_DATASET_INVENTORY_v1",
+ "built_utc": "2026-12-01T01:34:34Z",
+ "generator": "approach_b_final/fig3_retarget/kgt3/r12/inventory/build_inventory.py",
+ "scope_note": "read-only verification; nothing rebuilt. Counts are unique canonical scenes unless stated (samples / labels / roots / families kept distinct).",
+ "release": {
+  "id": "LEGOLAS_FINAL_v1",
+  "release_sha256": "a537366e78d42801a397c8b568fecbd8c96c8c752d09021345fb093548207270",
+  "physical": "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (52 MB)",
+  "seal_verified_gvlab2": "26/26 files match",
+  "seal_verified_laptop_copy": {
+   "OK": 20,
+   "absent_local": 6
+  },
+  "registry_rows": 9581,
+  "registry_unique_scene_ids": 9357,
+  "other_tracks_not_main": {
+   "2d|DEV_EXPOSED": 30,
+   "2d|EXCLUDE": 2,
+   "2d|POOL_TEST_UNUSED": 178,
+   "2d|QUARANTINE": 29,
+   "3d|DEV_EXPOSED": 20,
+   "3d|POOL_TEST_UNUSED": 30
+  }
+ },
+ "partitions": {
+  "2d|TRAIN": {
+   "n_unique_scenes": 3802,
+   "n_families": 3802,
+   "n_templates": 1547,
+   "split_file": "release/splits/train.jsonl",
+   "split_file_sha256": "136b8318f67f8ecd4dc24335b286a6f5bbe4a4e7200055678d657ed07a09fa0b",
+   "split_file_rows_this_domain": 3802,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/snapshot/abf_r10_70e8ec7db1d4c56b/data2d.jsonl",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_val10_2d.jsonl"
+   ],
+   "original_source": {
+    "ORIG_TRAIN": 3476,
+    "LOCAL": 608,
+    "Q2POOL_TRAIN": 922
+   },
+   "reason": {
+    "orig_split": 3199,
+    "local_family": 603
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 802,
+     "1": 560,
+     "2": 544,
+     "3": 665,
+     "NONE": 628,
+     "None": 603
+    },
+    "L_ref": {
+     "None": 3802
+    }
+   },
+   "exposure": "learning (all methods)",
+   "registry_exposure_field": {
+    "learning": 3802
+   },
+   "used_by": [
+    "R10 clean training (all LEGOLAS components)",
+    "baseline training: DISCO R1 86 (3D) / 128 (2D), NOR 1,766, REAP V4 train (1,478 solvable)"
+   ],
+   "needed_by": [
+    "REAP Arm B continuation (gvlab2 trainv4_r12B_final)",
+    "DISCO R12 R2B collection + fits (gvlab)"
+   ]
+  },
+  "2d|VAL": {
+   "n_unique_scenes": 917,
+   "n_families": 917,
+   "n_templates": 577,
+   "split_file": "release/splits/val.jsonl",
+   "split_file_sha256": "f764f0b1d1196fac2f24538ae8a50a08ed67160612559b94c41d42989d4f60d8",
+   "split_file_rows_this_domain": 917,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/snapshot/abf_r10_70e8ec7db1d4c56b/data2d.jsonl",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_val10_2d.jsonl"
+   ],
+   "original_source": {
+    "ORIG_VAL": 743,
+    "LOCAL": 218,
+    "Q2POOL_VAL": 186
+   },
+   "reason": {
+    "orig_split": 740,
+    "local_family": 177
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 187,
+     "1": 120,
+     "2": 117,
+     "3": 167,
+     "NONE": 149,
+     "None": 177
+    },
+    "L_ref": {
+     "None": 917
+    }
+   },
+   "exposure": "development / calibration / model selection (all learned methods)",
+   "registry_exposure_field": {
+    "learning": 917
+   },
+   "used_by": [
+    "R10 model selection/calibration (public_val10_{2d,3d})",
+    "DISCO/NOR checkpoint selection (snapshot val), REAP validation (split_v4 val 306 solvable)",
+    "R11 STOP_CAL (VAL bucket)",
+    "R12: NOR selection (364), DISCO dev-VAL (40 short), REAP validation dir (306)"
+   ],
+   "needed_by": [
+    "DISCO dev-VAL closed loop (103), NOR selection done, REAP validation; never pooled with TEST"
+   ]
+  },
+  "2d|TEST_SHORT_2D": {
+   "n_unique_scenes": 729,
+   "n_families": 729,
+   "n_templates": 572,
+   "split_file": "release/splits/test_short_2d.jsonl",
+   "split_file_sha256": "61e9f36ac45c3bb7268cab3cebc724cffe5bb8fb26155dd1b23726a6481ae85d",
+   "split_file_rows_this_domain": 729,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10u_2d.jsonl (planner inputs)"
+   ],
+   "original_source": {
+    "ORIG_TEST": 734
+   },
+   "reason": {
+    "orig_test": 729
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 185,
+     "1": 120,
+     "2": 117,
+     "3": 161,
+     "NONE": 146
+    },
+    "L_ref": {
+     "None": 729
+    }
+   },
+   "exposure": "held out from all training and selection, historically outcome-exposed (not blind)",
+   "registry_exposure_field": {
+    "HELD_OUT_FROM_ALL_TRAINING_AND_SELECTION; aggregate outcomes of earlier model generations viewed (V3-6 2026-11-16, V3.2 TEST)": 729
+   },
+   "used_by": [
+    "R10 short2d_r10u (22 LEGOLAS arms)",
+    "earlier 2D TEST evaluations (V3-6, V3.1-4, K<=3 ablation)"
+   ],
+   "needed_by": [
+    "reuse R10 2D ablations (no rerun)",
+    "Ordered vs Assignment MCTS 2D extension where the contract is supported"
+   ],
+   "cohort_list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/2d_TEST_SHORT.tsv",
+    "sha256": "901033e93375c8ee397544cc1e42b70307d68807d7b2167f0ff1759ff3632d95",
+    "n": 729
+   }
+  },
+  "2d|BENCH_SHORT_2D": {
+   "n_unique_scenes": 719,
+   "n_families": 719,
+   "n_templates": 541,
+   "split_file": "release/splits/bench_short_2d.jsonl",
+   "split_file_sha256": "144d4b8e819c84b3a195c0c6ade3134691315383869b9fce1a68eb8739336106",
+   "split_file_rows_this_domain": 719,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10u_2d.jsonl (planner inputs)"
+   ],
+   "original_source": {
+    "V34": 719
+   },
+   "reason": {
+    "track": 719
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 180,
+     "1": 116,
+     "2": 116,
+     "3": 162,
+     "NONE": 145
+    },
+    "L_ref": {
+     "None": 719
+    }
+   },
+   "exposure": "V3.4 supplementary benchmark, outcome-exposed; shares VAL factor templates (template level only)",
+   "registry_exposure_field": {
+    "V3.4 cohort evaluated in V3.4/R8A (outcomes viewed)": 719
+   },
+   "used_by": [
+    "V3.4/R8A",
+    "R10 short2d_r10u (22 LEGOLAS arms)"
+   ],
+   "needed_by": [
+    "reuse R10 2D ablations (no rerun)",
+    "Ordered vs Assignment MCTS 2D extension"
+   ],
+   "cohort_list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/2d_BENCH_SHORT.tsv",
+    "sha256": "cb0bfe0c1c170b2c96e07e6bd340d2694a9453c1293321b4800df2d0e85e9c08",
+    "n": 719
+   }
+  },
+  "2d|BENCH_COMP_3D": {
+   "n_unique_scenes": 0
+  },
+  "3d|TRAIN": {
+   "n_unique_scenes": 1859,
+   "n_families": 1859,
+   "n_templates": 871,
+   "split_file": "release/splits/train.jsonl",
+   "split_file_sha256": "136b8318f67f8ecd4dc24335b286a6f5bbe4a4e7200055678d657ed07a09fa0b",
+   "split_file_rows_this_domain": 1859,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/snapshot/abf_r10_70e8ec7db1d4c56b/data3d.jsonl",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_val10_3d.jsonl"
+   ],
+   "original_source": {
+    "ORIG_TRAIN": 1766,
+    "LOCAL": 216,
+    "Q2POOL_TRAIN": 182
+   },
+   "reason": {
+    "orig_split": 1766,
+    "local_family": 93
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 358,
+     "1": 251,
+     "2": 429,
+     "3": 440,
+     "NONE": 288,
+     "None": 93
+    },
+    "L_ref": {
+     "None": 1859
+    }
+   },
+   "exposure": "learning (all methods)",
+   "registry_exposure_field": {
+    "learning": 1859
+   },
+   "used_by": [
+    "R10 clean training (all LEGOLAS components)",
+    "baseline training: DISCO R1 86 (3D) / 128 (2D), NOR 1,766, REAP V4 train (1,478 solvable)"
+   ],
+   "needed_by": [
+    "REAP Arm B continuation (gvlab2 trainv4_r12B_final)",
+    "DISCO R12 R2B collection + fits (gvlab)"
+   ]
+  },
+  "3d|VAL": {
+   "n_unique_scenes": 402,
+   "n_families": 402,
+   "n_templates": 185,
+   "split_file": "release/splits/val.jsonl",
+   "split_file_sha256": "f764f0b1d1196fac2f24538ae8a50a08ed67160612559b94c41d42989d4f60d8",
+   "split_file_rows_this_domain": 402,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/snapshot/abf_r10_70e8ec7db1d4c56b/data3d.jsonl",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_val10_3d.jsonl"
+   ],
+   "original_source": {
+    "ORIG_VAL": 364,
+    "LOCAL": 96,
+    "Q2POOL_VAL": 27
+   },
+   "reason": {
+    "orig_split": 364,
+    "local_family": 38
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 86,
+     "1": 53,
+     "2": 97,
+     "3": 70,
+     "NONE": 58,
+     "None": 38
+    },
+    "L_ref": {
+     "None": 402
+    }
+   },
+   "exposure": "development / calibration / model selection (all learned methods)",
+   "registry_exposure_field": {
+    "learning": 402
+   },
+   "used_by": [
+    "R10 model selection/calibration (public_val10_{2d,3d})",
+    "DISCO/NOR checkpoint selection (snapshot val), REAP validation (split_v4 val 306 solvable)",
+    "R11 STOP_CAL (VAL bucket)",
+    "R12: NOR selection (364), DISCO dev-VAL (40 short), REAP validation dir (306)"
+   ],
+   "needed_by": [
+    "DISCO dev-VAL closed loop (103), NOR selection done, REAP validation; never pooled with TEST"
+   ]
+  },
+  "3d|TEST_SHORT_3D": {
+   "n_unique_scenes": 370,
+   "n_families": 370,
+   "n_templates": 175,
+   "split_file": "release/splits/test_short_3d.jsonl",
+   "split_file_sha256": "acc52deac7c76395f06527d154223ce3026353824f63d8c9c4d2aaf88ebef492",
+   "split_file_rows_this_domain": 370,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10t_3d.jsonl (planner inputs)"
+   ],
+   "original_source": {
+    "ORIG_TEST": 370
+   },
+   "reason": {
+    "orig_test": 370
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 67,
+     "1": 53,
+     "2": 86,
+     "3": 102,
+     "NONE": 62
+    },
+    "L_ref": {
+     "None": 370
+    }
+   },
+   "exposure": "held out from all training and selection, historically outcome-exposed (not blind)",
+   "registry_exposure_field": {
+    "HELD_OUT_FROM_ALL_TRAINING_AND_SELECTION; aggregate outcomes of earlier model generations viewed (V3-6 2026-11-16, V3.2 TEST)": 370
+   },
+   "used_by": [
+    "R10 short3d_r10u: 29 arms incl. LEGOLAS FINAL/ablations, DISCO s0-2, NOR (agg/short3d_r10u.json)",
+    "R10 short3d_r10t: analytical E-M4M/MO-SeGMan/MS-MCTS (300 s, 60 s cut), REAP 12h, FINAL",
+    "R11 MIXED-469 (GA-MCTS, ADAPT, REC-*, analytical/DISCO/NOR original adapters)",
+    "earlier: V3-6, V3.1-4, V3.2 E6, DISCO-Grid TEST, K<=3 ablation P6/P7"
+   ],
+   "needed_by": [
+    "R12 final 3D comparison (982): R12-retrained DISCO/NOR/REAP Arm B, LEGOLAS GA-MCTS/ADAPT/REC (reuse R11/R10 where unchanged)",
+    "Ordered vs Assignment MCTS (3D first)"
+   ],
+   "cohort_list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_TEST_SHORT.tsv",
+    "sha256": "4355b654fe27f2b4b605bb980f22db305d6d22fa0e382468b5be83e030039f94",
+    "n": 370
+   }
+  },
+  "3d|BENCH_SHORT_3D": {
+   "n_unique_scenes": 395,
+   "n_families": 395,
+   "n_templates": 181,
+   "split_file": "release/splits/bench_short_3d.jsonl",
+   "split_file_sha256": "69d8a4544e5ce02d94624fd97f6dc4f26d0e43db292af9d346c9c6ab971d936c",
+   "split_file_rows_this_domain": 395,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10u_3d.jsonl (planner inputs)"
+   ],
+   "original_source": {
+    "V34": 395
+   },
+   "reason": {
+    "track": 395
+   },
+   "reference_length": {
+    "K_legacy": {
+     "0": 93,
+     "1": 58,
+     "2": 106,
+     "3": 75,
+     "NONE": 63
+    },
+    "L_ref": {
+     "None": 395
+    }
+   },
+   "exposure": "V3.4 supplementary benchmark, outcome-exposed; shares VAL factor templates (template level only)",
+   "registry_exposure_field": {
+    "V3.4 cohort evaluated in V3.4/R8A (outcomes viewed)": 395
+   },
+   "used_by": [
+    "V3.4/R8A",
+    "R10 short3d_r10u (29 arms incl. DISCO s0-2, NOR); NOT run: analytical, REAP"
+   ],
+   "needed_by": [
+    "R12 final 3D comparison: ALL baselines (analytical + REAP never run here; DISCO/NOR only original K<=3)",
+    "Ordered vs Assignment MCTS (3D first)"
+   ],
+   "cohort_list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_BENCH_SHORT.tsv",
+    "sha256": "0951808d38464fb123d9c62573d43cbcdfd00f7e15580e0c21555d1c79417911",
+    "n": 395
+   }
+  },
+  "3d|BENCH_COMP_3D": {
+   "n_unique_scenes": 99,
+   "n_families": 99,
+   "n_templates": 0,
+   "split_file": "release/splits/bench_comp_3d.jsonl",
+   "split_file_sha256": "3bf36cab9aae6be318097b0141e8ff1ce82c029db64d7e61036930165c85cd6d",
+   "split_file_rows_this_domain": 99,
+   "storage": [
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1 (sealed); laptop copy fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release (registry/splits/provenance only)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r11/baselines/input/public_comp.jsonl + roots/ (planner inputs)",
+    "gvlab2:/home/projects/long-horizon/naren_workspace/r10/data/r8b (raw roots)"
+   ],
+   "original_source": {
+    "R8B": 99
+   },
+   "reason": {
+    "track": 99
+   },
+   "reference_length": {
+    "K_legacy": {
+     "None": 99
+    },
+    "L_ref": {
+     "4": 68,
+     "5": 31
+    }
+   },
+   "exposure": "R8B long-horizon benchmark, outcome-exposed; shares VAL factor templates (template level only)",
+   "registry_exposure_field": {
+    "R8B roster evaluated in R8C/R9 (outcomes viewed)": 99
+   },
+   "used_by": [
+    "R8C/R9",
+    "R10 comp3d (B0/GA/REC/H3/FLAT/G0/no-task/Y-only/CR)",
+    "R11 MIXED-469 + Table I(b) 117 (all methods incl. corrected analytical cap 12, DISCO/NOR Exp A/B, REAP native/ExpB)"
+   ],
+   "needed_by": [
+    "R12 final 3D comparison / 117 long benchmark: R12 DISCO/NOR/REAP Arm B rows",
+    "Ordered vs Assignment MCTS"
+   ],
+   "cohort_list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_BENCH_COMP.tsv",
+    "sha256": "8c6a711593bb6b36509ff931ccb7620e996bce81cfed5525a6f11179f9f0e645",
+    "n": 99
+   }
+  }
+ },
+ "supervision": {
+  "Q2": {
+   "samples": {
+    "2d": 198504,
+    "3d": 47240
+   },
+   "roots": {
+    "2d": 3839,
+    "3d": 1261
+   },
+   "files": {
+    "q2/q2_2d/features.npz": "ba94f7622502978f95b6ad1cc0cb8ae29cea3e74deda6747487b7790e654be79",
+    "q2/q2_2d/rows.json": "ab4adb1208c0e3614b136f7f4d25da3fb70fe52aa36f37033511e12185c87346",
+    "q2/q2_3d/features.npz": "e47193f4c017ee6115e0db905050804946e77b7100b39b1f3b5019796e3cdc26",
+    "q2/q2_3d/rows.json": "0e3c6dbc334524adbb9309945b0d781dad3c34a127c0fa272b04a48ad7346d2b"
+   },
+   "dropped": {
+    "2d": {
+     "kept": 198504,
+     "dropped": 39656
+    },
+    "3d": {
+     "kept": 47240,
+     "dropped": 7796
+    }
+   },
+   "storage": "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/q2"
+  },
+  "snapshot_abf_r10_70e8ec7db1d4c56b": {
+   "rows_by_split": {
+    "2d": {
+     "val": 740,
+     "train": 3199
+    },
+    "3d": {
+     "train": 1766,
+     "val": 364
+    }
+   },
+   "sha256": {
+    "data2d.jsonl": "d58fa992e0756bb5f8a099249d127a7803624399a062e9974ea1b4810d12f6b7",
+    "data3d.jsonl": "2c668ccf2f8764c5b94ed583c115089756e9d9d85af1c664a49e7be2497ed106"
+   }
+  },
+  "strict_local": {
+   "labels_release_report": {
+    "2d": "3,316 labels / 828 roots",
+    "3d": "2,318 labels / 312 roots"
+   },
+   "root_split_verified": {
+    "2d|EXCLUDE": 2,
+    "2d|TRAIN": 608,
+    "2d|VAL": 218,
+    "3d|TRAIN": 216,
+    "3d|VAL": 96
+   },
+   "stage_C_views_R10_CLEAN_TRAINING_REPORT": {
+    "3d": "TRAIN 535 / VAL 180 views",
+    "2d": "TRAIN 883 / VAL 362 views"
+   },
+   "corrections": "P4: 241 3D labels from original-VAL scenes -> local VAL; 313/406 follow template split; 11 2D labels (2 roots) EXCLUDE"
+  },
+  "views_map_to_partitions": {
+   "2d|snapshot": {
+    "n_roots": 3939,
+    "registry_partition": {
+     "VAL": 740,
+     "TRAIN": 3199
+    }
+   },
+   "2d|q2": {
+    "n_roots": 3839,
+    "registry_partition": {
+     "VAL": 743,
+     "TRAIN": 3096
+    }
+   },
+   "2d|local_split": {
+    "n_roots": 826,
+    "registry_partition": {
+     "VAL": 218,
+     "TRAIN": 608
+    }
+   },
+   "3d|snapshot": {
+    "n_roots": 2130,
+    "registry_partition": {
+     "TRAIN": 1766,
+     "VAL": 364
+    }
+   },
+   "3d|q2": {
+    "n_roots": 1261,
+    "registry_partition": {
+     "TRAIN": 1036,
+     "VAL": 225
+    }
+   },
+   "3d|local_split": {
+    "n_roots": 312,
+    "registry_partition": {
+     "TRAIN": 216,
+     "VAL": 96
+    }
+   }
+  },
+  "R12_long_corpus": {
+   "manifest": "approach_b_final/fig3_retarget/kgt3/r12/data/R12_DATASET_MANIFEST.json",
+   "sha256": "0d75c698a83eeee8d25dc664ebddcb08b39757282b10895e65ae91ef0c98c050",
+   "sha256_gvlab2_copy": "0d75c698a83eeee8d25dc664ebddcb08b39757282b10895e65ae91ef0c98c050 (read 2026-12-01 06:55Z)",
+   "counts": {
+    "TRAIN": {
+     "L4": 124,
+     "L5": 32
+    },
+    "VAL": {
+     "L4": 43,
+     "L5": 20
+    },
+    "TRAIN_families": 90,
+    "VAL_families": 43,
+    "dropped": 26
+   },
+   "dropped": {
+    "method_validation_root(amendment5)": 7,
+    "layout_duplicate_of": 13,
+    "VAL_family_cap": 6
+   },
+   "storage": {
+    "gvlab2": "~/naren_workspace/r12/data/roots/{train,val}/",
+    "blackwell": "~/r12/data/roots/{train,val}/",
+    "gvlab": "/home/nav/r12/data/roots/{train,val}/",
+    "laptop": "/home/naren/kgt3_runs/r12/data/roots/{train,val}/"
+   },
+   "label": "L = verified reference witness length; WITNESS_LEN_L_MIN_UNKNOWN; never a certified minimum"
+  }
+ },
+ "evaluation_3d": {
+  "cohorts": {
+   "TEST_SHORT": {
+    "n": 370,
+    "strata": {
+     "K1": 53,
+     "K3": 102,
+     "NONE": 62,
+     "K2": 86,
+     "K0": 67
+    },
+    "corrective": 241,
+    "exposure": "held out from all training and selection, historically outcome-exposed (not blind)",
+    "list": {
+     "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_TEST_SHORT.tsv",
+     "sha256": "4355b654fe27f2b4b605bb980f22db305d6d22fa0e382468b5be83e030039f94",
+     "n": 370
+    },
+    "planner_input": "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10t_3d.jsonl (also within public_r10u_3d.jsonl)"
+   },
+   "BENCH_SHORT": {
+    "n": 395,
+    "strata": {
+     "K2": 106,
+     "K3": 75,
+     "K0": 93,
+     "NONE": 63,
+     "K1": 58
+    },
+    "corrective": 239,
+    "exposure": "V3.4 supplementary benchmark, outcome-exposed; shares VAL factor templates (template level only)",
+    "list": {
+     "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_BENCH_SHORT.tsv",
+     "sha256": "0951808d38464fb123d9c62573d43cbcdfd00f7e15580e0c21555d1c79417911",
+     "n": 395
+    },
+    "planner_input": "gvlab2:/home/projects/long-horizon/naren_workspace/r10/k3eval/runs/public/public_r10u_3d.jsonl (track BENCH_SHORT)"
+   },
+   "BENCH_COMP": {
+    "n": 99,
+    "strata": {
+     "L4": 68,
+     "L5": 31
+    },
+    "corrective": 99,
+    "exposure": "R8B long-horizon benchmark, outcome-exposed; shares VAL factor templates (template level only)",
+    "list": {
+     "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_BENCH_COMP.tsv",
+     "sha256": "8c6a711593bb6b36509ff931ccb7620e996bce81cfed5525a6f11179f9f0e645",
+     "n": 99
+    },
+    "planner_input": "gvlab2:/home/projects/long-horizon/naren_workspace/r11/baselines/input/public_comp.jsonl + roots/*.json"
+   },
+   "FRESH": {
+    "n": 118,
+    "strata": {
+     "K0": 20,
+     "NONE": 20,
+     "L4": 12,
+     "K2": 20,
+     "K1": 20,
+     "L5": 6,
+     "K3": 20
+    },
+    "corrective": 78,
+    "exposure": "R11 fresh AUDIT/TEST: independent of R11 selection, now previously evaluated; templates = V3.4 VAL slot templates",
+    "list": {
+     "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_FRESH.tsv",
+     "sha256": "37c244479de76a86d9eb0af66dee514862610cdb7728837c19537b660636b228",
+     "n": 118
+    },
+    "planner_input": "gvlab2:/home/projects/long-horizon/naren_workspace/r11/fresh/PUBLIC_fresh.jsonl + roots/*.json (sanitized/ for baselines)",
+    "by_split": {
+     "AUDIT|K0": 7,
+     "AUDIT|NONE": 6,
+     "TEST|L4": 9,
+     "AUDIT|K2": 8,
+     "TEST|K2": 12,
+     "TEST|K1": 12,
+     "AUDIT|L5": 3,
+     "AUDIT|L4": 3,
+     "TEST|NONE": 14,
+     "AUDIT|K1": 8,
+     "TEST|K3": 12,
+     "TEST|L5": 3,
+     "AUDIT|K3": 8,
+     "TEST|K0": 13
+    }
+   }
+  },
+  "public_file_sha256": {
+   "r10t_3d": "89bf9ff6a381dbd4a03d026550b5d7638009cbbe99e264657ff4b333ba3cf053",
+   "r10u_3d": "db3e1f89f6f80615772eb89afe10300eff5e07d02bb9c8adfb9853ab7661b27c",
+   "r10u_2d": "987ff5be61e9ec906452a6e645a3f082d2d17185260da2086e656eedb6bd6f41",
+   "val10_2d": "dbebfc475c5e743e6662927a0284a3fecaee0febf7b57f07ed1c1e8e7d4c4e37",
+   "val10_3d": "705e5a5d57a7209e9236563375ed8692dae3bbf86d8904688b515c61f108bacb",
+   "comp99": "9e8d6a7e44abb05a50a1208c4f1ec2c979212f14e8ed8f2070d0249dc75da058",
+   "fresh118": "e285b678af795162aeaf70fd98c978bfd6adbb4efc37672949f74024284668b5",
+   "feas319": "45c7870a2fb31524e563f0c6116ff24b0509b498e8ea21678299efd1f39fa1ee",
+   "feas28": "31192f5ea004e968126027a7e588189e0a820b99bf0df635f5068763898f8c0f"
+  },
+  "roster_consistency": {
+   "r10t_3d==TEST_SHORT": true,
+   "r10u_3d==TEST_SHORT+BENCH_SHORT": true,
+   "public_comp==BENCH_COMP": true,
+   "r10u_2d==TEST_SHORT_2D+BENCH_SHORT_2D": true,
+   "public geom_fp == registry geom_fp (3D short)": true
+  },
+  "uniqueness_982": {
+   "n_scenes": 982,
+   "unique_root_id": 982,
+   "unique_geom_fp": 982,
+   "unique_sig": 982,
+   "cross_cohort_duplicates": {
+    "root_id": 0,
+    "geom_fp": 0,
+    "sig": 0,
+    "objsig": 0,
+    "inst_fp": 0
+   },
+   "object_multiset_shared_ids": {},
+   "fresh_vs_R10_registry": {
+    "geom_fp_in_registry": [
+     0,
+     []
+    ],
+    "object_multiset_in_registry": [
+     0,
+     {}
+    ],
+    "regex_family_in_registry": [
+     0,
+     {}
+    ]
+   },
+   "verdict": "CANONICAL_UNIQUE (no duplicate root id / geometry / layout signature across the 982)"
+  },
+  "long117": {
+   "definition": "99 BENCH_COMP + 18 FRESH_LONG (6 AUDIT + 12 TEST); not an additional dataset",
+   "list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_LONG117.tsv",
+    "sha256": "10c32cccb156fe821d9f2bda7ff164747d02bec566ca90041041562e9a35dd6f",
+    "n": 117
+   }
+  },
+  "pooled_reporting_rule": "report by cohort x reference length; pooled 982 only descriptively; NONE != proven infeasible; VAL never pooled with TEST"
+ },
+ "evaluation_2d": {
+  "TEST_SHORT": {
+   "n": 729,
+   "strata": {
+    "0": 185,
+    "1": 120,
+    "2": 117,
+    "3": 161,
+    "NONE": 146
+   },
+   "list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/2d_TEST_SHORT.tsv",
+    "sha256": "901033e93375c8ee397544cc1e42b70307d68807d7b2167f0ff1759ff3632d95",
+    "n": 729
+   }
+  },
+  "BENCH_SHORT": {
+   "n": 719,
+   "strata": {
+    "0": 180,
+    "1": 116,
+    "2": 116,
+    "3": 162,
+    "NONE": 145
+   },
+   "list": {
+    "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/2d_BENCH_SHORT.tsv",
+    "sha256": "cb0bfe0c1c170b2c96e07e6bd340d2694a9453c1293321b4800df2d0e85e9c08",
+    "n": 719
+   }
+  }
+ },
+ "feasibility_347": {
+  "track": "TEST_FEAS_3D annex (R10.5), separate from rearrangement evaluation",
+  "primary_certified": 319,
+  "unknown": 28,
+  "ledger": {
+   "path": "/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/annex_feas3d/private_feas3d.jsonl",
+   "sha256": "e2c64bf8e8d57f1c04fef127b2e465b6c2416fbeb9e2863e9041c0046f31ce6f",
+   "status": {
+    "POSITIVE": 113,
+    "NEGATIVE_CERTIFIED": 206,
+    "UNKNOWN": 28
+   },
+   "families": 137
+  },
+  "seal": {
+   "track": "TEST_FEAS_3D",
+   "sealed_utc": "2026-11-28T13:48:31Z",
+   "protocol_sha256": "302ae6d910a9f78a2811af929b4580e6f24ffd0529f9c23257a562c5d3121cfc",
+   "ledger_sha256": "269c2cf25ebc78e6c87191ed2eaa770a6d1fe4ee23f258254137e5e0653783c9",
+   "ledger_counts": {
+    "POSITIVE": 113,
+    "NEGATIVE_CERTIFIED": 206,
+    "REJECTED": 61,
+    "UNKNOWN": 28
+   },
+   "n_primary": 319,
+   "n_unknown": 28,
+   "n_pos": 113,
+   "n_neg_certified": 206,
+   "families": 137,
+   "files": {
+    "public_feas3d.jsonl": "45c7870a2fb31524e563f0c6116ff24b0509b498e8ea21678299efd1f39fa1ee",
+    "public_feas3d_unknown.jsonl": "31192f5ea004e968126027a7e588189e0a820b99bf0df635f5068763898f8c0f",
+    "private_feas3d.jsonl": "e2c64bf8e8d57f1c04fef127b2e465b6c2416fbeb9e2863e9041c0046f31ce6f"
+   },
+   "statement": "sealed before any feasibility predictor was run on these scenes"
+  },
+  "results": "reports/r10/feas/FEAS_INDEPENDENT.json",
+  "storage": "gvlab2:/home/projects/long-horizon/naren_workspace/r10/release/LEGOLAS_FINAL_v1/annex_feas3d + gvlab2:/home/projects/long-horizon/naren_workspace/r10/feas/run/roots",
+  "list": {
+   "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_TEST_FEAS.tsv",
+   "sha256": "bcf046e06192b98f73eab6a8a10fe24b7bb359a40b7beabe9d2940b195b3beac",
+   "n": 347
+  },
+  "overlap_with_982_geometry": 0,
+  "overlap_with_registry_geometry": 0
+ },
+ "r12_test_21_excluded": {
+  "status": "preserved, EXCLUDED from the final protocol (directive 4)",
+  "storage": "blackwell:~/r12/data/derT/roots (+ ledger_r8b.jsonl; parents ~/r12/data/gen/genT)",
+  "list": {
+   "file": "approach_b_final/fig3_retarget/kgt3/r12/inventory/cohorts/3d_R12TEST21_EXCLUDED.tsv",
+   "sha256": "f428fcb352d414cc3ba22e0df5a6fe8fd86a2bfea3890450af1d4fcc8386df3a",
+   "n": 21
+  },
+  "strata": {
+   "L4": 14,
+   "L5": 7
+  }
+ },
+ "methods_3d": {
+  "LEGOLAS_R10_freeze": {
+   "description": "cVAE + X/Y (R10_MODEL_FREEZE), snapshot abf_r10_70e8ec7db1d4c56b + Q2 + strict local labels; selection on VAL only",
+   "train": {
+    "n_roots": 2041,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 2041
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 429,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 429
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "DISCO_original_R1": {
+   "description": "frozen R1_ALL_succonly s0-2 (56b71743e9): 86 3D TRAIN roots (disco-final-scale-v1 cohort_3d.json); selection = snapshot 3D VAL",
+   "train": {
+    "n_roots": 86,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 86
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 364,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 364
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "DISCO_R11_ExpB": {
+   "description": "R0 86 + R1 86 + 79 Exp B trees",
+   "train": {
+    "n_roots": 165,
+    "unmapped_to_registry": 61,
+    "unmapped_examples": [
+     "3ds66-r11x-w0002-s000-r8bk4j0",
+     "3ds66-r11y-w0003-s000-r8bk4j1",
+     "3ds66-r11y-w0003-s000-r8bk4j1-k5j2",
+     "3ds66-r11x-w0003-s000-r8bk4j1",
+     "3ds66-r11x-w0003-s000-r8bk4j0"
+    ],
+    "registry_partitions": {
+     "TRAIN": 86,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 61,
+     "DEV_EXPOSED": 11,
+     "VAL": 7
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 5
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 364,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 364
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 7,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11,
+    "VAL": 7
+   }
+  },
+  "DISCO_R12_ArmA": {
+   "description": "R12 Arm A: 86 short roots (r1_short_roots.txt); dev-VAL 40 short snapshot-VAL + 63 R12 long VAL",
+   "train": {
+    "n_roots": 86,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 86
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 103,
+    "unmapped_to_registry": 63,
+    "unmapped_examples": [
+     "3ds66-lap3-w0051-s019-r8bk4j0",
+     "3ds66-lap3-w0051-s020-r8bk4j1",
+     "3ds66-lap3-w0051-s020-r8bk4j2-k5j2",
+     "3ds66-lap3-w0092-s013-r8bk4j3",
+     "3ds66-lap3-w0092-s013-r8bk4j3-k5j0"
+    ],
+    "registry_partitions": {
+     "VAL": 40,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 63
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 37
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "DISCO_R12_ArmB": {
+   "description": "R12 Arm B: armB_roots.txt 86 short + 156 R12 TRAIN long; same dev-VAL",
+   "train": {
+    "n_roots": 242,
+    "unmapped_to_registry": 145,
+    "unmapped_examples": [
+     "3ds66-k45d-srv3-w0078-s012-v2j1",
+     "3ds66-lap3-w0047-s003-r8bk4j1",
+     "3ds66-lap3-w0047-s015-r8bk4j0",
+     "3ds66-lap3-w0047-s015-r8bk4j0-k5j3",
+     "3ds66-lap3-w0051-s000-r8bk4j1"
+    ],
+    "registry_partitions": {
+     "TRAIN": 86,
+     "DEV_EXPOSED": 11,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 145
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 103,
+    "unmapped_to_registry": 63,
+    "unmapped_examples": [
+     "3ds66-lap3-w0051-s019-r8bk4j0",
+     "3ds66-lap3-w0051-s020-r8bk4j1",
+     "3ds66-lap3-w0051-s020-r8bk4j2-k5j2",
+     "3ds66-lap3-w0092-s013-r8bk4j3",
+     "3ds66-lap3-w0092-s013-r8bk4j3-k5j0"
+    ],
+    "registry_partitions": {
+     "VAL": 40,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 63
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 37
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11
+   }
+  },
+  "NOR_original_full_s0": {
+   "description": "1,766 snapshot 3D TRAIN roots (homotopy_3d_train.jsonl), selection 364 snapshot VAL",
+   "train": {
+    "n_roots": 1766,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 1766
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 364,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 364
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "NOR_R11_ExpB": {
+   "description": "1,766 + 79 Exp B roots",
+   "train": {
+    "n_roots": 1845,
+    "unmapped_to_registry": 61,
+    "unmapped_examples": [
+     "3ds66-r11x-w0002-s000-r8bk4j0",
+     "3ds66-r11y-w0003-s000-r8bk4j1",
+     "3ds66-r11y-w0003-s000-r8bk4j1-k5j2",
+     "3ds66-r11x-w0003-s000-r8bk4j1",
+     "3ds66-r11x-w0003-s000-r8bk4j0"
+    ],
+    "registry_partitions": {
+     "TRAIN": 1766,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 61,
+     "DEV_EXPOSED": 11,
+     "VAL": 7
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 5
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 364,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 364
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 7,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11,
+    "VAL": 7
+   }
+  },
+  "NOR_R12_r12final_A": {
+   "description": "Blackwell ~/r12/nor/models/r12final/A_s0-2: 1,766 short; VAL 364 + 63 long",
+   "train": {
+    "n_roots": 1766,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 1766
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 427,
+    "unmapped_to_registry": 63,
+    "unmapped_examples": [
+     "3ds66-lap3-w0051-s019-r8bk4j0",
+     "3ds66-lap3-w0051-s020-r8bk4j1",
+     "3ds66-lap3-w0051-s020-r8bk4j2-k5j2",
+     "3ds66-lap3-w0092-s013-r8bk4j3-k5j0",
+     "3ds66-lap3-w0092-s013-r8bk4j3"
+    ],
+    "registry_partitions": {
+     "VAL": 364,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 63
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "NOR_R12_r12final_B": {
+   "description": "Blackwell ~/r12/nor/models/r12final/B_s0-2: 1,766 short + 156 R12 TRAIN long; VAL 364 + 63",
+   "train": {
+    "n_roots": 1922,
+    "unmapped_to_registry": 145,
+    "unmapped_examples": [
+     "3ds66-k45d-srv3-w0078-s012-v2j1",
+     "3ds66-lap3-w0047-s003-r8bk4j1",
+     "3ds66-lap3-w0047-s015-r8bk4j0-k5j3",
+     "3ds66-lap3-w0047-s015-r8bk4j0",
+     "3ds66-lap3-w0051-s000-r8bk4j1"
+    ],
+    "registry_partitions": {
+     "TRAIN": 1766,
+     "DEV_EXPOSED": 11,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 145
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 427,
+    "unmapped_to_registry": 63,
+    "unmapped_examples": [
+     "3ds66-lap3-w0051-s019-r8bk4j0",
+     "3ds66-lap3-w0051-s020-r8bk4j1",
+     "3ds66-lap3-w0051-s020-r8bk4j2-k5j2",
+     "3ds66-lap3-w0092-s013-r8bk4j3-k5j0",
+     "3ds66-lap3-w0092-s013-r8bk4j3"
+    ],
+    "registry_partitions": {
+     "VAL": 364,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 63
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 181
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11
+   }
+  },
+  "REAP_original_12h": {
+   "description": "reap_shelf66_scratch_v4_s1_12h; logs: data_path=trainv4_all_solvable (seg1-4); ancestor v2 on trainv4_n600_solvable (union listed)",
+   "train": {
+    "n_roots": 1478,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "TRAIN": 1478
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 306,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 306
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 165
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {}
+  },
+  "REAP_R11_ExpB": {
+   "description": "Q-only fine-tune on trainv4_expB (1,478 + 79)",
+   "train": {
+    "n_roots": 1557,
+    "unmapped_to_registry": 61,
+    "unmapped_examples": [
+     "3ds66-k45d-k45-b2c2-035-v2j7",
+     "3ds66-k45d-k45-b2c2-146-v2j7",
+     "3ds66-k45d-srv3-w0078-s012-v2j1",
+     "3ds66-lap3-w0051-s013",
+     "3ds66-r11g-w0007-s000-r8bk4j0"
+    ],
+    "registry_partitions": {
+     "DEV_EXPOSED": 11,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 61,
+     "TRAIN": 1478,
+     "VAL": 7
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 5
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 306,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 306
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 165
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11,
+    "VAL": 7
+   }
+  },
+  "REAP_R12_ArmB": {
+   "description": "continuation of orig_12h on trainv4_r12B_s1b (stage 1, 187 chunks) then trainv4_r12B_final (1,478 + 156); union listed",
+   "train": {
+    "n_roots": 1636,
+    "unmapped_to_registry": 147,
+    "unmapped_examples": [
+     "3ds66-k45d-srv3-w0078-s012-v2j1",
+     "3ds66-lap3-w0047-s003-r8bk4j1",
+     "3ds66-lap3-w0047-s015-r8bk4j0",
+     "3ds66-lap3-w0047-s015-r8bk4j0-k5j3",
+     "3ds66-lap3-w0051-s000-r8bk4j1"
+    ],
+    "registry_partitions": {
+     "DEV_EXPOSED": 11,
+     "NOT_IN_REGISTRY(long/R11/R12 root)": 147,
+     "TRAIN": 1478
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 306,
+    "unmapped_to_registry": 0,
+    "unmapped_examples": [],
+    "registry_partitions": {
+     "VAL": 306
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "BENCH_SHORT": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 165
+     },
+     "BENCH_COMP": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     },
+     "FRESH": {
+      "n_leak_ids": 0,
+      "leak": {},
+      "template_overlap_reported_only": 0
+     }
+    }
+   },
+   "train_val_overlap": 0,
+   "train_uses_nonTRAIN_partitions": {
+    "DEV_EXPOSED": 11
+   }
+  },
+  "ANALYTICAL": {
+   "description": "E-M4M / MO-SeGMan / MS-MCTS: no training, no learned selection",
+   "train": null,
+   "val": null
+  }
+ },
+ "methods_2d": {
+  "LEGOLAS_R10_freeze": {
+   "train": {
+    "n_roots": 4807,
+    "unmapped": 0,
+    "registry_partitions": {
+     "TRAIN": 6903
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     },
+     "BENCH_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     }
+    }
+   },
+   "val": {
+    "n_roots": 917,
+    "unmapped": 0,
+    "registry_partitions": {
+     "VAL": 958
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     },
+     "BENCH_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     }
+    }
+   }
+  },
+  "DISCO_original_R1_2d": {
+   "train": {
+    "n_roots": 128,
+    "unmapped": 0,
+    "registry_partitions": {
+     "TRAIN": 125,
+     "QUARANTINE": 3
+    },
+    "per_cohort": {
+     "TEST_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     },
+     "BENCH_SHORT": {
+      "family_hits": 0,
+      "geometry_hits": 0
+     }
+    }
+   },
+   "quarantined_roots": {
+    "D2H_cf0b8736f8": [
+     [
+      "QUARANTINE",
+      "VAL_LINK"
+     ]
+    ],
+    "D2H_8eed2ca10a": [
+     [
+      "QUARANTINE",
+      "VAL_LINK"
+     ]
+    ],
+    "D2H_f0b8b4504b": [
+     [
+      "QUARANTINE",
+      "VAL_LINK"
+     ]
+    ]
+   }
+  },
+  "note": "NOR/REAP/analytical: no 2D rearrangement baseline runs in R10-R12 records checked here (NOR 2D VAL-only in Nov-18 baseline; not used in final tables)"
+ },
+ "leak_checker_positive_control": {
+  "ids": [
+   "3ds66-lap-w0014-s019",
+   "3ds66-lap-w0015-s007",
+   "3ds66-lap3-w0047-s013",
+   "3ds66-fc34gv-w0909-s000",
+   "D3_V34GIR2_K3_REPARK_dcd20c96d5",
+   "3ds66-r8bl-w0032-s003-r8bk4j0",
+   "3ds66-r8bg-w0035-s001-r8bk4j1",
+   "3ds66-r11s-w0000-s002",
+   "3ds66-r11nt-w0000-s001"
+  ],
+  "flagged_per_cohort": {
+   "TEST_SHORT": 3,
+   "BENCH_SHORT": 2,
+   "BENCH_COMP": 2,
+   "FRESH": 2
+  }
+ },
+ "v4_split_identity": {
+  "v4_test_eq_TEST_SHORT_3D (via layout_root_id)": 370,
+  "v4_train_in_registry_TRAIN": 1766,
+  "v4_val_in_registry_VAL": 364
+ },
+ "leakage_flags": [],
+ "learning_side_flags": [
+  {
+   "method": "DISCO_R11_ExpB",
+   "kind": "TRAIN uses R10 VAL scenes (selection-side contamination, not test leakage)",
+   "n": 7,
+   "ids": [
+    "3ds66-lapNt-w0000-s019",
+    "3ds66-srvNt-w0003-s021",
+    "3ds66-srvNt-w0005-s004",
+    "3ds66-srvNt-w0011-s022",
+    "3ds66-srvNt-w0014-s017",
+    "D3H_GVLAB4_a64ab8b1d4",
+    "D3H_GVLAB_92e6ce4c04"
+   ]
+  },
+  {
+   "method": "DISCO_R11_ExpB",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "DISCO_R12_ArmB",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "NOR_R11_ExpB",
+   "kind": "TRAIN uses R10 VAL scenes (selection-side contamination, not test leakage)",
+   "n": 7,
+   "ids": [
+    "3ds66-lapNt-w0000-s019",
+    "3ds66-srvNt-w0003-s021",
+    "3ds66-srvNt-w0005-s004",
+    "3ds66-srvNt-w0011-s022",
+    "3ds66-srvNt-w0014-s017",
+    "D3H_GVLAB4_a64ab8b1d4",
+    "D3H_GVLAB_92e6ce4c04"
+   ]
+  },
+  {
+   "method": "NOR_R11_ExpB",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "NOR_R12_r12final_B",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "REAP_R11_ExpB",
+   "kind": "TRAIN uses R10 VAL scenes (selection-side contamination, not test leakage)",
+   "n": 7,
+   "ids": [
+    "3ds66-lapNt-w0000-s019",
+    "3ds66-srvNt-w0003-s021",
+    "3ds66-srvNt-w0005-s004",
+    "3ds66-srvNt-w0011-s022",
+    "3ds66-srvNt-w0014-s017",
+    "D3H_GVLAB4_a64ab8b1d4",
+    "D3H_GVLAB_92e6ce4c04"
+   ]
+  },
+  {
+   "method": "REAP_R11_ExpB",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "REAP_R12_ArmB",
+   "kind": "TRAIN uses R12 long-VAL roots",
+   "n": 2,
+   "ids": [
+    "3ds66-lap3-w0151-s013-r8bk4j4",
+    "3ds66-lap3-w0151-s013-r8bk4j4-k5j2"
+   ]
+  },
+  {
+   "method": "REAP_R12_ArmB",
+   "kind": "TRAIN uses DEV_EXPOSED (LEGOLAS k45 development panel / STOP_DEV) roots; not an evaluation cohort",
+   "n": 11,
+   "ids": [
+    "3ds66-k45-b2c2-148",
+    "3ds66-k45d-k45-b2c2-035-v2j1",
+    "3ds66-k45d-k45-b2c2-146-v2j1",
+    "3ds66-k45d-srv3-w0059-s014-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0068-s023-k4v2j0-k5v2j3",
+    "3ds66-k45d-srv3-w0075-s019-k4v2j0-k5v2j3",
+    "3ds66-srv-w0003-s004",
+    "3ds66-srv3-w0078-s012",
+    "3ds66-srv3-w0101-s007",
+    "3ds66-srvNt-w0009-s012",
+    "3ds66-srvNt-w0013-s010"
+   ]
+  },
+  {
+   "method": "DISCO_R12_ArmB",
+   "kind": "R1 trees exist for R12 VAL roots (collected in stage 1 before the VAL top-up); r12_fit.py filters by --roots, so they enter a fit only if the fit's roots file lists them (armB_roots.txt does not)",
+   "n": 2,
+   "ids": [
+    "3ds66-lap3-w0151-s013-r8bk4j4",
+    "3ds66-lap3-w0151-s013-r8bk4j4-k5j2"
+   ]
+  }
+ ],
+ "leakage_summary": [
+  "none"
+ ],
+ "notes": [],
+ "directive_checks": {
+  "R10 main partitions total (directive 9,292)": 9292,
+  "Q2 retained samples 2D/3D (198,504 / 47,240)": [
+   198504,
+   47240
+  ],
+  "Q2 roots 2D/3D (release report: 4,620 / 1,465 before restriction)": [
+   3839,
+   1261
+  ],
+  "local supervision root split 2D TRAIN/VAL/EXCLUDE, 3D TRAIN/VAL (608/218/2, 216/96)": {
+   "2d|EXCLUDE": 2,
+   "2d|TRAIN": 608,
+   "2d|VAL": 218,
+   "3d|TRAIN": 216,
+   "3d|VAL": 96
+  },
+  "TEST_SHORT_3D strata (67/53/86/102/62)": {
+   "K1": 53,
+   "K3": 102,
+   "NONE": 62,
+   "K2": 86,
+   "K0": 67
+  },
+  "BENCH_SHORT_3D strata (93/58/106/75/63)": {
+   "K2": 106,
+   "K3": 75,
+   "K0": 93,
+   "NONE": 63,
+   "K1": 58
+  },
+  "corrective TEST_SHORT/BENCH_SHORT (241/239)": [
+   241,
+   239
+  ],
+  "BENCH_COMP L_ref (68 L4 / 31 L5)": {
+   "L4": 68,
+   "L5": 31
+  },
+  "fresh118 strata": {
+   "K0": 20,
+   "NONE": 20,
+   "L4": 12,
+   "K2": 20,
+   "K1": 20,
+   "L5": 6,
+   "K3": 20
+  },
+  "fresh118 split (directive/R11 report AUDIT 49 / TEST 69)": {
+   "AUDIT": 43,
+   "TEST": 75
+  },
+  "fresh long (18 = L4 12 / L5 6)": 18,
+  "LONG117 = 99 + 18": 117,
+  "3D eval total (982)": 982,
+  "2D eval total (1,448)": 1448,
+  "TEST_FEAS_3D (319 + 28 = 347)": [
+   319,
+   28
+  ],
+  "TEST_FEAS_3D ledger status": {
+   "POSITIVE": 113,
+   "NEGATIVE_CERTIFIED": 206,
+   "UNKNOWN": 28
+  },
+  "R12 TEST roots preserved+excluded (21)": 21,
+  "R12 corpus TRAIN/VAL (156/63)": [
+   156,
+   63
+  ],
+  "TEST_SHORT_2D strata (185/120/117/161/146)": {
+   "0": 185,
+   "1": 120,
+   "2": 117,
+   "3": 161,
+   "NONE": 146
+  },
+  "BENCH_SHORT_2D strata (180/116/116/162/145)": {
+   "0": 180,
+   "1": 116,
+   "2": 116,
+   "3": 162,
+   "NONE": 145
+  }
+ },
+ "discrepancies": [
+  "REAP R12 Arm B stage-1 (trainv4_r12B_s1b, 187 chunks) contains 2 roots not in the final trainv4_r12B_final: ['3ds66-lap3-w0151-s013-r8bk4j4', '3ds66-lap3-w0151-s013-r8bk4j4-k5j2']",
+  "DISCO R12 trees/R1 has 2 root trees not in armB_roots.txt (collected, check fit inputs): ['3ds66-lap3-w0151-s013-r8bk4j4', '3ds66-lap3-w0151-s013-r8bk4j4-k5j2']",
+  "fresh118 split: sealed PRIVATE_fresh.json/FRESH_AUDIT.json/FRESH_TEST.json give AUDIT 43 / TEST 75 (SEAL.json counts agree); R11_FINAL_REPORT.md section 3 text says AUDIT 49 / TEST 69 (text error; per-root records are 43/75)",
+  "REAP original 12h provenance: MODEL_INFO.json text says '600 class-proportional roots + 50 val' but its train_data path and every seg1-4 log data_path is trainv4_all_solvable (1,478 train / 306 validation); config.yaml domain_path points at trainv4_n600_solvable (ancestor v2 run). BASELINE_AUDIT_REPORT.md section 8 repeats '600 + 50'. Both sets are split_v4 TRAIN/VAL only, so no evaluation exposure either way.",
+  "Local supervision label counts (3,316 2D / 2,318 3D) are not materialized in the release (labels are rebuilt by xlearn.build at train time); only the root-level split (views/local_split.json, sealed) was verified here.",
+  "Registry has 9,581 rows / 9,357 unique scene_ids: POOL_TEST_UNUSED (208) re-lists TEST_SHORT scenes (Q2 pool test roots, physically absent from Q2), QUARANTINE re-lists 14 VAL scenes (their quarantined TRAIN twin) and 2 EXCLUDE scenes; the 5 main partitions are disjoint (9,292 unique)."
+ ],
+ "sources_sha256": {
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release/R10_DATASET_SEAL.json": "0bc3adeaf4b99c84df22c14a3db3c634d82892ea526d98f61f7f770fe02c8d5d",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release/registry.jsonl": "b917184d3ad1aa014fe0f310076a7ce3c04d04f0f3586bcce883a7673b41c2d7",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release/provenance/partition_ledger.json": "0f076e37c28ad24dcfdd474a0bae0d7800a3f5df4ed96477c9b673da1e0c8249",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release/provenance/local_family_partition.json": "e34f05b1d245b9919e94d88a630a35cad5a95702e4872d7c6c6767e634b787ee",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/release/views/local_split.json": "0333adf8f1b2275d29ca3412fae88c33486952f15c17e5eb35124966ac034c6b",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/R10_PROTOCOL_FREEZE.json": "1d0a40e48cb55a7d89bb39178e0e57ff53c462635a240c4877c980467857e869",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/R10_DATASET_RELEASE_REPORT.md": "b5fea69c295cc7038cbbaba2c79bd1027cb0a63b0825d7adda20f972bde7132b",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/R10_DATASET_CARD.md": "08f9a940f49d7719f6f75b0f966a0fc6d4c608a3050d4fcb2f81a9fedbdf67ef",
+  "fig3/approach_b_final/fig3_retarget/kgt3/reports/r10/R10_FINAL_CONSOLIDATED_REPORT.md": "290f2d7063d423ea869ecfa03e586346bd7f28546f52bb7e84d13828f43d0aaf",
+  "r11/approach_b_final/fig3_retarget/kgt3/r11/reports/a3_fresh/final/PRIVATE_fresh.json": "fa93c2839c4691156b40f768acf2bf76215f53115f7ea16190f92397a2c1a183",
+  "r11/approach_b_final/fig3_retarget/kgt3/r11/reports/a3_fresh/final/PUBLIC_fresh.jsonl": "e285b678af795162aeaf70fd98c978bfd6adbb4efc37672949f74024284668b5",
+  "r11/approach_b_final/fig3_retarget/kgt3/r11/R11_FINAL_REPORT.md": "15d2a928a46221064fc1df6200a0a573b85309d56ab7071f807c27cc17b4f0ff",
+  "r11/approach_b_final/fig3_retarget/kgt3/r11/R11_A2_COHORT_FREEZE.json": "b4a2b4edf9fe3f0eff0de1d1d111bec942b148c1804f121ad6c94178d35afe42",
+  "r11/approach_b_final/fig3_retarget/kgt3/r11/R11_A3_COHORT_AMENDMENT.md": "e45fa8dad7248de8c82b6cd8909858603f99188c7000d95e052f732804d63a20",
+  "r12/approach_b_final/fig3_retarget/kgt3/r12/data/R12_DATASET_MANIFEST.json": "0d75c698a83eeee8d25dc664ebddcb08b39757282b10895e65ae91ef0c98c050",
+  "r11-baseline-audit/approach_b_final/fig3_retarget/kgt3/r11/baseline_audit/expB/EXPB_TRAINING_SET.json": "c68be5fc7f335db6507ca6ace137c02e6cf17912571103ff99069d6e14a1e27a",
+  "r11-baseline-audit/approach_b_final/fig3_retarget/kgt3/r11/BASELINE_AUDIT_REPORT.md": "4493195c1232fe0457e406d03974dab9fb503423e0740db629b25d4bcdd511db",
+  "disco-grid-stage2/baselines/disco_grid/reports/final/cohort_3d.json": "affd7c3261420de532a50d86e60701b1c111ab7d696e0917ad7fe8077c6fab3e",
+  "disco-grid-stage2/baselines/disco_grid/reports/final/cohort_2d.json": "48cbecd205b2efbf5498e576b186ae0d678e95e17fc5dae7f949222f2a9b3db8"
+ },
+ "remote_cache": {
+  "disco.json.gz": "f6ea86df7547037c110db6c64b86bd588c6bc7373fa77938f2c7a7e038343d0e",
+  "g2.json.gz": "a114278ca249530706b28cda3c16c999d6dc4af425ebe6e917f0d48d8add03c4",
+  "nor.json.gz": "6cb4d6e08cd3a84470850271f21be32c107fc17e99deb2433373d852c46c382a",
+  "snapmap.json.gz": "86ef9ec73e031871ca7b54e748712e02fbcc0ca428ca2b8ffc6b656fcd7e23e5"
+ }
+}
