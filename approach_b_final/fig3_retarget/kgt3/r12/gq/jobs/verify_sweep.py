@@ -11,9 +11,14 @@ Output ledger r12/ie/verify/phys_<host>_s<k>.jsonl (each record gets "host").  R
 Idle (no new keys): re-submits itself with '#GQ after=<now+300>' instead of holding a lane."""
 import glob, hashlib, json, os, socket, subprocess, sys, time
 MR = os.environ.get("VS_MIRROR", ""); HOST = socket.gethostname().split(".")[0]
-k, n = map(int, os.environ.get("VS_SHARD", "0/1").split("/")); REV = os.environ.get("VS_REVERSE") == "1"
+k, n = map(int, os.environ.get("VS_SHARD", "0/1").split("/")); sj, sm = map(int, os.environ.get("VS_SUB", "0/1").split("/")); REV = os.environ.get("VS_REVERSE") == "1"
 W = MR + "/home/projects/long-horizon/naren_workspace"; I = f"{W}/r12/ie"; V = f"{I}/verify"; Q = os.environ.get("GQ", f"{W}/r12/gq")
 os.makedirs(V, exist_ok=True)
+def mine(key):  # shard k/n of sha256(key), optionally sub-shard j/m of it (VS_SUB) for hosts with many lanes
+    h = int(hashlib.sha256(key.encode()).hexdigest(), 16)
+    return h % n == k and (h // n) % sm == sj
+
+
 def fix(p):  # map a gvlab2 path, or another host's mirror path, to this host's mirror
     for pre in ("/home/user1/r12/gqp/m", "/home/nav/r12/gqp/m", "/home/naren/kgt3_runs/r12/lm"):
         if p.startswith(pre + "/home/projects/"): p = p[len(pre):]; break
@@ -77,7 +82,7 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
                 b = [int(x) for x in r.get("bounds") or [len(order)]]
                 assert b == sorted(set(b)) and b[-1] == len(order) and b[0] >= 1, f"bad bounds {rid} {b}"
                 key = f"R11B|{rid}|{json.dumps(order)}" if b == [len(order)] else f"R12P|{rid}|{json.dumps(order)}|{json.dumps(b)}"
-                if key in seen or key in done or int(hashlib.sha256(key.encode()).hexdigest(), 16) % n != k: continue
+                if key in seen or key in done or not mine(key): continue
                 seen.add(key); path = fix(P[rid]); rec = json.load(open(path))
                 jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": b, "y": {"target": "t0", "goal": rec["goal"]}})
     for f in sorted(glob.glob(f"{I}/pred_extra/*/jobs*.json")):
@@ -86,14 +91,14 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
         except ValueError: JL = []  # inbox job list mid-copy: next sweep
         for j in JL:
             key = j["key"]
-            if key in seen or key in done or int(hashlib.sha256(key.encode()).hexdigest(), 16) % n != k: continue
+            if key in seen or key in done or not mine(key): continue
             seen.add(key); jobs.append({**j, "path": fix(j["path"])})
 if REV: jobs.reverse()
-print(HOST, f"shard {k}/{n}", "new verification jobs", len(jobs), flush=True)
+print(HOST, f"shard {k}/{n} sub {sj}/{sm}", "new verification jobs", len(jobs), flush=True)
 rc = 0
 if jobs:
-    jf = f"{V}/jobs_{HOST}_s{k}_{time.strftime('%Y%m%dT%H%M%S')}.json"; json.dump(jobs, open(jf, "w"))
-    out = f"{V}/phys_{HOST}_s{k}.jsonl"; before = sum(1 for _ in open(out)) if os.path.exists(out) else 0
+    jf = f"{V}/jobs_{HOST}_s{k}x{sj}_{time.strftime('%Y%m%dT%H%M%S')}.json"; json.dump(jobs, open(jf, "w"))
+    out = f"{V}/phys_{HOST}_s{k}{'x%d' % sj if sm > 1 else ''}.jsonl"; before = sum(1 for _ in open(out)) if os.path.exists(out) else 0
     env = dict(os.environ, FIG3_STORE=f"{W}/r11/bl_audit/store", FIN3D_CODE=fix("/home/projects/long-horizon/approachb_final_gen/final3d_v4/code"),
                FIN3D_SRC=fix("/home/projects/long-horizon/approachb_final_gen/final3d_v4/src/dataset_bd_classquota_without_home_position_no_overpass"),
                MUJOCO_GL="disable", PYTHONDONTWRITEBYTECODE="1")
@@ -109,5 +114,5 @@ if not os.path.exists(f"{V}/NO_RESUBMIT"):
     if os.path.exists(src):
         body = "".join(l for l in open(src) if not l.startswith("#GQ after="))
         if not jobs: body = body.replace("#!/bin/bash\n", f"#!/bin/bash\n#GQ after={int(time.time()) + 300}\n", 1)
-        tmp = f"{Q}/pending/.tmp_vs{k}"; open(tmp, "w").write(body); os.chmod(tmp, 0o755); os.replace(tmp, f"{Q}/pending/{nxt}.sh")
+        tmp = f"{Q}/pending/.tmp_vs{k}x{sj}"; open(tmp, "w").write(body); os.chmod(tmp, 0o755); os.replace(tmp, f"{Q}/pending/{nxt}.sh")
 sys.exit(rc)
