@@ -1,0 +1,1399 @@
+{
+ "generated_utc": "2026-12-02T09:42:42Z",
+ "pending": [
+  "(c) Ours: awaiting R13 batched final evaluation (kgt3/r13/FINAL_*); historical unbatched R11 value 82.6/65.7 NOT used in the final table",
+  "(c) DISCO K<=3: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
+  "(c) DISCO K=4,5: seeds done 2/3 -> table shows seed mean over completed seeds, marked",
+  "(c) DISCO (train K<=5) K=4,5: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
+  "(c) NOR K<=3: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
+  "(c) NOR K=4,5: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
+  "(c) NOR (train K<=5) K=4,5: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
+  "(e) awaiting kgt3/r13/FINAL_E.json",
+  "(f) awaiting kgt3/r13/FINAL_F.json"
+ ],
+ "cells": [
+  {
+   "panel": "a",
+   "row": "TRAIN",
+   "column": "2D/3D scenes",
+   "value": "3802/1859",
+   "source": "inventory/R12_DATASET_INVENTORY.json partitions",
+   "verification": "counts recomputed from LEGOLAS_FINAL_v1 split files (seal a537366e)"
+  },
+  {
+   "panel": "a",
+   "row": "VAL",
+   "column": "2D/3D scenes",
+   "value": "917/402",
+   "source": "inventory/R12_DATASET_INVENTORY.json partitions",
+   "verification": "counts recomputed from LEGOLAS_FINAL_v1 split files (seal a537366e)"
+  },
+  {
+   "panel": "a",
+   "row": "TEST_SHORT",
+   "column": "2D/3D scenes",
+   "value": "729/370",
+   "source": "inventory/R12_DATASET_INVENTORY.json partitions",
+   "verification": "counts recomputed from LEGOLAS_FINAL_v1 split files (seal a537366e)"
+  },
+  {
+   "panel": "a",
+   "row": "BENCH_SHORT",
+   "column": "2D/3D scenes",
+   "value": "719/395",
+   "source": "inventory/R12_DATASET_INVENTORY.json partitions",
+   "verification": "counts recomputed from LEGOLAS_FINAL_v1 split files (seal a537366e)"
+  },
+  {
+   "panel": "a",
+   "row": "BENCH_COMP",
+   "column": "2D/3D scenes",
+   "value": "0/99",
+   "source": "inventory/R12_DATASET_INVENTORY.json partitions",
+   "verification": "counts recomputed from LEGOLAS_FINAL_v1 split files (seal a537366e)"
+  },
+  {
+   "panel": "a",
+   "row": "TEST_SHORT",
+   "column": "K distribution (3D)",
+   "value": {
+    "K0": 67,
+    "K1": 53,
+    "K2": 86,
+    "K3": 102,
+    "NONE": 62
+   },
+   "source": "inventory/cohorts/3d_TEST_SHORT.tsv (scene ids + strata)"
+  },
+  {
+   "panel": "a",
+   "row": "BENCH_SHORT",
+   "column": "K distribution (3D)",
+   "value": {
+    "K0": 93,
+    "K1": 58,
+    "K2": 106,
+    "K3": 75,
+    "NONE": 63
+   },
+   "source": "inventory/cohorts/3d_BENCH_SHORT.tsv (scene ids + strata)"
+  },
+  {
+   "panel": "a",
+   "row": "BENCH_COMP",
+   "column": "K distribution (3D)",
+   "value": {
+    "L4": 68,
+    "L5": 31
+   },
+   "source": "inventory/cohorts/3d_BENCH_COMP.tsv (scene ids + strata)"
+  },
+  {
+   "panel": "b",
+   "row": "Ours (fixed budget, R10 FINAL)",
+   "column": "3d",
+   "value": "197/241 = 81.7",
+   "source": "R10 agg/short3d_r10u.json arm FINAL",
+   "results_sha256": "570474676cd3c7cf92ec5235759b20ea70308d64842714d9abf6392024b6fdc8",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o X (Y-only)",
+   "column": "3d",
+   "value": "111/241 = 46.1",
+   "source": "R10 agg/short3d_r10u.json arm YONLY",
+   "results_sha256": "63e0c2f13dcf4a5e33ca232aca002b173f7017ed20c8fa8ec4773acd9c5cc6b5",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "order-invariant X",
+   "column": "3d",
+   "value": "166/241 = 68.9",
+   "source": "R10 agg/short3d_r10u.json arm ORDINV",
+   "results_sha256": "1692b1a89f78d1b00b0f676a7b14fb6990780042b77c02e0a057f1b801dc3c92",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o X/Y coupling",
+   "column": "3d",
+   "value": "189/241 = 78.4",
+   "source": "R10 agg/short3d_r10u.json arm UNCOUPLED",
+   "results_sha256": "54da9d087cfbbaac13e150ae795db202bf218a98cd8c36559dbd426905288c3a",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "direct Z",
+   "column": "3d",
+   "value": "183/241 = 75.9",
+   "source": "R10 agg/short3d_r10u.json arm DIRECT",
+   "results_sha256": "d88f24a5f1b931b0cb6668c3078bd3cdabc66ce2127fe93fa2ebc60bcb30677e",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "uniform proposals",
+   "column": "3d",
+   "value": "156/241 = 64.7",
+   "source": "R10 agg/short3d_r10u.json arm UNIFORM4",
+   "results_sha256": "5df333c5e45c63650df33e027cd052f77102534e2d0310b56b71fb596e0ed74d",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "flow matching",
+   "column": "3d",
+   "value": "192/241 = 79.7",
+   "source": "R10 agg/short3d_r10u.json arm TASKFM",
+   "results_sha256": "4fbf91ae3e7a2fc35a09b926fc257c57deefc342af0be57a9328f71abb6a2c63",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o task",
+   "column": "3d",
+   "value": "194/241 = 80.5",
+   "source": "R10 agg/short3d_r10u.json arm NOTASK",
+   "results_sha256": "873f9c1e88ca916bbbde858224e7e09c7f0d5c398e648a8b3114bee03fce125d",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "top-1 destination",
+   "column": "3d",
+   "value": "149/241 = 61.8",
+   "source": "R10 agg/short3d_r10u.json arm M1",
+   "results_sha256": "9b4e559b354182300ea0b4ae2828f5cb1a77f8fdcf60b05b73d13908a0652bfe",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "single candidate",
+   "column": "3d",
+   "value": "32/241 = 13.3",
+   "source": "R10 agg/short3d_r10u.json arm C1",
+   "results_sha256": "c0ff25f6779652bbc7fb25131763905b56875a95b5c6e0ca275eac4bc0959857",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "CR alone",
+   "column": "3d",
+   "value": "125/241 = 51.9",
+   "source": "R10 agg/short3d_r10u.json arm CR",
+   "results_sha256": "f17697679fce216b6aed99f74276b221174ddff75b53e00740c6e2b5fa62150c",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "CR + our X/Y",
+   "column": "3d",
+   "value": "205/241 = 85.1",
+   "source": "R10 agg/short3d_r10u.json arm CRXY",
+   "results_sha256": "c5058470984ec7447b7a103275a3e5161c59eb93b5aa45abf72875d53aef4bad",
+   "cohort": "TEST_SHORT corrective (241)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "Ours (fixed budget, R10 FINAL)",
+   "column": "2d",
+   "value": "237/398 = 59.5",
+   "source": "R10 agg/short2d_r10u.json arm FINAL",
+   "results_sha256": "01acf8acac5fdf7d17d7c8e2c6c3e801e9b9c5908f17cd54f5438766af584462",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o X (Y-only)",
+   "column": "2d",
+   "value": "169/398 = 42.5",
+   "source": "R10 agg/short2d_r10u.json arm YONLY",
+   "results_sha256": "d8be475ab6d72f1fd27bd1d35ae1852edd2662282ba95194fe98c896a770d43b",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "order-invariant X",
+   "column": "2d",
+   "value": "191/398 = 48.0",
+   "source": "R10 agg/short2d_r10u.json arm ORDINV",
+   "results_sha256": "e75c6bf1ccb2f06ecc1aa578d1ac7205edc67c7594ae091f60ca8161d000a1c6",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o X/Y coupling",
+   "column": "2d",
+   "value": "216/398 = 54.3",
+   "source": "R10 agg/short2d_r10u.json arm UNCOUPLED",
+   "results_sha256": "e4d601391852dba8869f39631027149abfbf9aff688dfdb1fd7a3f7c18d65048",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "direct Z",
+   "column": "2d",
+   "value": "212/398 = 53.3",
+   "source": "R10 agg/short2d_r10u.json arm DIRECT",
+   "results_sha256": "a6f33df2e7c5b74e6ef8ac5e2c782fe583d833d1965bea62dac0dd2946f0f39a",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "uniform proposals",
+   "column": "2d",
+   "value": "170/398 = 42.7",
+   "source": "R10 agg/short2d_r10u.json arm UNIFORM4",
+   "results_sha256": "d8752ccc6e606deb3e0f3c12247b6345e879af9423cfddf4ea126f4255982be5",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "flow matching",
+   "column": "2d",
+   "value": "222/398 = 55.8",
+   "source": "R10 agg/short2d_r10u.json arm TASKFM",
+   "results_sha256": "d0b67fccdaa38792652c81dc8d56315e5440912be62b43d4643b2fef459b2026",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "w/o task",
+   "column": "2d",
+   "value": "246/398 = 61.8",
+   "source": "R10 agg/short2d_r10u.json arm NOTASK",
+   "results_sha256": "c5b05c0a0d6014745372e678ab2d87408d39198087417847b297f6f748c18c9b",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "top-1 destination",
+   "column": "2d",
+   "value": "139/398 = 34.9",
+   "source": "R10 agg/short2d_r10u.json arm M1",
+   "results_sha256": "55655fb15a193d9468fa879e2425c249e9b35c6cdf668ae4b580942532ba5492",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "single candidate",
+   "column": "2d",
+   "value": "48/398 = 12.1",
+   "source": "R10 agg/short2d_r10u.json arm C1",
+   "results_sha256": "897cdc8b1bad74e3a6c9645a3fc4f9a1a64a468f0bd76c45dbb9c36a6189b127",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "CR alone",
+   "column": "2d",
+   "value": "179/398 = 45.0",
+   "source": "R10 agg/short2d_r10u.json arm CR",
+   "results_sha256": "e618037be84d45c6115b67bfb0d07fc3ed7dda6b165410a6403d35cf9b4c0427",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "b",
+   "row": "CR + our X/Y",
+   "column": "2d",
+   "value": "230/398 = 57.8",
+   "source": "R10 agg/short2d_r10u.json arm CRXY",
+   "results_sha256": "f34d07bf4bb5f9d4cc52bf86ca1f53db3052576f7c0ff96dd46683385c9b7bb6",
+   "cohort": "TEST_SHORT corrective (398)",
+   "seed": "model seed per R10 freeze",
+   "scoring": "R10 FINAL (unbatched, R10 protocol)",
+   "machine": "gvlab2",
+   "checkpoint": "R10 freeze",
+   "verification": "R10 teacher, sealed"
+  },
+  {
+   "panel": "d",
+   "row": "PIGINet",
+   "column": "TPR/TNR/AUROC",
+   "value": [
+    0.929,
+    0.917,
+    0.974
+   ],
+   "source": "R10_FINAL_RESULTS.json feasibility_independent_3d (FEAS_INDEPENDENT.json sha 609baea2)",
+   "cohort": "TEST_FEAS_3D 319 certified (113+/206-), threshold 0.5",
+   "verification": "labels sealed before join",
+   "retraining": "none"
+  },
+  {
+   "panel": "d",
+   "row": "Ours (Y)",
+   "column": "TPR/TNR/AUROC",
+   "value": [
+    0.947,
+    0.84,
+    0.963
+   ],
+   "source": "R10_FINAL_RESULTS.json feasibility_independent_3d (FEAS_INDEPENDENT.json sha 609baea2)",
+   "cohort": "TEST_FEAS_3D 319 certified (113+/206-), threshold 0.5",
+   "verification": "labels sealed before join",
+   "retraining": "none"
+  },
+  {
+   "panel": "d",
+   "row": "GRN",
+   "column": "TPR/TNR/AUROC",
+   "value": [
+    0.85,
+    0.908,
+    0.949
+   ],
+   "source": "R10_FINAL_RESULTS.json feasibility_independent_3d (FEAS_INDEPENDENT.json sha 609baea2)",
+   "cohort": "TEST_FEAS_3D 319 certified (113+/206-), threshold 0.5",
+   "verification": "labels sealed before join",
+   "retraining": "none"
+  },
+  {
+   "panel": "d",
+   "row": "SceneCollisionNet",
+   "column": "TPR/TNR/AUROC",
+   "value": [
+    0.805,
+    0.927,
+    0.945
+   ],
+   "source": "R10_FINAL_RESULTS.json feasibility_independent_3d (FEAS_INDEPENDENT.json sha 609baea2)",
+   "cohort": "TEST_FEAS_3D 319 certified (113+/206-), threshold 0.5",
+   "verification": "labels sealed before join",
+   "retraining": "none"
+  },
+  {
+   "panel": "c",
+   "row": "E-M4M",
+   "column": "K<=3 E-M4M (cap 12)",
+   "value": {
+    "SR": 56.8,
+    "succ": 137,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 269.14,
+    "mp": 9.23,
+    "phys": 24.63
+   },
+   "status": "DONE",
+   "source": [
+    "R12/cap12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab",
+    "gvlab2",
+    "gvlab2(R11 ledger)",
+    "server"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "E-M4M",
+   "column": "K=4,5 E-M4M (cap 12)",
+   "value": {
+    "SR": 20.2,
+    "succ": 20,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 300.02,
+    "mp": 19.56,
+    "phys": 35.95
+   },
+   "status": "DONE",
+   "source": [
+    "R11audit/rerun"
+   ],
+   "machine": [
+    "gvlab2 (TR 7960X + RTX 5090)"
+   ],
+   "verify_hosts": [
+    "gvlab2"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "MO-SeGMan",
+   "column": "K<=3 MO-SeGMan (cap 12)",
+   "value": {
+    "SR": 30.3,
+    "succ": 73,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 300.01,
+    "mp": 12.1,
+    "phys": 25.73
+   },
+   "status": "DONE",
+   "source": [
+    "R12/cap12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab",
+    "gvlab2",
+    "gvlab2(R11 ledger)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "MO-SeGMan",
+   "column": "K=4,5 MO-SeGMan (cap 12)",
+   "value": {
+    "SR": 4.0,
+    "succ": 4,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 300.02,
+    "mp": 11.67,
+    "phys": 25.59
+   },
+   "status": "DONE",
+   "source": [
+    "R11audit/rerun"
+   ],
+   "machine": [
+    "gvlab2 (TR 7960X + RTX 5090)"
+   ],
+   "verify_hosts": [
+    "gvlab2"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "MS-MCTS",
+   "column": "K<=3 MS-MCTS (cap 12)",
+   "value": {
+    "SR": 29.0,
+    "succ": 70,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 300.02,
+    "mp": 9.05,
+    "phys": 12.5
+   },
+   "status": "DONE",
+   "source": [
+    "R12/cap12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab2(R11 ledger)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "MS-MCTS",
+   "column": "K=4,5 MS-MCTS (cap 12)",
+   "value": {
+    "SR": 4.0,
+    "succ": 4,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 300.01,
+    "mp": 17.46,
+    "phys": 21.62
+   },
+   "status": "DONE",
+   "source": [
+    "R11audit/rerun"
+   ],
+   "machine": [
+    "gvlab2 (TR 7960X + RTX 5090)"
+   ],
+   "verify_hosts": [
+    "gvlab2"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "REAP",
+   "column": "K<=3 REAP original 12h",
+   "value": {
+    "SR": 50.6,
+    "succ": 122,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 149.7,
+    "mp": 43.14,
+    "phys": 43.14
+   },
+   "status": "DONE",
+   "source": [
+    "R11/orig"
+   ],
+   "machine": [
+    "gvlab2 (TR 7960X + RTX 5090)"
+   ],
+   "verify_hosts": [
+    "gvlab2"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "REAP",
+   "column": "K=4,5 REAP original 12h",
+   "value": {
+    "SR": 23.2,
+    "succ": 23,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 300.82,
+    "mp": 77.99,
+    "phys": 77.99
+   },
+   "status": "DONE",
+   "source": [
+    "R11/orig"
+   ],
+   "machine": [
+    "gvlab2 (TR 7960X + RTX 5090)"
+   ],
+   "verify_hosts": [
+    "gvlab2"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "REAP (train K<=5)",
+   "column": "Train K<=5: REAP Arm B c03500",
+   "value": {
+    "SR": 30.3,
+    "succ": 30,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ]
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K<=3 DISCO Arm A s0",
+   "value": {
+    "SR": 46.9,
+    "succ": 113,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 310.0,
+    "mp": 8.51,
+    "phys": 6.4
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab",
+    "gvlab2",
+    "gvlab2(R11 ledger)",
+    "pop-os"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K<=3 DISCO Arm A s1 (extra seed)",
+   "value": {
+    "SR": 4.1,
+    "succ": 10,
+    "den": 241,
+    "unverified": 47,
+    "med_s": 236.57,
+    "mp": 8.81,
+    "phys": 6.61
+   },
+   "status": "PARTIAL (113/241 planned, 47 unverified)",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "-",
+    "gvlab2",
+    "gvlab2(R11 ledger)",
+    "pop-os"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K<=3 DISCO Arm A s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 241,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K=4,5 DISCO Arm A s0",
+   "value": {
+    "SR": 4.0,
+    "succ": 4,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 338.13,
+    "mp": 10.36,
+    "phys": 8.01
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "?",
+    "pop-os"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K=4,5 DISCO Arm A s1 (extra seed)",
+   "value": {
+    "SR": 4.0,
+    "succ": 4,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 360.31,
+    "mp": 10.39,
+    "phys": 8.02
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab2",
+    "pop-os"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO",
+   "column": "K=4,5 DISCO Arm A s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "DISCO (train K<=5)",
+   "column": "Train K<=5: DISCO Arm B s0",
+   "value": {
+    "SR": 26.3,
+    "succ": 26,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ]
+  },
+  {
+   "panel": "c",
+   "row": "DISCO (train K<=5)",
+   "column": "Train K<=5: DISCO Arm B s1 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": []
+  },
+  {
+   "panel": "c",
+   "row": "DISCO (train K<=5)",
+   "column": "Train K<=5: DISCO Arm B s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": []
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K<=3 NOR r12final A s0",
+   "value": {
+    "SR": 41.1,
+    "succ": 99,
+    "den": 241,
+    "unverified": 0,
+    "med_s": 254.24,
+    "mp": 5.29,
+    "phys": 8.43
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab",
+    "gvlab2",
+    "gvlab2(R11 ledger)",
+    "server"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K<=3 NOR r12final A s1 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 241,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K<=3 NOR r12final A s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 241,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K=4,5 NOR r12final A s0",
+   "value": {
+    "SR": 3.0,
+    "succ": 3,
+    "den": 99,
+    "unverified": 0,
+    "med_s": 300.0,
+    "mp": 11.43,
+    "phys": 15.52
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ],
+   "verify_hosts": [
+    "gvlab",
+    "gvlab2"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K=4,5 NOR r12final A s1 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR",
+   "column": "K=4,5 NOR r12final A s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0,
+    "med_s": null,
+    "mp": null,
+    "phys": null
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": [],
+   "verify_hosts": [],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "native baseline implementation (R12 fidelity audit)",
+   "verification": "R11_EXT_12 (phys_ext.py sha 20658644), plan bounds [L]",
+   "concurrency": "queue lanes, 1 thread/job; per-job conc in jobs.jsonl"
+  },
+  {
+   "panel": "c",
+   "row": "NOR (train K<=5)",
+   "column": "Train K<=5: NOR r12final B s0",
+   "value": {
+    "SR": 3.0,
+    "succ": 3,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "DONE",
+   "source": [
+    "R12"
+   ],
+   "machine": [
+    "gvlab (Xeon Gold 5317)"
+   ]
+  },
+  {
+   "panel": "c",
+   "row": "NOR (train K<=5)",
+   "column": "Train K<=5: NOR r12final B s1 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": []
+  },
+  {
+   "panel": "c",
+   "row": "NOR (train K<=5)",
+   "column": "Train K<=5: NOR r12final B s2 (extra seed)",
+   "value": {
+    "SR": null,
+    "succ": 0,
+    "den": 99,
+    "unverified": 0
+   },
+   "status": "PENDING (no rows)",
+   "source": [],
+   "machine": []
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K<=3 OvA A (ordered singleton) s0",
+   "value": {
+    "SR": 79.7,
+    "succ": 192,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 3.97,
+    "med_total_latency_s": 8.82
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K<=3 OvA A (ordered singleton) s1",
+   "value": {
+    "SR": 79.7,
+    "succ": 192,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 2.6,
+    "med_total_latency_s": 8.31
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K<=3 OvA A (ordered singleton) s2",
+   "value": {
+    "SR": 79.7,
+    "succ": 192,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 3.87,
+    "med_total_latency_s": 9.98
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K=4,5 OvA A (ordered singleton) s0",
+   "value": {
+    "SR": 67.7,
+    "succ": 67,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 50.2,
+    "med_total_latency_s": 294.96
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K=4,5 OvA A (ordered singleton) s1",
+   "value": {
+    "SR": 67.7,
+    "succ": 67,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 40.19,
+    "med_total_latency_s": 280.14
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Ordered (singleton X)",
+   "column": "K=4,5 OvA A (ordered singleton) s2",
+   "value": {
+    "SR": 67.7,
+    "succ": 67,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 67.0,
+    "med_total_latency_s": 295.0
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K<=3 OvA B (assignment) s0",
+   "value": {
+    "SR": 79.3,
+    "succ": 191,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 0.81,
+    "med_total_latency_s": 1.54
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K<=3 OvA B (assignment) s1",
+   "value": {
+    "SR": 78.4,
+    "succ": 189,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 0.67,
+    "med_total_latency_s": 1.68
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K<=3 OvA B (assignment) s2",
+   "value": {
+    "SR": 78.8,
+    "succ": 190,
+    "den": 241,
+    "unverified": 0,
+    "med_time_to_plan_s": 0.87,
+    "med_total_latency_s": 1.75
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K<=3 TEST_SHORT",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K=4,5 OvA B (assignment) s0",
+   "value": {
+    "SR": 63.6,
+    "succ": 63,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 54.28,
+    "med_total_latency_s": 295.01
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K=4,5 OvA B (assignment) s1",
+   "value": {
+    "SR": 66.7,
+    "succ": 66,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 52.07,
+    "med_total_latency_s": 295.01
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  },
+  {
+   "panel": "g",
+   "row": "Assignment (composition)",
+   "column": "K=4,5 OvA B (assignment) s2",
+   "value": {
+    "SR": 63.6,
+    "succ": 63,
+    "den": 99,
+    "unverified": 0,
+    "med_time_to_plan_s": 65.05,
+    "med_total_latency_s": 295.01
+   },
+   "status": "DONE",
+   "machine": [
+    "Blackwell (Core Ultra 9 285K + RTX PRO 5000)"
+   ],
+   "cohort": "K=4,5 BENCH_COMP",
+   "scoring": "matched OvA scoring (frozen LEGOLAS models; unbatched within this experiment)",
+   "verification": "R11_EXT_12 with the plan's own bounds (A singleton, B DP chunks)",
+   "checkpoint": "R10 freeze (R12_ORDERED_VS_ASSIGNMENT_FREEZE.json)",
+   "concurrency": "Blackwell queue; DISCO B_P2 dev-VAL co-load until ~10:00 IST (s1/s2 rows)"
+  }
+ ]
+}

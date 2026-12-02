@@ -30,6 +30,14 @@ Verification: every method's returned plan is checked by the same unchanged R11_
 | c | Train K<=5: REAP Arm B c03500 | K=4,5 BENCH_COMP | DONE | 30/99 (0) | 30.3 | 277.13 (n=99) | 93.35 (n=99) | 93.35 (n=99) | blackwell | R12 |
 | c | Train K<=5: DISCO Arm B s0 | K=4,5 BENCH_COMP | DONE | 26/99 (0) | 26.3 | 300.77 (n=99) | 23.53 (n=99) | 19.37 (n=99) | server | R12 |
 | c | Train K<=5: NOR r12final B s0 | K=4,5 BENCH_COMP | DONE | 3/99 (0) | 3.0 | 300.01 (n=99) | 10.89 (n=99) | 14.34 (n=99) | gvlab | R12 |
+| c | NOR r12final A s1 (extra seed) | K<=3 TEST_SHORT | PENDING (no rows) | 0/241 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | NOR r12final A s1 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | NOR r12final A s2 (extra seed) | K<=3 TEST_SHORT | PENDING (no rows) | 0/241 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | NOR r12final A s2 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | Train K<=5: NOR r12final B s1 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | Train K<=5: NOR r12final B s2 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | Train K<=5: DISCO Arm B s1 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | Train K<=5: DISCO Arm B s2 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
 | g | OvA A (ordered singleton) s0 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 3.97 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
 | g | OvA A (ordered singleton) s0 | K=4,5 BENCH_COMP | DONE | 67/99 (0) | 67.7 | 50.2 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
 | g | OvA A (ordered singleton) s1 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 2.6 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |

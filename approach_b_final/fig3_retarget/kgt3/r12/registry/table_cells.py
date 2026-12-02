@@ -22,6 +22,9 @@ CELLS = [("c", "Ours GA-MCTS-ADAPT", "LEGOLAS:GA-MCTS-ADAPT", None, ("K<=3", "K=
          ("c", "Train K<=5: REAP Arm B c03500", "REAP armB c03500", None, ("K=4,5",), None),
          ("c", "Train K<=5: DISCO Arm B s0", "DISCO R12 B", "R12_B_s0", ("K=4,5",), None),
          ("c", "Train K<=5: NOR r12final B s0", "NOR r12final B", "r12final/B_s0", ("K=4,5",), None)]
+CELLS += [("c", f"NOR r12final A s{sd} (extra seed)", "NOR r12final A", f"r12final/A_s{sd}", ("K<=3", "K=4,5"), None) for sd in (1, 2)]
+CELLS += [("c", f"Train K<=5: NOR r12final B s{sd} (extra seed)", "NOR r12final B", f"r12final/B_s{sd}", ("K=4,5",), None) for sd in (1, 2)]
+CELLS += [("c", f"Train K<=5: DISCO Arm B s{sd} (extra seed)", "DISCO R12 B", f"R12_B_s{sd}", ("K=4,5",), None) for sd in (1, 2)]
 CELLS += [("g", f"OvA {a} s{sd}", f"MCTS:{a[0]}@final", None, ("K<=3", "K=4,5"), sd) for a in ("A (ordered singleton)", "B (assignment)") for sd in (0, 1, 2)]
 med = lambda v: round(S.median(v), 2) if v else None
 mean = lambda v: round(sum(v) / len(v), 2) if v else None
@@ -36,11 +39,12 @@ for tab, label, meth, ck, ks, sd in CELLS:
         succ = sum(r["outcome"] == "success" for r in cor); unv = sum(r["outcome"] == "unverified" for r in cor)
         tkey = "t_incumbent_s" if tab == "g" else "wall_s"
         walls = [r[tkey] for r in cor if r.get(tkey) is not None]
+        lat = [r["plan_wall_s"] for r in cor if r.get("plan_wall_s") is not None]  # (g): total planning latency, separate from time-to-plan
         mp = [r["mp_calls"] for r in cor if r.get("mp_calls") is not None]; pq = [r["phys_queries"] for r in cor if r.get("phys_queries") is not None]
         hosts = sorted({r.get("plan_host") or "?" for r in cor}); vh = sorted({r.get("verify_host") or "-" for r in cor if r["outcome"] not in ("no_repair", "noop")})
         st = "PENDING (no rows)" if not cor else ("DONE" if len(cor) == n_exp and unv == 0 else f"PARTIAL ({len(cor)}/{n_exp} planned, {unv} unverified)")
         out.append(dict(table=tab, column=label, cohort=f"{kk} {c}", status=st, successes=succ, unverified=unv, denominator=n_exp, SR=round(100 * succ / n_exp, 1) if cor else None,
-                        median_planning_s=med(walls), n_with_time=len(walls), mean_mp_calls=mean(mp), n_with_mp=len(mp), mean_phys_queries=mean(pq), n_with_pq=len(pq),
+                        median_planning_s=med(walls), n_with_time=len(walls), median_total_latency_s=med(lat), mean_mp_calls=mean(mp), n_with_mp=len(mp), mean_phys_queries=mean(pq), n_with_pq=len(pq),
                         plan_hosts=hosts, hardware=[HW.get(h, h) for h in hosts if h != "?"], verify_hosts=vh,
                         source=sorted({r.get("src", "") for r in cor}), time_field=tkey))
 o = Path(sys.argv[2]); json.dump(out, open(o / "R12_TABLE_CELLS.json", "w"), indent=1)
