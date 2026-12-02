@@ -113,7 +113,7 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
             seen.add(key); jobs.append({**j, "path": fix(P[j["root_id"]])})
 if REV: jobs.reverse()
 PR = {}
-for f in glob.glob(f"{I}/pred_extra/r13_e2/jobs*.json"):
+for f in glob.glob(f"{I}/pred_extra/r13_*/jobs*.json"):  # every R13 inbox (e2b, e1, e3, e4, e4f, ...) right after DISCO (user priority)
     try: PR.update({j["key"]: 1 for j in json.load(open(f))})
     except ValueError: pass
 jobs.sort(key=lambda j: 0 if "disco" in str(j.get("arm", "")).lower() or j.get("_disco") else PR.get(j["key"], 2))
