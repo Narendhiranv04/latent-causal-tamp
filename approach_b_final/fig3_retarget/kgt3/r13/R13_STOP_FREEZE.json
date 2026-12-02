@@ -1,0 +1,33 @@
+{
+ "frozen_utc": "2026-12-02 (R13 E2)",
+ "rule_name": "R13-CONV (C-only)",
+ "rule": {
+  "tau": [
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity
+  ],
+  "conv": {
+   "P": 0,
+   "Q": 256,
+   "Tmin": 0,
+   "Nmin": 0,
+   "Lmin": 256,
+   "rho": 0.0
+  }
+ },
+ "criterion": "stop at the first assignment evaluation t with (N_t - N_imp >= 256) and (L_t >= 256); else exhaustion or the 295 s search deadline. N_t = assignments evaluated so far; N_imp = N at the last incumbent change; L_t = assignments evaluated with |A| >= min(5, H_eff) (guard vacuous if H_eff < 4). No reliability (G-CAL) stop. Return the incumbent (argmin planners.ckey).",
+ "selection_data": "DEV (R11 pilot+Stage-1, 124) + STOP_CAL_SELECT (R13 E2, 105 corrective of 147)",
+ "labels_snapshot": "e2/labels_snapshot_e1e2e3_1047IST.json",
+ "labels_sha256": "0d60879b77a74eeab16ec7ab322b3aff2604c8ae2c3d2e4e23af479d38df314a",
+ "selection_json_sha256": "d7243253550e7b5feb7b067b73f4c546de42a8defb9aef1aa4c99ffe2c021d32",
+ "why_not_S4f": "predeclared min-wall pick S4f (0.7 s lower mean wall) fails its LORO gate (loss 3 > 2; reliability-stop failure 25 %) and its reliability part rests on 4 stops (m>=5 only); stage-1 support principle -> not adopted",
+ "gate": {
+  "loro_loss": 2,
+  "limit": 2,
+  "PASS": true
+ },
+ "unresolved_rule": "unverified incumbents = non-success (pessimistic); optimistic re-selection gives the identical C-only rule",
+ "confirmation": "E2b STOP_CAL_AUDIT (107), no tuning; then Phase D"
+}

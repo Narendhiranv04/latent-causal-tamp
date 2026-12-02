@@ -417,3 +417,50 @@ Tolerance: chunk px within 2.5e-6 and DP F within 2e-6. No order, partition, sel
   - E3-DEV ran on laptop CPU lanes, 8 concurrent, 3-root H5 / H12 pairs.
 - **E1:** 90 of 217 labels are in the ledgers so far. The comp99 replay is rerun once all are in.
 - **Still held:** E2b verification, until the rule is frozen on DEV + CAL_SELECT. Selection waits on the E2 labels.
+
+## E2: stopping-rule selection on DEV + STOP_CAL_SELECT, and the freeze (2026-12-02 ~11:00 IST)
+
+**Labels at selection.** E2 has 356/385 verified incumbents. E1 has 190/217 and E3-DEV 29/37 (they are not used here). The snapshot is `e2/labels_snapshot_e1e2e3_1047IST.json`. Per the pre-stated rule, unresolved incumbents count as non-success. An optimistic re-selection (unresolved = success) gives the **identical** frozen rule.
+
+**Combined selection set:** 229 corrective roots (DEV 124 + CAL_SELECT 105). Full output: `e2/E2_SELECTION.json`.
+
+**Key finding: G-CAL reliability stopping does not transfer to CAL_SELECT.**
+- On CAL_SELECT, the current rule S1 (τ = 0.8) has 7 known failures (10 pessimistic) among 36 reliability stops and loses 2–4 roots against budget-only.
+- Per length group, at τ = .8: m ≤ 3 has 7/64 known failures and m = 4 has 6/28.
+- On the combined set, S1, S1d, the predeclared S2 (τ_≤3 fixed at .8) and S3 (S1d + convergence) are all **infeasible** under C1/C2.
+- The candidate set was therefore widened (declared deviation; selection rule unchanged): S2f (all τ_g free), S4f = S2f + evaluation-count convergence, and C-only (convergence without any reliability stop).
+
+| Rule (combined 229) | Success [pessimistic, optimistic] | Loss / rescue | Stops: reliability / convergence | Mean / median / p90 wall, s |
+|---|---|---|---|---|
+| S0 budget-only 295 s | [156, 162] | – | 0 / 0 | 103.3 / 14.2 / 295 |
+| S0@120 | [155, 161] | 2 / 1 | – | 49.6 |
+| S1 as deployed | [156, 164] | 4 / 4 | 74 (11 fail) / 0 | 83.3 / 2.0 / 295 |
+| S2f: τ = [∞, ∞, .7, .5] | [157, 163] | 0 / 1 | 4 / 0 | 100.7 |
+| S4f: S2f + C(Q 256, L_min 256) | [155, 160] | 2 / 1 | 3 / 75 | 60.5 / 14.0 / 190 |
+| **C-only: C(Q 256, L_min 256, ρ 0)** | **[155, 160]** | **2 / 1** | **0 / 78** | **61.3 / 14.2 / 190** |
+
+**LORO (fold-wise re-selection):**
+
+| Family | LORO loss (limit 2) | Reliability-stop failure | Gate |
+|---|---|---|---|
+| C-only | 2 | – | **PASS** |
+| S4f | 3 | 25 % (1 of 4) | FAIL |
+| S2f | 0 | 20 % (1 of 5 stops) | FAIL |
+
+**Frozen rule: R13-CONV** (`R13_STOP_FREEZE.json`, committed before any E2b label exists). Stop at the first assignment evaluation where
+
+  N_t − N_imp ≥ 256  ∧  L_t ≥ 256  (L_t = assignments evaluated with |A| ≥ min(5, H_eff); this guard is vacuous for H_eff < 4).
+
+Otherwise stop at exhaustion or the 295 s deadline. No reliability (G-CAL) stop. Return the incumbent.
+
+**Why C-only rather than S4f.** The predeclared min-wall objective picks S4f, at 0.7 s lower mean wall. But S4f fails its LORO gate, and its reliability component rests on 4 stops, all of length ≥ 5. Under the stage-1 support principle, thresholds that barely fire on development data are not evidence, so S4f's reliability part is not adopted. C-only is the identical rule minus that part.
+
+**Effect on the combined set:**
+- Mean wall −41 % vs budget-only (61.3 vs 103.3 s), and p90 190 vs 295 s.
+- Success −1 net: 2 premature convergence stops at m = 4, 1 rescue.
+- On CAL_SELECT alone: 71 vs 70 successes, 50.9 vs 76.3 s.
+- On DEV alone: 84 vs 86 successes, 70.0 vs 126.1 s.
+
+**What the frozen rule means for the current S1 rule:** S1 is not supported on the new development data. Its accepted-stop failure rate is 15 % pessimistic (11 % known).
+
+**Next:** E2b (STOP_CAL_AUDIT, 107 roots) verification is released. Confirmation reports R13-CONV vs S0 and S1 on E2b with no further tuning.
