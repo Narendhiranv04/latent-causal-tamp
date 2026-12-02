@@ -358,16 +358,16 @@ Tolerance: chunk px within 2.5e-6 and DP F within 2e-6. No order, partition, sel
 
 ## E2 / E2b inputs and planning (queued, Blackwell prio 4, after panel g)
 
-- **Inputs.** `e2_inputs.py` rebuilds public rows with `contracts.view3d` from the R11 `val_all` root files and the frozen R11 template bucket rule. All 119 sealed Stage-1 public rows were rebuilt byte-identically.
-- **Available roots.** The `val_all` mirror holds 364 of the 402 VAL roots in the split audit:
+- **Inputs.** `e2_inputs.py` rebuilds public rows with `contracts.view3d` from the R11 `val_all` root files and the frozen R11 template bucket rule. All 119 sealed Stage-1 public rows were rebuilt byte-identically. The 38 VAL roots missing from the Blackwell `val_all` mirror (KGT3E / R44 / R51 variants) were relayed from gvlab2 `naren_workspace/fig3/kgt3/{rec3d,r4/d3d/recs,r5/d3d/recs}` to Blackwell `~/r11/eval_inputs/val_extra_r13/` (sha list `val_extra_r13.sha256`; file root_id checked). All 402 registry VAL roots are now found.
+- **Roots (full planned buckets):**
 
   | Bucket | Roots | Experiment |
   |---|---|---|
-  | STOP_CAL_SELECT | **137** | E2 |
-  | STOP_CAL_AUDIT | **92** | E2b |
+  | STOP_CAL_SELECT | **147** | E2 |
+  | STOP_CAL_AUDIT | **107** | E2b |
 
 - **Planning config.** The unchanged R11 pilot.py harness (same as the DEV traces: R10 models, H_max 12, m_exact 8, pwfix, floor, 300 s) via `plan_r13.py` with `R13_BSCORE=1`.
-- **Jobs.** 23 E2 + 16 E2b jobs of 6 roots each, logging host, CPU, queue concurrency, GPU memory/util and GPU process count per job (`runs/<cohort>_s0/lanes.txt`).
+- **Jobs.** 25 E2 + 19 E2b jobs of up to 6 roots each (the original 137 / 92 rows are unchanged; the 10 / 15 added roots are in jobs c023–c024 / c016–c018), logging host, CPU, queue concurrency, GPU memory/util and GPU process count per job (`runs/<cohort>_s0/lanes.txt`).
 - **E2b order.** E2b traces are generated now, but its verification is submitted only after the rule is frozen and committed.
 
 ## E3 / E4 (queued, Blackwell prio 4, after E2)
