@@ -296,3 +296,87 @@ Phase D (TEST_SHORT 241 + BENCH_COMP 99, both acknowledged as exposed, plus STOP
 - **The CPU microbenchmark ran on a shared laptop** (load about 12 on 32 threads). Absolute CPU numbers are indicative. The ratios (scaling, the batching gain, the share of wall in the forward pass) are the evidence.
 - **GPU-side profiling is pending** (E5).
 - **The directive file was initially an empty stub.** The work was started from the MAIN brief. Family names were aligned to the directive (S0 fixed, S1 current, S2 horizon-aware, S3 convergence, S4 combined) once its full text appeared.
+
+---
+
+# Stage 2 (approved 2026-12-02 ~05:20 IST): progress log
+
+## Definitions used throughout
+
+These three quantities are distinct:
+
+| Term | Meaning | Where counted |
+|---|---|---|
+| **MCTS iteration (expansion)** | One select → expand → evaluate → backup cycle of `mcts_ga.Search`. It proposes a batch of up to 32 new assignments (sets). | `iterations`, `tree` events |
+| **Assignment evaluation** | One set A of (object, cell) relocations is scored once. For \|A\| ≤ 3, p11 over all permutations. For \|A\| > 3, the exact grouped chunk DP over the cached chunk scores. Each A is evaluated at most once. | N_t, `n_evals`, `eval` events |
+| **Chunk score (X readout)** | One neural pX(U, ordered chunk C) on the hypothetical scene after the placed set U. A single \|A\| = m DP may need up to N_X(m) = 128 / 480 / 1,632 / 5,152 readouts for m = 4 / 5 / 6 / 7, most of them cache hits. | `x_unique`, `Scores.n` |
+| **Forward** | One network call (`net.coeffs`). Production: one per scene U. Batched: one per `need()` call, up to 4,096 chunk queries. | `fz.c["batches"]` |
+
+**Every patience or "evaluation" count in R13 (Q, N_min, L_min) counts assignment evaluations.**
+
+## E1: missing physical verifications (submitted)
+
+- Submitted the 217 unlabelled comp99 budget-path incumbents (76 roots; R11_EXT_12 contract; exact R11P keys).
+- Format: `jobs*.json` with path, order and bounds, built from the sealed A3 job rows and `PUBLIC_comp99.jsonl` ids. The id/cell mapping reproduces all 653 existing comp99 A3 jobs exactly.
+- Location: Blackwell inbox `pred_extra/r13_e1/jobs_r13_e1.json` (sha256 c182818c…).
+- The inventory sweeps dedupe by exact key.
+
+## E5: batched neural scoring and equivalence
+
+**Optimisation implemented: `bscore.py`.** It is opt-in. `Scores.need` scores every missing (U, C) readout of one `need()` call (one MCTS batch) through **one** `XY.collate` and forward, instead of one per scene. Up to 4,096 queries go in a forward, and collate keeps per-view global indices.
+
+Unchanged:
+- checkpoints, energy formula, DP and candidate selection;
+- both caches (`fz._x`, `Scores.px`) and the per-scene readout counters.
+
+Declared differences:
+- `fz.c["batches"]` counts forwards;
+- the cap and deadline ticks are checked per scene before the batched forward;
+- float reductions over a larger padded batch differ slightly (bounds below).
+
+**Equivalence, production GA-MCTS with a readout cap, original vs batched, alternating order:**
+
+| Host | Roots | Same plan (seq + partition) | Same evaluated sets, same order | max \|Δpx\| | DP comparisons: different order or partition | max \|ΔF\| | max \|ΔE\| final |
+|---|---|---|---|---|---|---|---|
+| laptop CPU | 6 DEV gate roots (xcap 3000/6000) | 6/6 | 6/6 | 5.1e-7 | 0 / 224 | 1.2e-6 | 4.2e-9 |
+| Blackwell GPU (live) | 2 DEV gate roots (xcap 3000) | 2/2 | 2/2 | 2.4e-6 | 0 / 25 | 1.7e-6 | 8.4e-8 |
+
+Tolerance: chunk px within 2.5e-6 and DP F within 2e-6. No order, partition, selected plan or evaluated-set sequence changed.
+
+**Speed:**
+- **Laptop CPU:** need wall 0.78–1.75×. The CPU is compute-bound, so batching gives no gain.
+- **Blackwell GPU, under the live panel (g) load** (10 GPU processes, 98 % util): `Scores.need` wall dropped **23.7×** (4.34 s → 0.18 s) and **10.8×** (2.72 → 0.25 s), with forwards cut 310 → 67 and 288 → 183. Whole capped plan 6.1× and 2.0× faster.
+- The remaining wall is the unbatched non-need forwards: Y prior in expansion, short-set p11 and `y_global`. They are the next candidate, not implemented.
+- 20 s smoke runs of the full pilot harness on Blackwell (2 CAL_SELECT roots) gave the same returned plans with 5.5× / 3.1× more assignment evaluations in the same time. One root exhausted the search in 5.3 s instead of running to the deadline.
+
+**Blackwell GPU usage for E5** (brief, recorded in `e5/blackwell_e5_usage.log`): 00:01:56–00:02:39 UTC (equivalence), 00:04:39–00:05:35 (harness smoke), 00:07:06–00:07:52 (GA smoke). One process on CPU 18.
+
+**Status:**
+- gvlab2: matched-concurrency GPU profiling (1/2/4/8/10/20 batched vs unbatched planners on an idle GPU) is still blocked by its thermal gate, Tctl 86–87 °C with the 1-lane sweep.
+- Blackwell: the same profiling is queued for after panel (g).
+- Centralised cross-process batching (one inference server for N planners) is designed but not built. In-process batching already removes most launches; whether a server adds more depends on that matched-concurrency profile.
+
+## E2 / E2b inputs and planning (queued, Blackwell prio 4, after panel g)
+
+- **Inputs.** `e2_inputs.py` rebuilds public rows with `contracts.view3d` from the R11 `val_all` root files and the frozen R11 template bucket rule. All 119 sealed Stage-1 public rows were rebuilt byte-identically.
+- **Available roots.** The `val_all` mirror holds 364 of the 402 VAL roots in the split audit:
+
+  | Bucket | Roots | Experiment |
+  |---|---|---|
+  | STOP_CAL_SELECT | **137** | E2 |
+  | STOP_CAL_AUDIT | **92** | E2b |
+
+- **Planning config.** The unchanged R11 pilot.py harness (same as the DEV traces: R10 models, H_max 12, m_exact 8, pwfix, floor, 300 s) via `plan_r13.py` with `R13_BSCORE=1`.
+- **Jobs.** 23 E2 + 16 E2b jobs of 6 roots each, logging host, CPU, queue concurrency, GPU memory/util and GPU process count per job (`runs/<cohort>_s0/lanes.txt`).
+- **E2b order.** E2b traces are generated now, but its verification is submitted only after the rule is frozen and committed.
+
+## E3 / E4 (queued, Blackwell prio 4, after E2)
+
+- **E3.** R12 ova driver, B-ASSIGN (= production GA-MCTS, no floor, unbatched, as R12 ova), seed 0, 300 s, adaptive stopping off. Only roots with H_eff > 5 are run, since the rest are configuration-identical:
+
+  | Cohort | Depth 5 | Depth 12 |
+  |---|---|---|
+  | comp99 | 45 roots | reused: R12 ova comp99_s0 |
+  | DEV (pilot + Stage-1) | 44 roots | 44 roots |
+
+- **E4 (panel f).** `ova_ga.py` runs the original `planners.ga` through the identical ova driver: same NOOP gate, H12 hcap, m_exact 8, no floor, tracer, seal and export. Seed-free, 300 s, all 99 comp99 roots. It pairs with R12 ova B-ASSIGN seeds 0–2.

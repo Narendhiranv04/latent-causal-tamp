@@ -11,9 +11,9 @@ import json, os, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KG = HERE.parent
+KG = Path(os.environ.get("BENCH_KG", str(HERE.parent)))
 OVA = KG / "r12" / "ordered_vs_assign"
-sys.path[:0] = [str(OVA), str(KG / "mcts_poc"), str(KG), str(KG.parent), str(KG.parent.parent)]
+sys.path[:0] = [str(HERE), str(OVA), str(KG / "mcts_poc"), str(KG), str(KG.parent), str(KG.parent.parent)]
 sys.path.append(str(KG / "r11"))
 os.environ.setdefault("R11_MAX_INC", "0"); os.environ.setdefault("R11_EXT", "1")
 CPU = os.environ.get("BENCH_DEV") == "cpu"
@@ -173,6 +173,63 @@ def batch(a):
         f.write(json.dumps({"batch": res}) + "\n")
 
 
+def eq(a):
+    """Equivalence + timing: the same capped production planner with production Scores.need vs bscore.need_batched (alternating order)."""
+    import ova as OV
+    import anytime as AT
+    import hcap as HC
+    import pwfix as PW
+    import mcts_ga as MG
+    import compose as CP
+    import bscore as BS
+    fz, cfg_json = load(a.config)
+    pcfg = {"rule": {**AT.PL.CFG["rule"]}, "rec": dict(AT.PL.CFG["rec"])}
+    rows = [r for r in AT.roster(a.roster) if r[0] in set(a.roots.split(","))]
+    hold = {}
+    init0 = MG.Search.__init__
+
+    def init(self, *x, **k):
+        init0(self, *x, **k); hold["S"] = self
+    MG.Search.__init__ = init
+    out = []
+    with HC.install(OV.M_EXACT, None, None), PW.install(True):
+        fz.reset(); fz.caps = {}; fz.p_noop(rows[0][1])
+        for rid, row in rows:
+            res = {}
+            for mode in (("orig", "batched") if hash(rid) % 2 else ("batched", "orig")):
+                with BS.install(mode == "batched"):
+                    t0 = sync(); c0 = time.process_time()
+                    r = OV.run_one(fz, row, "B-ASSIGN", pcfg, cfg_json, 12, a.horizon, 0, a.xcap)
+                    w = sync() - t0
+                S = hold["S"]; sc = S.T.n
+                res[mode] = {"wall_s": round(w, 3), "cpu_s": round(time.process_time() - c0, 2), "E": r["plan"]["E"], "seq": r["plan"]["seq"],
+                             "partition": r["plan"]["partition"], "n_evals": len(S.evals), "need_wall_s": round(sc["wall_s"], 4), "x_unique": sc["x_unique"],
+                             "scenes": sc["scenes"], "forwards": fz.c["batches"], "stop": r["plan"]["stop"], "T": S.T, "evals": list(S.evals)}
+            o, b = res["orig"], res["batched"]
+            com = set(o["T"].px) & set(b["T"].px)
+            dpx = max((abs(o["T"].px[k] - b["T"].px[k]) for k in com), default=0.0)
+            same_sets = o["evals"] == b["evals"]
+            ndp = ndiff = 0; dd = []
+            for A in o["evals"]:
+                if len(A) > 3 and all(k in o["T"].px and k in b["T"].px for k in CP.requests(A)):
+                    ro, rb = CP.grouped_dp(o["T"], A), CP.grouped_dp(b["T"], A); ndp += 1
+                    if (ro is None) != (rb is None) or (ro and (ro[1] != rb[1] or ro[2] != rb[2] or abs(ro[0] - rb[0]) > 1e-6)):
+                        ndiff += 1
+                        dd.append({"A": [list(x) for x in A], "orig": ro, "batched": rb,
+                                   "E_set_in_trace": None})
+            rec = {"root_id": rid, "dev": "cpu" if CPU else torch.cuda.get_device_name(0), "host": os.uname().nodename, "xcap": a.xcap,
+                   "conc_note": os.environ.get("BENCH_NOTE", ""), "same_plan": o["seq"] == b["seq"] and o["partition"] == b["partition"],
+                   "abs_dE": abs((o["E"] or 0) - (b["E"] or 0)), "same_evaluated_sets_in_order": same_sets, "px_common": len(com), "max_abs_dpx": dpx,
+                   "dp_compared": ndp, "dp_diff(order|partition|F>1e-6)": ndiff, "dp_diff_detail": dd,
+                   **{f"{m}_{k}": res[m][k] for m in ("orig", "batched") for k in ("wall_s", "cpu_s", "need_wall_s", "x_unique", "scenes", "forwards", "n_evals", "stop")}}
+            rec["need_speedup"] = round(o["need_wall_s"] / max(1e-9, b["need_wall_s"]), 3)
+            rec["readouts_per_forward"] = [round(o["x_unique"] / max(1, o["forwards"]), 1), round(b["x_unique"] / max(1, b["forwards"]), 1)]
+            out.append(rec); print(json.dumps(rec), flush=True)
+    with open(a.out, "a") as f:
+        for r in out:
+            f.write(json.dumps(r) + "\n")
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
@@ -182,5 +239,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "plan":
         plan(a)
+    elif a.cmd == "eq":
+        eq(a)
     else:
         batch(a)
