@@ -34,6 +34,12 @@ for f in glob.glob(f"{W}/r11/bl_audit/rerun/jobs_rerun_selection.json") + [f"{W}
 # ---- R12 rows (planning on gvlab / Blackwell / gvlab2, verification on any parity-checked host; relayed to gvlab2) ----
 import re
 I = f"{W}/r12/ie"; LED = {}
+# R11 ledgers first (exact-key reuse by the sweeps: same plan, scene and R11_EXT_12 contract), then every R12 host ledger
+for f in [f"{W}/r11/baselines/phys_b.jsonl", f"{W}/r11/baselines/phys_fresh.jsonl"] + glob.glob(f"{W}/r11/bl_audit/**/phys_*.jsonl", recursive=True):
+    for l in open(f):
+        try: r = json.loads(l)
+        except ValueError: continue
+        if not r.get("censored"): LED.setdefault(r["key"], {**r, "host": "gvlab2(R11 ledger)"})
 for f in glob.glob(f"{I}/verify/phys_*.jsonl"):
     vh = "gvlab2" if f.endswith("phys_r12.jsonl") else None
     for l in open(f):

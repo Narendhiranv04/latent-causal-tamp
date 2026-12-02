@@ -59,10 +59,10 @@
   "table": "c",
   "column": "E-M4M (cap 12)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 118 unverified)",
-  "successes": 19,
+  "status": "DONE",
+  "successes": 137,
   "denominator": 241,
-  "SR": 7.9,
+  "SR": 56.8,
   "median_planning_s": 269.14,
   "n_with_time": 241,
   "mean_mp_calls": 9.23,
@@ -76,9 +76,9 @@
    "gvlab: Intel Xeon Gold 5317 (CPU only)"
   ],
   "verify_hosts": [
-   "-",
    "gvlab",
    "gvlab2",
+   "gvlab2(R11 ledger)",
    "server"
   ],
   "source": [
@@ -118,10 +118,10 @@
   "table": "c",
   "column": "MO-SeGMan (cap 12)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 59 unverified)",
-  "successes": 14,
+  "status": "DONE",
+  "successes": 73,
   "denominator": 241,
-  "SR": 5.8,
+  "SR": 30.3,
   "median_planning_s": 300.01,
   "n_with_time": 241,
   "mean_mp_calls": 12.1,
@@ -135,9 +135,9 @@
    "gvlab: Intel Xeon Gold 5317 (CPU only)"
   ],
   "verify_hosts": [
-   "-",
    "gvlab",
-   "gvlab2"
+   "gvlab2",
+   "gvlab2(R11 ledger)"
   ],
   "source": [
    "R12/cap12"
@@ -176,10 +176,10 @@
   "table": "c",
   "column": "MS-MCTS (cap 12)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 70 unverified)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 70,
   "denominator": 241,
-  "SR": 0.0,
+  "SR": 29.0,
   "median_planning_s": 300.02,
   "n_with_time": 241,
   "mean_mp_calls": 9.05,
@@ -193,7 +193,7 @@
    "gvlab: Intel Xeon Gold 5317 (CPU only)"
   ],
   "verify_hosts": [
-   "-"
+   "gvlab2(R11 ledger)"
   ],
   "source": [
    "R12/cap12"
@@ -328,10 +328,10 @@
   "table": "c",
   "column": "NOR r12final A s0",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 11 unverified)",
-  "successes": 88,
+  "status": "DONE",
+  "successes": 99,
   "denominator": 241,
-  "SR": 36.5,
+  "SR": 41.1,
   "median_planning_s": 254.24,
   "n_with_time": 241,
   "mean_mp_calls": 5.29,
@@ -345,10 +345,9 @@
    "gvlab: Intel Xeon Gold 5317 (CPU only)"
   ],
   "verify_hosts": [
-   "-",
-   "?",
    "gvlab",
    "gvlab2",
+   "gvlab2(R11 ledger)",
    "server"
   ],
   "source": [
@@ -389,16 +388,16 @@
   "table": "c",
   "column": "Train K<=5: REAP Arm B c03500",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (27/99 planned, 13 unverified)",
-  "successes": 1,
+  "status": "PARTIAL (99/99 planned, 17 unverified)",
+  "successes": 22,
   "denominator": 99,
-  "SR": 1.0,
-  "median_planning_s": 199.51,
-  "n_with_time": 27,
-  "mean_mp_calls": 90.78,
-  "n_with_mp": 27,
-  "mean_phys_queries": 90.78,
-  "n_with_pq": 27,
+  "SR": 22.2,
+  "median_planning_s": 277.13,
+  "n_with_time": 99,
+  "mean_mp_calls": 93.35,
+  "n_with_mp": 99,
+  "mean_phys_queries": 93.35,
+  "n_with_pq": 99,
   "plan_hosts": [
    "blackwell"
   ],
@@ -408,7 +407,11 @@
   "verify_hosts": [
    "-",
    "?",
-   "pop-os"
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
   ],
   "source": [
    "R12"
@@ -468,28 +471,30 @@
   "table": "g",
   "column": "OvA A (ordered singleton) s0",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 180 unverified)",
-  "successes": 37,
+  "status": "PARTIAL (241/241 planned, 86 unverified)",
+  "successes": 117,
   "denominator": 241,
-  "SR": 15.4,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 48.5,
+  "median_planning_s": 3.97,
+  "n_with_time": 222,
   "mean_mp_calls": 0.0,
   "n_with_mp": 241,
   "mean_phys_queries": 0.0,
   "n_with_pq": 241,
   "plan_hosts": [
-   "blackwell"
+   "server"
   ],
   "hardware": [
-   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+   "server"
   ],
   "verify_hosts": [
    "-",
    "?",
    "gvlab",
    "gvlab2",
-   "pop-os"
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
   ],
   "source": [
    "R12"
@@ -500,25 +505,26 @@
   "table": "g",
   "column": "OvA A (ordered singleton) s0",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (99/99 planned, 38 unverified)",
-  "successes": 43,
+  "status": "PARTIAL (99/99 planned, 21 unverified)",
+  "successes": 53,
   "denominator": 99,
-  "SR": 43.4,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 53.5,
+  "median_planning_s": 40.19,
+  "n_with_time": 99,
   "mean_mp_calls": 0.0,
   "n_with_mp": 99,
   "mean_phys_queries": 0.0,
   "n_with_pq": 99,
   "plan_hosts": [
-   "blackwell"
+   "server"
   ],
   "hardware": [
-   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+   "server"
   ],
   "verify_hosts": [
    "-",
    "?",
+   "gvlab2",
    "pop-os",
    "server"
   ],
@@ -531,28 +537,30 @@
   "table": "g",
   "column": "OvA B (assignment) s0",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 190 unverified)",
-  "successes": 28,
+  "status": "PARTIAL (241/241 planned, 97 unverified)",
+  "successes": 110,
   "denominator": 241,
-  "SR": 11.6,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 45.6,
+  "median_planning_s": 0.81,
+  "n_with_time": 222,
   "mean_mp_calls": 0.0,
   "n_with_mp": 241,
   "mean_phys_queries": 0.0,
   "n_with_pq": 241,
   "plan_hosts": [
-   "blackwell"
+   "server"
   ],
   "hardware": [
-   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+   "server"
   ],
   "verify_hosts": [
    "-",
    "?",
    "gvlab",
    "gvlab2",
-   "pop-os"
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
   ],
   "source": [
    "R12"
@@ -563,21 +571,21 @@
   "table": "g",
   "column": "OvA B (assignment) s0",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (99/99 planned, 32 unverified)",
-  "successes": 47,
+  "status": "PARTIAL (99/99 planned, 15 unverified)",
+  "successes": 59,
   "denominator": 99,
-  "SR": 47.5,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 59.6,
+  "median_planning_s": 52.07,
+  "n_with_time": 99,
   "mean_mp_calls": 0.0,
   "n_with_mp": 99,
   "mean_phys_queries": 0.0,
   "n_with_pq": 99,
   "plan_hosts": [
-   "blackwell"
+   "server"
   ],
   "hardware": [
-   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+   "server"
   ],
   "verify_hosts": [
    "-",
