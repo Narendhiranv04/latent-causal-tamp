@@ -103,7 +103,10 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
         for j in JL:
             key = j["key"]
             if key in seen or key in done or not mine(key): continue
-            seen.add(key); jobs.append({**j, "path": fix(j["path"])})
+            # the scene file is resolved through OUR private index (canonical raw root of that root_id, mirrored on this host); inbox paths
+            # written on another host (e.g. /home/user1/mcts_poc/...) are not trusted to exist here.  Unknown roots are skipped, not failed.
+            if j.get("root_id") not in P: print("skip inbox job, root not in private index:", j.get("root_id"), flush=True); continue
+            seen.add(key); jobs.append({**j, "path": fix(P[j["root_id"]])})
 if REV: jobs.reverse()
 print(HOST, f"shard {k}/{n} sub {sj}/{sm}", "new verification jobs", len(jobs), flush=True)
 rc = 0
