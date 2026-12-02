@@ -34,7 +34,8 @@
    "P1": "6/63",
    "P2": "21/63 (short-VAL 25/40)",
    "round3": true,
-   "note": "P2 exceeds P1 by 23.8 pp >= 5 pp -> pre-stated third round R3B runs (242 roots, same budgets, prior B_P2 s0)"
+   "note": "P2 exceeds P1 by 23.8 pp >= 5 pp -> pre-stated third round R3B runs (242 roots, same budgets, prior B_P2 s0)",
+   "P3": "16/63"
   },
   "max_rounds": 3
  },
@@ -60,14 +61,38 @@
    "longVAL": "20/63",
    "shortVAL": "25/40",
    "note": "Blackwell torch 2.11 refit; diagnostic only"
+  },
+  "B_P3": {
+   "longVAL": "16/63",
+   "shortVAL": "26/40",
+   "host": "Blackwell inference, canonical gvlab fit"
   }
  },
  "arm_B": {
-  "status": "PENDING round 3 (R3B trees on Blackwell queue -> B_P3 fit gvlab -> dev-VAL)",
-  "selection_rule_stated_before_P3_outcome": "final Arm B = B_P3 (last native round) unless its seed-0 long-VAL goal success < B_P2's, then B_P2 (VAL only)",
-  "B_P2_canonical": {
-   "dir": "/home/nav/r12/disco/fits/B_P2",
-   "host": "gvlab torch 2.5.1"
+  "status": "FROZEN",
+  "checkpoint": "B_P2 (round 2) - selected by the pre-stated rule: B_P3 long-VAL 16/63 < B_P2 21/63",
+  "host": "gvlab torch 2.5.1 fit",
+  "training": "R1 (P0 prior) + R2B (B_P1 prior) trees on 242 roots (86 short + 156 long TRAIN); warm start B_P1",
+  "seeds": {
+   "s0": {
+    "dir": "/home/nav/r12/disco/fits/B_P2/s0",
+    "policy_sha256": "4c44e91ac35b3574d1063bbca20ef91fdb55c7562d211ab808f87580960a8e7b",
+    "value_sha256": "4842639342fa0ac423c1b79c6d429daa611018bd9cf55890e1e31fd65ba64233"
+   },
+   "s1": {
+    "dir": "/home/nav/r12/disco/fits/B_P2/s1",
+    "policy_sha256": "a2c0c2f6b24a64ad4a17820fe01a650def59e4083c69e6fa005fbe4ba5070eb7",
+    "value_sha256": "23b376b6c99c0bce663f374d3457f256376d54734ffd20ad5e45ea014cfb22a8"
+   },
+   "s2": {
+    "dir": "/home/nav/r12/disco/fits/B_P2/s2",
+    "policy_sha256": "2fb8ce51a5b2fd35ed8cc9a90cc9ae9a4eaa03f6b272af24a3f68636dc503969",
+    "value_sha256": "abcf12ac7d27268c61188cf33897cd0b506e7856cd891cf32b71ac3f18c83e5f"
+   }
+  },
+  "not_selected": {
+   "B_P3": "/home/nav/r12/disco/fits/B_P3 (round 3 completed, kept)",
+   "B_P2_bw211": "diagnostic Blackwell torch 2.11 refit"
   }
  },
  "inference": "native closed loop r12_closed_loop.py (B 32, H 12, 300 CPU-s), no online search; dev-VAL = closed-loop goal test, gvlab"
