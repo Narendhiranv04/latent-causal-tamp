@@ -129,3 +129,17 @@ cloned at the commits below) are in `sources/ORIGINAL_SOURCES.md` (this director
   - Blackwell: REAP sanity roots; OvA gate roots (identical plans, energy diff ~1e-9).
   - Fixed per-scene CPU budgets mean slower hosts search less within 300 CPU-s. Hosts are recorded per registry row; cross-host timing differences were accepted by the user.
 - **Calls.** Mean online motion-planner calls per scene during planning, recorded separately from physics queries. Ours / OvA = 0 / 0.
+
+## Reconciliation: historical unbatched GA-MCTS-ADAPT on TEST_SHORT 241 (registry 199 vs R13 relabel 185)
+
+Recomputed in final/RECONCILE_R11_ADAPT_TS241.json.
+
+- **Registry source.** The registry's 199/241 (82.6 %) is R11 A3 `reports/a3_mixed/MIXED_RESULTS.json` `per_root[...]['GA-MCTS-ADAPT'].o`. Those labels come from R11's own A3 ledgers, verified on Blackwell with R11_EXT_12:
+  - `a3_mixed/online/phys.jsonl` (new keys);
+  - `a3_mixed/budget/phys.jsonl` (222 of the 241 final ADAPT plans are SAME_AS the budget run's plans);
+  - `phys_b.jsonl`.
+- **Check.** Re-deriving every root from `online/selection.json` (point `final`) gives exactly 199 success / 42 fail / 0 unlabelled. This matches the registry on all 241 roots (0 differences).
+- **Keys.** Those plans are keyed R11P|root|seq|bounds (the plan's own DP partition). 204 of the 222 REPAIR keys are absent from the R12-era ledgers (R12 hosts + R11 baseline ledgers), because they were never re-verified in R12.
+- **R13's 185.** R13's diagnostic (`kgt3/r13/final/DIAG_TEST_SHORT.md`) relabels the same old plans from its normalised ledger table and finds 185 success / 41 fail / 15 unlabelled. With no label conflicts this is exactly consistent: 199 = 185 + 14, so the 15 unlabelled plans are 14 R11 successes and 1 R11 failure. The count gap is therefore a missing-label (label-source coverage) effect, not a contract change: same R11_EXT_12 contract, own chunk bounds, no 0↔1 conflict on any plan labelled in both.
+- **Not yet identified.** The 15 root ids can only be named from R13's per-root old labels, which `DIAG_TEST_SHORT_adapt_batched_vs_unbatched.json` does not store (it keeps discordant rows only). They need an export from the R13 agent.
+- **Historical only.** The 82.6 % previously quoted is the R11 unbatched run (Blackwell, R11 timing). The final table uses the batched R13 evaluation (FINAL_c_e), and the old value stays a historical diagnostic.
