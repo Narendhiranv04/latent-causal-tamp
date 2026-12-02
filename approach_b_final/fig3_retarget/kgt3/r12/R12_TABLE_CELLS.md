@@ -7,30 +7,42 @@ MP calls = mean online motion-planner calls per scene during planning; physics q
 
 Verification: every method's returned plan is checked by the same unchanged R11_EXT_12 evaluator (phys_ext.py: X_CHUNKED execution with the plan's own chunk bounds — [L] for all baselines, the planner's partition for LEGOLAS/OvA — final connector, endpoint Y, continuous replay), same monotone pick-and-place contract (<=12 relocations, each object moved at most once, to an originally empty cell, target protected), on parity-checked hosts (20/20 label parity on gvlab, Blackwell, laptop vs gvlab2).
 
-| Tab | Column | Cohort | Status | Succ/Den | SR % | Med. time s | Mean MP calls | Mean phys. queries | Plan host(s) | Source |
+| Tab | Column | Cohort | Status | Succ/Den (unverified) | SR % | Med. time s | Mean MP calls | Mean phys. queries | Plan host(s) | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| c | Ours GA-MCTS-ADAPT | K<=3 TEST_SHORT | DONE | 199/241 | 82.6 | 1.02 (n=241) | 0.0 (n=241) | 0.0 (n=241) | blackwell | R11/MIXED |
-| c | Ours GA-MCTS-ADAPT | K=4,5 BENCH_COMP | DONE | 65/99 | 65.7 | 295.01 (n=99) | 0.0 (n=99) | 0.0 (n=99) | blackwell | R11/MIXED |
-| c | E-M4M (cap 12) | K<=3 TEST_SHORT | DONE | 137/241 | 56.8 | 269.14 (n=241) | 9.23 (n=241) | 24.63 (n=241) | gvlab | R12/cap12 |
-| c | E-M4M (cap 12) | K=4,5 BENCH_COMP | DONE | 20/99 | 20.2 | 300.02 (n=99) | 19.56 (n=99) | 35.95 (n=99) | gvlab2 | R11audit/rerun |
-| c | MO-SeGMan (cap 12) | K<=3 TEST_SHORT | DONE | 73/241 | 30.3 | 300.01 (n=241) | 12.1 (n=241) | 25.73 (n=241) | gvlab | R12/cap12 |
-| c | MO-SeGMan (cap 12) | K=4,5 BENCH_COMP | DONE | 4/99 | 4.0 | 300.02 (n=99) | 11.67 (n=99) | 25.59 (n=99) | gvlab2 | R11audit/rerun |
-| c | MS-MCTS (cap 12) | K<=3 TEST_SHORT | DONE | 70/241 | 29.0 | 300.02 (n=241) | 9.05 (n=241) | 12.5 (n=241) | gvlab | R12/cap12 |
-| c | MS-MCTS (cap 12) | K=4,5 BENCH_COMP | DONE | 4/99 | 4.0 | 300.01 (n=99) | 17.46 (n=99) | 21.62 (n=99) | gvlab2 | R11audit/rerun |
-| c | REAP original 12h | K<=3 TEST_SHORT | DONE | 122/241 | 50.6 | 149.7 (n=241) | 43.14 (n=241) | 43.14 (n=241) | gvlab2 | R11/orig |
-| c | REAP original 12h | K=4,5 BENCH_COMP | DONE | 23/99 | 23.2 | 300.82 (n=99) | 77.99 (n=99) | 77.99 (n=99) | gvlab2 | R11/orig |
-| c | DISCO Arm A | K<=3 TEST_SHORT | PENDING (no rows) | 0/241 | None | None (n=0) | None (n=0) | None (n=0) |  |  |
-| c | DISCO Arm A | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 | None | None (n=0) | None (n=0) | None (n=0) |  |  |
-| c | NOR r12final A s0 | K<=3 TEST_SHORT | DONE | 99/241 | 41.1 | 254.24 (n=241) | 5.29 (n=241) | 8.43 (n=241) | gvlab | R12 |
-| c | NOR r12final A s0 | K=4,5 BENCH_COMP | DONE | 3/99 | 3.0 | 300.0 (n=99) | 11.43 (n=99) | 15.52 (n=99) | gvlab | R12 |
-| c | Train K<=5: REAP Arm B c03500 | K=4,5 BENCH_COMP | PARTIAL (99/99 planned, 17 unverified) | 22/99 | 22.2 | 277.13 (n=99) | 93.35 (n=99) | 93.35 (n=99) | blackwell | R12 |
-| c | Train K<=5: DISCO Arm B | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 | None | None (n=0) | None (n=0) | None (n=0) |  |  |
-| c | Train K<=5: NOR r12final B s0 | K=4,5 BENCH_COMP | DONE | 3/99 | 3.0 | 300.01 (n=99) | 10.89 (n=99) | 14.34 (n=99) | gvlab | R12 |
-| g | OvA A (ordered singleton) s0 | K<=3 TEST_SHORT | PARTIAL (241/241 planned, 86 unverified) | 117/241 | 48.5 | 3.97 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
-| g | OvA A (ordered singleton) s0 | K=4,5 BENCH_COMP | PARTIAL (99/99 planned, 21 unverified) | 53/99 | 53.5 | 40.19 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
-| g | OvA B (assignment) s0 | K<=3 TEST_SHORT | PARTIAL (241/241 planned, 97 unverified) | 110/241 | 45.6 | 0.81 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
-| g | OvA B (assignment) s0 | K=4,5 BENCH_COMP | PARTIAL (99/99 planned, 15 unverified) | 59/99 | 59.6 | 52.07 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| c | Ours GA-MCTS-ADAPT | K<=3 TEST_SHORT | DONE | 199/241 (0) | 82.6 | 1.02 (n=241) | 0.0 (n=241) | 0.0 (n=241) | blackwell | R11/MIXED |
+| c | Ours GA-MCTS-ADAPT | K=4,5 BENCH_COMP | DONE | 65/99 (0) | 65.7 | 295.01 (n=99) | 0.0 (n=99) | 0.0 (n=99) | blackwell | R11/MIXED |
+| c | E-M4M (cap 12) | K<=3 TEST_SHORT | DONE | 137/241 (0) | 56.8 | 269.14 (n=241) | 9.23 (n=241) | 24.63 (n=241) | gvlab | R12/cap12 |
+| c | E-M4M (cap 12) | K=4,5 BENCH_COMP | DONE | 20/99 (0) | 20.2 | 300.02 (n=99) | 19.56 (n=99) | 35.95 (n=99) | gvlab2 | R11audit/rerun |
+| c | MO-SeGMan (cap 12) | K<=3 TEST_SHORT | DONE | 73/241 (0) | 30.3 | 300.01 (n=241) | 12.1 (n=241) | 25.73 (n=241) | gvlab | R12/cap12 |
+| c | MO-SeGMan (cap 12) | K=4,5 BENCH_COMP | DONE | 4/99 (0) | 4.0 | 300.02 (n=99) | 11.67 (n=99) | 25.59 (n=99) | gvlab2 | R11audit/rerun |
+| c | MS-MCTS (cap 12) | K<=3 TEST_SHORT | DONE | 70/241 (0) | 29.0 | 300.02 (n=241) | 9.05 (n=241) | 12.5 (n=241) | gvlab | R12/cap12 |
+| c | MS-MCTS (cap 12) | K=4,5 BENCH_COMP | DONE | 4/99 (0) | 4.0 | 300.01 (n=99) | 17.46 (n=99) | 21.62 (n=99) | gvlab2 | R11audit/rerun |
+| c | REAP original 12h | K<=3 TEST_SHORT | DONE | 122/241 (0) | 50.6 | 149.7 (n=241) | 43.14 (n=241) | 43.14 (n=241) | gvlab2 | R11/orig |
+| c | REAP original 12h | K=4,5 BENCH_COMP | DONE | 23/99 (0) | 23.2 | 300.82 (n=99) | 77.99 (n=99) | 77.99 (n=99) | gvlab2 | R11/orig |
+| c | DISCO Arm A s0 | K<=3 TEST_SHORT | DONE | 113/241 (0) | 46.9 | 310.0 (n=241) | 8.51 (n=241) | 6.4 (n=241) | gvlab | R12 |
+| c | DISCO Arm A s0 | K=4,5 BENCH_COMP | DONE | 4/99 (0) | 4.0 | 338.13 (n=99) | 10.36 (n=99) | 8.01 (n=99) | gvlab | R12 |
+| c | DISCO Arm A s1 (extra seed) | K<=3 TEST_SHORT | PARTIAL (113/241 planned, 47 unverified) | 10/241 (47) | 4.1 | 236.57 (n=113) | 8.81 (n=113) | 6.61 (n=113) | gvlab | R12 |
+| c | DISCO Arm A s1 (extra seed) | K=4,5 BENCH_COMP | DONE | 4/99 (0) | 4.0 | 360.31 (n=99) | 10.39 (n=99) | 8.02 (n=99) | gvlab | R12 |
+| c | DISCO Arm A s2 (extra seed) | K<=3 TEST_SHORT | PENDING (no rows) | 0/241 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | DISCO Arm A s2 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows) | 0/99 (0) | None | None (n=0) | None (n=0) | None (n=0) |  |  |
+| c | NOR r12final A s0 | K<=3 TEST_SHORT | DONE | 99/241 (0) | 41.1 | 254.24 (n=241) | 5.29 (n=241) | 8.43 (n=241) | gvlab | R12 |
+| c | NOR r12final A s0 | K=4,5 BENCH_COMP | DONE | 3/99 (0) | 3.0 | 300.0 (n=99) | 11.43 (n=99) | 15.52 (n=99) | gvlab | R12 |
+| c | Train K<=5: REAP Arm B c03500 | K=4,5 BENCH_COMP | DONE | 30/99 (0) | 30.3 | 277.13 (n=99) | 93.35 (n=99) | 93.35 (n=99) | blackwell | R12 |
+| c | Train K<=5: DISCO Arm B s0 | K=4,5 BENCH_COMP | DONE | 26/99 (0) | 26.3 | 300.77 (n=99) | 23.53 (n=99) | 19.37 (n=99) | server | R12 |
+| c | Train K<=5: NOR r12final B s0 | K=4,5 BENCH_COMP | DONE | 3/99 (0) | 3.0 | 300.01 (n=99) | 10.89 (n=99) | 14.34 (n=99) | gvlab | R12 |
+| g | OvA A (ordered singleton) s0 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 3.97 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA A (ordered singleton) s0 | K=4,5 BENCH_COMP | DONE | 67/99 (0) | 67.7 | 50.2 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| g | OvA A (ordered singleton) s1 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 2.6 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA A (ordered singleton) s1 | K=4,5 BENCH_COMP | DONE | 67/99 (0) | 67.7 | 40.19 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| g | OvA A (ordered singleton) s2 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 3.87 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA A (ordered singleton) s2 | K=4,5 BENCH_COMP | DONE | 67/99 (0) | 67.7 | 67.0 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| g | OvA B (assignment) s0 | K<=3 TEST_SHORT | DONE | 191/241 (0) | 79.3 | 0.81 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA B (assignment) s0 | K=4,5 BENCH_COMP | DONE | 63/99 (0) | 63.6 | 54.28 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| g | OvA B (assignment) s1 | K<=3 TEST_SHORT | DONE | 189/241 (0) | 78.4 | 0.67 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA B (assignment) s1 | K=4,5 BENCH_COMP | DONE | 66/99 (0) | 66.7 | 52.07 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
+| g | OvA B (assignment) s2 | K<=3 TEST_SHORT | DONE | 190/241 (0) | 78.8 | 0.87 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
+| g | OvA B (assignment) s2 | K=4,5 BENCH_COMP | DONE | 63/99 (0) | 63.6 | 65.05 (n=99) | 0.0 (n=99) | 0.0 (n=99) | server | R12 |
 
-Hardware: gvlab2: AMD Threadripper 7960X, RTX 5090; gvlab: Intel Xeon Gold 5317 (CPU only); laptop: AMD Ryzen 9 8940HX (CPU only); Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell
+Hardware: gvlab2: AMD Threadripper 7960X, RTX 5090; gvlab: Intel Xeon Gold 5317 (CPU only); laptop: AMD Ryzen 9 8940HX (CPU only); Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell; Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell; laptop: AMD Ryzen 9 8940HX (CPU only); gvlab2: AMD Threadripper 7960X, RTX 5090
 
 Notes: '?' host = planning job record not yet relayed. n=0 in a time/calls column = not yet recoverable from the logs for that cell (stated per cell). LEGOLAS/OvA MP calls and physics queries are 0 by construction (no simulator or motion planner during planning). Ours (R11) timing host = Blackwell.

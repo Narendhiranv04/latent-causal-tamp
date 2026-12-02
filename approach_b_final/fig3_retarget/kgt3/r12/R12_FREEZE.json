@@ -1,0 +1,47 @@
+{
+ "utc": "2026-12-02T09:29:30Z",
+ "branch": "naren/r12-faithful-baselines",
+ "table_cohorts": {
+  "K<=3": "TEST_SHORT corrective (241)",
+  "K=4,5": "BENCH_COMP (99)"
+ },
+ "verifier": {
+  "name": "R11_EXT_12 (r11/phys_ext.py, unchanged)",
+  "sha256": "20658644e44c560b9d58d38fcd91b9bba23a0d0cad8197b0062034fef1aba037",
+  "host_label_parity": "20/20 on gvlab, Blackwell (r2), laptop vs gvlab2"
+ },
+ "models": {
+  "LEGOLAS": "R10_MODEL_FREEZE.json sha256 81f96f3d7a6213af98da00a6f16ed4daacaae62ed4fec59ce2bde8aa450246fb (frozen; R11 production results reused, timing host Blackwell)",
+  "NOR_r12final": {
+   "A_s0": "os 8609458182f23c16 rp cc40b0189941dd6a st 34214d47a7d50729",
+   "B_s0": "os 3d8317df69ba2518 rp dbc7b660f32eceee st a3c7ef7e78a6b9af",
+   "note": "6 models A/B x s0-2, early stopping on holdout; Blackwell ~/r12/nor/models/r12final"
+  },
+  "REAP_original": "reap_shelf66_scratch_v4_s1_12h policy_gnn sha256 8c4f1776c7c0d4da... (= r12/reap/models/orig_12h)",
+  "REAP_armB": "c03500 selected on VAL (val61+val306: 31/287), Blackwell ~/r12/reap/benchB/models/reapB_c03500",
+  "DISCO": {
+   "freeze_file": "disco/R12_DISCO_FREEZE.json",
+   "sha256": "ee3f339a01a424756250ea5a48ba9513bf4c63e300313b567f871afbcbe8b1f5",
+   "A": "A_P2 s0-2",
+   "B": "B_P2 s0-2 (round-3 rule: B_P3 16/63 < B_P2 21/63)"
+  },
+  "analytical": "E-M4M / MO-SeGMan / MS-MCTS corrected (R11 audit wt_fix = length_gt_3 lift only), R11_KMAX=12, paper config, seed 0, 300 CPU-s",
+  "OvA": {
+   "freeze_file": "ordered_vs_assign/R12_ORDERED_VS_ASSIGNMENT_FREEZE.json",
+   "sha256": "cbb328bf90caf65d200af49b26c35cba179c61e9a5a38b6fa1c1739ec805f60e"
+  }
+ },
+ "data": {
+  "inventory": "inventory/R12_DATASET_INVENTORY.json",
+  "inventory_sha256": "5f5a4b2d139f27ee1eb6ac4ca2257c9254ae16acfbefdd4866acb017509fbcda",
+  "registry": "registry/R12_RESULTS_REGISTRY.jsonl.gz",
+  "registry_sha256": "7041437935304670299fedb6ab9bbcc61df0ba6815ecff70371371067c706c36",
+  "table_cells": "R12_TABLE_CELLS.json",
+  "table_cells_sha256": "42312ff49ec680290b66e10932a744e682f078726306dbb90b9bbec898e31661"
+ },
+ "pending": [
+  "DISCO Arm A s1 (extra seed) | K<=3 TEST_SHORT | PARTIAL (113/241 planned, 47 unverified)",
+  "DISCO Arm A s2 (extra seed) | K<=3 TEST_SHORT | PENDING (no rows)",
+  "DISCO Arm A s2 (extra seed) | K=4,5 BENCH_COMP | PENDING (no rows)"
+ ]
+}

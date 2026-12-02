@@ -5,6 +5,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 199,
+  "unverified": 0,
   "denominator": 241,
   "SR": 82.6,
   "median_planning_s": 1.02,
@@ -33,6 +34,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 65,
+  "unverified": 0,
   "denominator": 99,
   "SR": 65.7,
   "median_planning_s": 295.01,
@@ -61,6 +63,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 137,
+  "unverified": 0,
   "denominator": 241,
   "SR": 56.8,
   "median_planning_s": 269.14,
@@ -92,6 +95,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 20,
+  "unverified": 0,
   "denominator": 99,
   "SR": 20.2,
   "median_planning_s": 300.02,
@@ -120,6 +124,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 73,
+  "unverified": 0,
   "denominator": 241,
   "SR": 30.3,
   "median_planning_s": 300.01,
@@ -150,6 +155,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 4,
+  "unverified": 0,
   "denominator": 99,
   "SR": 4.0,
   "median_planning_s": 300.02,
@@ -178,6 +184,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 70,
+  "unverified": 0,
   "denominator": 241,
   "SR": 29.0,
   "median_planning_s": 300.02,
@@ -206,6 +213,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 4,
+  "unverified": 0,
   "denominator": 99,
   "SR": 4.0,
   "median_planning_s": 300.01,
@@ -234,6 +242,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 122,
+  "unverified": 0,
   "denominator": 241,
   "SR": 50.6,
   "median_planning_s": 149.7,
@@ -262,6 +271,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 23,
+  "unverified": 0,
   "denominator": 99,
   "SR": 23.2,
   "median_planning_s": 300.82,
@@ -286,10 +296,135 @@
  },
  {
   "table": "c",
-  "column": "DISCO Arm A",
+  "column": "DISCO Arm A s0",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "DONE",
+  "successes": 113,
+  "unverified": 0,
+  "denominator": 241,
+  "SR": 46.9,
+  "median_planning_s": 310.0,
+  "n_with_time": 241,
+  "mean_mp_calls": 8.51,
+  "n_with_mp": 241,
+  "mean_phys_queries": 6.4,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "wall_s"
+ },
+ {
+  "table": "c",
+  "column": "DISCO Arm A s0",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 4,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 4.0,
+  "median_planning_s": 338.13,
+  "n_with_time": 99,
+  "mean_mp_calls": 10.36,
+  "n_with_mp": 99,
+  "mean_phys_queries": 8.01,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "?",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "wall_s"
+ },
+ {
+  "table": "c",
+  "column": "DISCO Arm A s1 (extra seed)",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "PARTIAL (113/241 planned, 47 unverified)",
+  "successes": 10,
+  "unverified": 47,
+  "denominator": 241,
+  "SR": 4.1,
+  "median_planning_s": 236.57,
+  "n_with_time": 113,
+  "mean_mp_calls": 8.81,
+  "n_with_mp": 113,
+  "mean_phys_queries": 6.61,
+  "n_with_pq": 113,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "-",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "wall_s"
+ },
+ {
+  "table": "c",
+  "column": "DISCO Arm A s1 (extra seed)",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 4,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 4.0,
+  "median_planning_s": 360.31,
+  "n_with_time": 99,
+  "mean_mp_calls": 10.39,
+  "n_with_mp": 99,
+  "mean_phys_queries": 8.02,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "gvlab2",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "wall_s"
+ },
+ {
+  "table": "c",
+  "column": "DISCO Arm A s2 (extra seed)",
   "cohort": "K<=3 TEST_SHORT",
   "status": "PENDING (no rows)",
   "successes": 0,
+  "unverified": 0,
   "denominator": 241,
   "SR": null,
   "median_planning_s": null,
@@ -306,10 +441,11 @@
  },
  {
   "table": "c",
-  "column": "DISCO Arm A",
+  "column": "DISCO Arm A s2 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
   "status": "PENDING (no rows)",
   "successes": 0,
+  "unverified": 0,
   "denominator": 99,
   "SR": null,
   "median_planning_s": null,
@@ -330,6 +466,7 @@
   "cohort": "K<=3 TEST_SHORT",
   "status": "DONE",
   "successes": 99,
+  "unverified": 0,
   "denominator": 241,
   "SR": 41.1,
   "median_planning_s": 254.24,
@@ -361,6 +498,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 3,
+  "unverified": 0,
   "denominator": 99,
   "SR": 3.0,
   "median_planning_s": 300.0,
@@ -388,10 +526,11 @@
   "table": "c",
   "column": "Train K<=5: REAP Arm B c03500",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (99/99 planned, 17 unverified)",
-  "successes": 22,
+  "status": "DONE",
+  "successes": 30,
+  "unverified": 0,
   "denominator": 99,
-  "SR": 22.2,
+  "SR": 30.3,
   "median_planning_s": 277.13,
   "n_with_time": 99,
   "mean_mp_calls": 93.35,
@@ -405,8 +544,6 @@
    "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
   ],
   "verify_hosts": [
-   "-",
-   "?",
    "gvlab",
    "gvlab2",
    "gvlab2(R11 ledger)",
@@ -420,22 +557,32 @@
  },
  {
   "table": "c",
-  "column": "Train K<=5: DISCO Arm B",
+  "column": "Train K<=5: DISCO Arm B s0",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 26,
+  "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "SR": 26.3,
+  "median_planning_s": 300.77,
+  "n_with_time": 99,
+  "mean_mp_calls": 23.53,
+  "n_with_mp": 99,
+  "mean_phys_queries": 19.37,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "gvlab2",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
@@ -444,6 +591,7 @@
   "cohort": "K=4,5 BENCH_COMP",
   "status": "DONE",
   "successes": 3,
+  "unverified": 0,
   "denominator": 99,
   "SR": 3.0,
   "median_planning_s": 300.01,
@@ -471,10 +619,11 @@
   "table": "g",
   "column": "OvA A (ordered singleton) s0",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 86 unverified)",
-  "successes": 117,
+  "status": "DONE",
+  "successes": 192,
+  "unverified": 0,
   "denominator": 241,
-  "SR": 48.5,
+  "SR": 79.7,
   "median_planning_s": 3.97,
   "n_with_time": 222,
   "mean_mp_calls": 0.0,
@@ -485,10 +634,9 @@
    "server"
   ],
   "hardware": [
-   "server"
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
   ],
   "verify_hosts": [
-   "-",
    "?",
    "gvlab",
    "gvlab2",
@@ -505,10 +653,77 @@
   "table": "g",
   "column": "OvA A (ordered singleton) s0",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (99/99 planned, 21 unverified)",
-  "successes": 53,
+  "status": "DONE",
+  "successes": 67,
+  "unverified": 0,
   "denominator": 99,
-  "SR": 53.5,
+  "SR": 67.7,
+  "median_planning_s": 50.2,
+  "n_with_time": 99,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 99,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab2",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA A (ordered singleton) s1",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "DONE",
+  "successes": 192,
+  "unverified": 0,
+  "denominator": 241,
+  "SR": 79.7,
+  "median_planning_s": 2.6,
+  "n_with_time": 222,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 241,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA A (ordered singleton) s1",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 67,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 67.7,
   "median_planning_s": 40.19,
   "n_with_time": 99,
   "mean_mp_calls": 0.0,
@@ -519,10 +734,75 @@
    "server"
   ],
   "hardware": [
-   "server"
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
   ],
   "verify_hosts": [
-   "-",
+   "?",
+   "gvlab2",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA A (ordered singleton) s2",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "DONE",
+  "successes": 192,
+  "unverified": 0,
+  "denominator": 241,
+  "SR": 79.7,
+  "median_planning_s": 3.87,
+  "n_with_time": 222,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 241,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA A (ordered singleton) s2",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 67,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 67.7,
+  "median_planning_s": 67.0,
+  "n_with_time": 99,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 99,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
    "?",
    "gvlab2",
    "pop-os",
@@ -537,10 +817,11 @@
   "table": "g",
   "column": "OvA B (assignment) s0",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (241/241 planned, 97 unverified)",
-  "successes": 110,
+  "status": "DONE",
+  "successes": 191,
+  "unverified": 0,
   "denominator": 241,
-  "SR": 45.6,
+  "SR": 79.3,
   "median_planning_s": 0.81,
   "n_with_time": 222,
   "mean_mp_calls": 0.0,
@@ -551,10 +832,9 @@
    "server"
   ],
   "hardware": [
-   "server"
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
   ],
   "verify_hosts": [
-   "-",
    "?",
    "gvlab",
    "gvlab2",
@@ -571,10 +851,77 @@
   "table": "g",
   "column": "OvA B (assignment) s0",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PARTIAL (99/99 planned, 15 unverified)",
-  "successes": 59,
+  "status": "DONE",
+  "successes": 63,
+  "unverified": 0,
   "denominator": 99,
-  "SR": 59.6,
+  "SR": 63.6,
+  "median_planning_s": 54.28,
+  "n_with_time": 99,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 99,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab2",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA B (assignment) s1",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "DONE",
+  "successes": 189,
+  "unverified": 0,
+  "denominator": 241,
+  "SR": 78.4,
+  "median_planning_s": 0.67,
+  "n_with_time": 222,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 241,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA B (assignment) s1",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 66,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 66.7,
   "median_planning_s": 52.07,
   "n_with_time": 99,
   "mean_mp_calls": 0.0,
@@ -585,10 +932,75 @@
    "server"
   ],
   "hardware": [
-   "server"
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
   ],
   "verify_hosts": [
-   "-",
+   "?",
+   "gvlab2",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA B (assignment) s2",
+  "cohort": "K<=3 TEST_SHORT",
+  "status": "DONE",
+  "successes": 190,
+  "unverified": 0,
+  "denominator": 241,
+  "SR": 78.8,
+  "median_planning_s": 0.87,
+  "n_with_time": 222,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 241,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "?",
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
+  "time_field": "t_incumbent_s"
+ },
+ {
+  "table": "g",
+  "column": "OvA B (assignment) s2",
+  "cohort": "K=4,5 BENCH_COMP",
+  "status": "DONE",
+  "successes": 63,
+  "unverified": 0,
+  "denominator": 99,
+  "SR": 63.6,
+  "median_planning_s": 65.05,
+  "n_with_time": 99,
+  "mean_mp_calls": 0.0,
+  "n_with_mp": 99,
+  "mean_phys_queries": 0.0,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
    "?",
    "gvlab2",
    "pop-os",

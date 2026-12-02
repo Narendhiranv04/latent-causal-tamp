@@ -59,33 +59,44 @@ def bkey(rid, moves, bounds=None):
     b = bounds or [len(order)]
     return f"R11B|{rid}|{json.dumps(order)}" if b == [len(order)] else f"R12P|{rid}|{json.dumps(order)}|{json.dumps(b)}"
 def stats_of(f):
-    s = f.replace("predictions", "stats"); return {json.loads(l)["root_id"]: json.loads(l) for l in open(s)} if os.path.exists(s) else {}
+    s = f.replace("predictions", "stats"); D = {}
+    if os.path.exists(s):
+        for l in open(s):
+            try: r = json.loads(l); D[r["root_id"]] = r
+            except (ValueError, KeyError): pass  # partial line (file still being written/relayed)
+    return D
 for f in glob.glob(f"{I}/analytical/out_*/*/part_*/*_paper_s0_b300/predictions_3d.jsonl"):
     m = f.split("/")[-2].split("_")[0]; part = f.split("/")[-3]; coh = f.split("/out_")[1].split("/")[0]
     ph = "gvlab2" if (coh == "bs395" and m == "em4m" and part in ("part_0", "part_1")) else "gvlab"
     S = stats_of(f)
     for l in open(f):
-        r = json.loads(l); st = S.get(r["root_id"], {})
+        try: r = json.loads(l)
+        except ValueError: continue
+        st = S.get(r["root_id"], {})
         r12emit(r["root_id"], m, "cap12_corrected", 0, r["decision"], bkey(r["root_id"], r.get("moves") or []), len(r.get("moves") or []), ph,
                 cpu=(st.get("phys") or {}).get("cpu_s"), extra=dict(termination=r.get("termination") or st.get("termination")))
 for f in glob.glob(f"{I}/nor_out/*/*/predictions*.jsonl"):
     md = f.split("/")[-2]; S = stats_of(f)
     for l in open(f):
-        r = json.loads(l); st = S.get(r["root_id"], {})
+        try: r = json.loads(l)
+        except ValueError: continue
+        st = S.get(r["root_id"], {})
         r12emit(r["root_id"], "nor_r12final_" + md[0], "r12final/" + md, int(md[-1]), r["decision"], bkey(r["root_id"], r.get("moves") or []),
                 len(r.get("moves") or []), "gvlab", cpu=(st.get("phys") or {}).get("cpu_s"), extra=dict(termination=r.get("termination")))
 for f in glob.glob(f"{I}/reap/pred/reap_orig12h_*.jsonl"):
     for l in open(f):
-        r = json.loads(l)
+        try: r = json.loads(l)
+        except ValueError: continue
         r12emit(r["root_id"], "reap", "orig_12h", 0, r["decision"], bkey(r["root_id"], r.get("moves") or []), len(r.get("moves") or []), "blackwell",
                 cpu=r.get("cpu_s"), extra=dict(abstain_reason=r.get("abstain_reason")))
 for f in glob.glob(f"{I}/pred_extra/*/*.jsonl"):
     name = f.split("/")[-2]
     for l in open(f):
-        r = json.loads(l)
+        try: r = json.loads(l)
+        except ValueError: continue
         r12emit(r["root_id"], r.get("method", name), r.get("ckpt", "R10_freeze"), r.get("seed", 0), r["decision"],
                 bkey(r["root_id"], r.get("moves") or [], r.get("bounds")), len(r.get("moves") or []), r.get("host", "blackwell"), wall=r.get("wall_s"),
-                extra={k: r[k] for k in ("t_incumbent_s", "plan_wall_s", "cohort") if k in r})
+                cpu=r.get("cpu_s"), extra={k: r[k] for k in ("t_incumbent_s", "plan_wall_s", "cohort", "planner_calls", "physical_calls", "termination") if k in r})
 for f in glob.glob(f"{I}/pred_extra/legolas_bs395_*/selection_*.json.txt"):
     for s in json.load(open(f)):  # every anytime checkpoint of the shared trace (t1..t300, final); registry/tables pick the point
         r12emit(s["root_id"], "LEGOLAS:" + s["arm"], "R10_freeze", 0, s["decision"], s.get("job"), s.get("m"), "blackwell", extra=dict(point=s["point"], sel_status=s["status"]))

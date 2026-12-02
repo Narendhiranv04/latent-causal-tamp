@@ -56,6 +56,8 @@ def main():
             T[(r["fam"], r["root_id"])] = r; continue
         if s == "R12":
             X = {k: r.get(k) for k in ("plan_host", "verify_host", "cpu_s", "termination", "point", "sel_status", "abstain_reason", "t_incumbent_s", "plan_wall_s") if r.get(k) is not None}
+            if r.get("planner_calls") is not None: X["mp_calls"] = r["planner_calls"]       # DISCO: online motion-planner calls during planning
+            if r.get("physical_calls") is not None: X["phys_queries"] = r["physical_calls"]  # DISCO: physics queries during planning
             X.setdefault("verify_host", None)
             if a in AN:
                 add("3d", r["root_id"], AN[a], "none", 0, "R12/cap12", "VALID", o, r["decision"], r["m"], extra=X)
@@ -64,6 +66,9 @@ def main():
             elif a == "reap":
                 add("3d", r["root_id"], "REAP", "orig_12h", 0, "R12", "VALID", o, r["decision"], r["m"], extra=X)
             else:
+                if a.startswith("DISCO-R12-"):  # DISCO-R12-<arm>-s<seed>
+                    arm = a.split("-")[2]; add("3d", r["root_id"], f"DISCO R12 {arm}", f"R12_{arm}_s{r.get('seed') or 0}", r.get("seed") or 0, "R12", "VALID", o, r["decision"], r["m"], r.get("wall_s"), extra=X)
+                    continue
                 add("3d", r["root_id"], a if a.startswith("LEGOLAS:") else ("REAP armB c03500" if a.startswith("reapB") else "MCTS:" + a), r.get("ckpt") or "R10_freeze", r.get("seed") or 0, "R12", "VALID", o, r["decision"], r["m"], r.get("wall_s"), extra=X)
             continue
         if s.startswith("R10"):
@@ -110,7 +115,7 @@ def main():
             r["wall_s"] = r.get("wall_s") if r.get("wall_s") is not None else t["wall_s"]
             r.update(cpu_s=r.get("cpu_s") or t["cpu_s"], mp_calls=t.get("mp_calls"), phys_queries=t.get("phys_queries"), calls_detail=t["calls_detail"])
             if t.get("plan_host") not in (None, "?"): r["plan_host"] = t["plan_host"]
-        elif r["method"].startswith(("LEGOLAS", "MCTS:")): r.update(mp_calls=0, phys_queries=0)
+        elif r["method"].startswith(("LEGOLAS", "MCTS:")): r.update(mp_calls=0, phys_queries=0)  # DISCO rows carry their own counters
     with gzip.open(out / "R12_RESULTS_REGISTRY.jsonl.gz", "wt") as f:
         for r in recs: f.write(json.dumps(r) + "\n")
     # missing-cells matrix: final R12 method rows x 3D cohorts (seed 0 primary; extra seeds listed)

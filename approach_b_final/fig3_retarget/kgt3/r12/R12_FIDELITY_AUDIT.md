@@ -114,3 +114,18 @@ cloned at the commits below) are in `sources/ORIGINAL_SOURCES.md` (this director
    restores it; the learned-STOP adapter becomes a diagnostic.
 4. Analytical planners: no material deviation beyond D1 and the shared pick-and-place / monotone contract; remaining C items are
    unstated paper parameters or approximations required by the grid; budgets disclosed.
+
+## Final R12 evaluation contract (appended 2026-12-02; the audit above is unchanged)
+
+- **Common physical contract for every method.** Monotone pick-and-place: each object moves at most once, to an originally empty cell, the target is protected, and at most H_max = 12 relocations. Analytical cap-12 runs use the corrected adapter (D1 fixed). DISCO and NOR are parameterised by H_max (D2 removed).
+- **Common verification.** Every returned plan is verified by the same unchanged R11_EXT_12 evaluator: `phys_ext.py` sha256 20658644…, X_CHUNKED execution with the plan's own chunk bounds, final connector, endpoint Y, continuous replay.
+  - Baselines execute one continuous chunk, bounds [L].
+  - LEGOLAS / OvA plans keep their own partition: OvA-A uses singleton bounds [1..L]; OvA-B and LEGOLAS use their DP chunks.
+  - Labels are reused only on an exact (scene, ordered moves, bounds) key, never across a different partition.
+  - Verifier label parity on 20 gvlab2-verified plans: gvlab 20/20, laptop 20/20, Blackwell 20/20 (run 2, after an uncontended rerun; run 1 had 4 capped UNKNOWN components and 0 label conflicts).
+- **Planning hosts.** Plan parity was checked against gvlab2:
+  - gvlab: analytical / NOR identical plans on 10 dev roots, except 3 E-M4M budget-bound runs; DISCO closed-loop PASS.
+  - laptop: 8/8 analytical, 10/10 NOR.
+  - Blackwell: REAP sanity roots; OvA gate roots (identical plans, energy diff ~1e-9).
+  - Fixed per-scene CPU budgets mean slower hosts search less within 300 CPU-s. Hosts are recorded per registry row; cross-host timing differences were accepted by the user.
+- **Calls.** Mean online motion-planner calls per scene during planning, recorded separately from physics queries. Ours / OvA = 0 / 0.
