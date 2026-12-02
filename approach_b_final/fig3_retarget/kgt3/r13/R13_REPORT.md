@@ -531,3 +531,70 @@ Otherwise stop at exhaustion or the 295 s deadline. No reliability (G-CAL) stop.
 - GPU process count at start and end, 1-minute load at start, lane CPU and concurrency label.
 
 **Diagnostics only.** The earlier E4 (unbatched, variable queue concurrency) and the R12 ova timings are kept separately as diagnostics and are never mixed with these results.
+
+## Stage-2 results (2026-12-02 ~15:15 IST; `STAGE2_ANALYSIS.json`, `stage2_analysis.py`)
+
+**Labels.** Every ledger row (R11P index keys, R12P / R11B name keys) is normalised to (root, ordered names and cells, bounds): 11,675 labels, with 13 conflicting duplicates (first row kept). Unverified plans are shown as [pessimistic, optimistic] intervals.
+
+**Panel (f) sealed and queued.** The paired run (198 runs) is sealed (`e4/seals_pairf.txt`). Its verification has 15 new jobs in `pred_extra/r13_e4f/`. The other 2,163 checkpoint plans were already labelled or pending in other R13 sets.
+
+### (A) E2b confirmation: frozen R13-CONV on STOP_CAL_AUDIT (83 corrective roots, 349/376 incumbents labelled, no tuning)
+
+| Rule | Success [pessimistic, optimistic] | Loss / rescue vs S0 | Stops | Mean / median / p90 wall, s |
+|---|---|---|---|---|
+| S0 budget-only | [52, 57] | – | – | 72.6 / 6.6 / 295 |
+| S0@120 | [52, 56] | 0 / 0 | – | 34.8 |
+| S1 τ .8 (current) | **[55, 60]** | 0 / **3** | 24 reliability (4 fail) | 64.8 / 2.0 / 295 |
+| S1d | [55, 60] | 0 / 3 | 56 reliability (7 fail) | 64.4 |
+| **R13-CONV (frozen)** | [52, 57] | **0 / 0** | 17 convergence | **58.5** / 6.6 / 293 |
+
+- R13-CONV is **non-inferior to budget-only** (0 losses) and saves 19 % of mean wall.
+- On this cohort, however, the current S1 rule is **better on success**: +3 rescues and no losses, at 6 s more mean wall.
+
+### (B) Exact comp99 replay (A3 budget path, 617/627 incumbents labelled; dev-exposed, descriptive; unbatched scoring at 10 planners per GPU)
+
+| Rule | Success | Loss / rescue | L5 success | Mean wall (L5), s |
+|---|---|---|---|---|
+| S0 budget-only | 66 | – | 16 | 232.7 (287) |
+| S0@120 / @60 | 62 / 57 | 4 / 9 losses | 14 / 11 | 101.6 / 54.7 |
+| S1 (current) | 65 | 3 / 2 | 15 | 176.0 (267) |
+| S1d | [63, 64] | 6 / 3 | [14, 15] | 171.4 |
+| **R13-CONV** | 63 | 3 / 0 | 14 | 179.8 (222) |
+
+- At 10-way unbatched scoring, 256 assignment evaluations take minutes. On comp99, R13-CONV is therefore not faster than S1 on average and loses 3 scenes against S0.
+
+### (C) E3, depth 5 vs 12 (seed 0, adaptive stopping off, unbatched, only roots with H_eff > 5)
+
+| Cohort | Depth | Success at 10 / 30 / 60 / 120 / 180 / final | Paired final (H5-only / H12-only) | Returned lengths | Median time final plan found |
+|---|---|---|---|---|---|
+| DEV 44 (laptop CPU pair, matched) | H5 | 6 / 8 / 10 / 11 / 10 / 11 (+1 unknown) | 1 / **4** | m ≤ 5 | 75.6 s |
+| DEV 44 | H12 | 6 / 9 / 11 / 12 / 12 / **14** | | 20 of 44 with m ≥ 6 | 70.7 s |
+| comp99 45 | H5 (Blackwell queue) | 7 / 12 / 14 / 15 / 15 / 17 | 1 / 1 | m ≤ 5 | 74.5 s |
+| comp99 45 | H12 (R12 ova, ~20 GPU processes) | 8 / 13 / 14 / 15 / 16 / 17 | | 5 with m = 6 | 66.1 s |
+
+- Depth 5 does **not** improve success. On DEV, depth 12 is ahead by 3 (4 vs 1 discordant; sign-test p ≈ 0.375); on comp99 they tie.
+- The comp99 latency is not matched (different GPU loads), so only success is comparable there.
+- **Recommendation:** keep H_max 12. Progressive depth expansion is not justified. Seeds 1–2 are not warranted under the approval's "meaningful difference" condition.
+
+### (D) Panel (f), Option 1: GA vs MCTS paired per root, batched scoring, Blackwell, 4 fixed lanes, 300 s
+
+| Method | Verified success at 10 / 30 / 60 / 120 / 180 / final | Exhausted | Mean / median wall, s | Assignment evals (sum; median) | Unique assignments | Chunk scores (sum) | Forwards (sum) | Evals/s | Chunk scores/s |
+|---|---|---|---|---|---|---|---|---|---|
+| GA | 59 / 68 / 68 / 68 / 68 / **68** [68, 69] | 54 | 27.6 / 15.9 | 45,781; 378 | 45,781 | 19.97 M | 52,111 | 16.8 | 7,307 |
+| MCTS | **63** / 66 / 68 / 67 / 67 / **67** [67, 71] | 77 | 100.3 / 18.8 | 95,548; 731 | 95,548 | 43.96 M | 196,639 | 9.6 | 4,428 |
+
+**Reading:**
+- **Paired outcome:** 67 roots succeed under both, 1 under GA only, 0 under MCTS only, and 4 still have unverified plans.
+- **Early budgets favour MCTS:** 63 vs 59 at 10 s. From 30 s on, the two are equal within the unknowns.
+- **MCTS keeps searching** to 300 s on its non-exhausted roots. GA's BOUNDED mode ends early, so its mean wall is lower.
+- **Search efficiency vs throughput:** MCTS evaluates 2.1× more assignments, with every evaluated assignment distinct, for the same final success. Its evaluation throughput is lower (9.6 vs 16.8 per s) because it makes more forwards per evaluation (non-batched expansion calls).
+- **Concurrency:** 4 GPU processes at the start of 79–82 % of runs. The rest ran at 1–3 during each lane's tail. Recorded per run.
+
+### What this means (provisional, pending the remaining labels: E1 14, E2b 27, E3 7, panel f 15 + 4)
+
+- **Batched scoring:** adopt. It is behaviour-preserving to 2.5e-6, gives 5.9–9.9× per readout and about 10× aggregate at 4 planners, and the paired rerun made comp99 planning several times faster.
+- **Stopping: R13-CONV is not shown to be better than the current S1.**
+  - It is confirmed non-inferior to budget-only on the untouched CAL_AUDIT cohort (0 losses, −19 % wall).
+  - Against S1 it has fewer successes on CAL_AUDIT (52 vs 55) and on comp99 (63 vs 65).
+  - S1 fails the predeclared accepted-stop failure criterion (failures are mostly on roots where budget-only also fails), yet its net success is equal or higher on every cohort.
+  - Per the directive ("do not adopt unless evidence supports it"), **the stopping change is not adopted**. The decision between S1 and S0 (budget-only) is put to the user, together with the batched-scoring wall times.

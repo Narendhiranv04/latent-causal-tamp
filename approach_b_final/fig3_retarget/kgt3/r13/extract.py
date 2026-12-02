@@ -60,22 +60,23 @@ def compact(r):
             "x_unique": (p.get("counters") or {}).get("x_unique")}
 
 
+ARMS = tuple(__import__("os").environ.get("R13_ARMS", "GA-MCTS,GA-MCTS-ADAPT").split(","))
+
+
 def main():
     out, coh, srcs = sys.argv[1], sys.argv[2], sys.argv[3:]
     R = []
     for s in srcs:
         for l in records(s):
             head = l[:600].decode("utf8", "replace")
-            if '"arm": "GA-MCTS"' not in head and '"arm": "GA-MCTS-ADAPT"' not in head and '"GA-MCTS' not in l.decode("utf8", "replace")[:4000]:
-                continue
             r = json.loads(l)
-            if r["arm"] not in ("GA-MCTS", "GA-MCTS-ADAPT"):
+            if r["arm"] not in ARMS:
                 continue
             c = compact(r); c["cohort"] = coh; c["src"] = Path(s).name
             R.append(c)
     with gzip.open(out, "wt") as f:
         json.dump(R, f)
-    print(coh, len(R), "records", {a: sum(r["arm"] == a for r in R) for a in ("GA-MCTS", "GA-MCTS-ADAPT")})
+    print(coh, len(R), "records", {a: sum(r["arm"] == a for r in R) for a in ARMS})
 
 
 if __name__ == "__main__":
