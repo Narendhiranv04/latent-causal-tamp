@@ -103,6 +103,14 @@ def plan(a, record=False):
     import pwfix as PW
     fz, cfg_json = load(a.config)
     instrument(fz, record)
+    if os.environ.get("BENCH_BSCORE") == "1":                          # R13 batched X scoring (installed after the timers: need() is wrapped)
+        import bscore as BS
+        import compose as CP
+        n_wrapped = CP.Scores.need
+
+        def need_b(self, reqs, _w=n_wrapped):
+            t = time.perf_counter(); BS.need_batched(self, reqs); T["need"] += time.perf_counter() - t
+        CP.Scores.need = need_b
     pcfg = {"rule": {**AT.PL.CFG["rule"]}, "rec": dict(AT.PL.CFG["rec"])}
     rows = [r for r in AT.roster(a.roster) if r[0] in set(a.roots.split(","))]
     out = []
@@ -116,7 +124,7 @@ def plan(a, record=False):
             w = sync() - t0
             p, s = r["plan"], r["search"] or {}
             sc = s.get("scores") or {}
-            rec = {"root_id": rid, "host": os.uname().nodename, "dev": "cpu" if CPU else torch.cuda.get_device_name(0), "conc": int(os.environ.get("BENCH_CONC", "1")),
+            rec = {"root_id": rid, "host": os.uname().nodename, "bscore": os.environ.get("BENCH_BSCORE") == "1", "dev": "cpu" if CPU else torch.cuda.get_device_name(0), "conc": int(os.environ.get("BENCH_CONC", "1")),
                    "xcap": a.xcap, "wall_s": round(w, 3), "cpu_s": round(time.process_time() - c0, 2), "n_evals": s.get("n_evals"), "E": p.get("E"), "seq": p.get("seq"),
                    "x_unique_need": sc.get("x_unique"), "scenes": sc.get("scenes"), "counters": p.get("counters"), "timing": s.get("timing"),
                    "split_s": {k: round(v, 4) if isinstance(v, float) else v for k, v in T.items()}}

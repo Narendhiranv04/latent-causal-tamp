@@ -464,3 +464,51 @@ Otherwise stop at exhaustion or the 295 s deadline. No reliability (G-CAL) stop.
 **What the frozen rule means for the current S1 rule:** S1 is not supported on the new development data. Its accepted-stop failure rate is 15 % pessimistic (11 % known).
 
 **Next:** E2b (STOP_CAL_AUDIT, 107 roots) verification is released. Confirmation reports R13-CONV vs S0 and S1 on E2b with no further tuning.
+
+## E3-comp99 / E4 sealed; E5 matched-concurrency profile (2026-12-02 ~12:30 IST)
+
+**E3-comp99 (H5, 45 roots) and E4 (GA, 99 roots):**
+- Both ran on the Blackwell prio-4 queue, sealed with `ova.py seal` (hashes in `e4/seals_e3comp99_e4.txt`).
+- Verification jobs were deduplicated by exact key against all ledgers and the A3 labels:
+
+  | Run | Checkpoint incumbents | New jobs | Inbox |
+  |---|---|---|---|
+  | E3-comp99 | 495 | 66 | `pred_extra/r13_e3/jobs_r13_e3_comp99_H5_s0.json` |
+  | E4 | 1,062 | 225 | `pred_extra/r13_e4/jobs_r13_e4_comp99_GA.json` |
+
+- **Caveat for panel (f) timing.** The E4 jobs ran while the queue's GPU concurrency changed. GPU process counts at job start/end ranged from 0 to 21 (`runs/e4_comp99_GA/lanes.txt`). The R12 ova B-ASSIGN arm ran at about 20.
+- So E4 *success-vs-budget* is comparable, because the incumbents are exact truncations. *Wall-clock* comparisons need the per-job concurrency recorded, or a paired rerun of both arms in the same jobs. Recommendation: pair GA and B-ASSIGN per root on the same lane, with 300 s each, about 16.5 lane-h.
+
+**E5 matched-concurrency GPU profile** (`e5/blackwell_gpu_conc_profile.jsonl`):
+- Setup: Blackwell RTX PRO 5000 with the GPU otherwise idle; N planners on CPUs 20–23 (one thread each); 4 DEV gate roots with xcap 3000; 2 repetitions per configuration.
+- **Every run, across both modes and all concurrency levels, returned the identical plan for each root.**
+
+| Scoring | N planners | ms per X readout | ms per scene | X forwards per root | Plan wall per root | Aggregate readouts/ms |
+|---|---|---|---|---|---|---|
+| per-scene (production) | 1 | 0.426 | 4.19 | 311 | 1.35 s | 2.3 |
+| per-scene | 2 | 0.620 | 6.09 | 311 | 1.95 s | 3.2 |
+| per-scene | 4 | 0.995 | 9.78 | 311 | 3.15 s | 4.0 |
+| **batched (bscore)** | 1 | **0.072** | 0.80 | 111 | 0.42 s | 13.9 |
+| **batched** | 2 | **0.082** | 0.91 | 111 | 0.54 s | 24.5 |
+| **batched** | 4 | **0.101** | 1.12 | 111 | 0.80 s | **39.8** |
+
+**Reading:**
+- Per-scene scoring saturates the GPU near 4 readouts/ms, which matches the 3.4–4.5 measured in the logged 10- and 20-planner runs.
+- Batched scoring is 5.9× faster per readout for one planner and 9.9× faster at 4 planners. Its aggregate throughput still grows almost linearly with planners: 39.8 readouts/ms at N = 4 against 13.9 at N = 1.
+- **Decision: adopt in-process batching (bscore).** Its equivalence is established on 8 roots plus the 112 profile runs.
+- **Decision: do not build a shared cross-process inference server now.**
+  - With batching, the GPU is far from saturated at 4 planners.
+  - A server adds IPC latency and a new failure mode for a gain that only appears once the GPU saturates.
+  - The N = 8/10/20 points need ≥ 8–20 free CPUs on Blackwell. They are the deciding measurement: a server is warranted only if batched aggregate throughput flattens there. About 10 minutes once the CPUs are available.
+- The remaining planner time is in non-X forwards (Y prior at expansion, short-set p11, `y_global`; about 110 calls per root). Batching those would touch MCTS expansion logic, so they are left for a later step.
+
+**Labels** (snapshot about 12:20 IST):
+
+| Job set | Verified | Total |
+|---|---|---|
+| E1 | 190 | 217 |
+| E2 | 356 | 385 |
+| E2b | 0 | 376 |
+| E3-DEV | 30 | 37 |
+| E3-comp99 | 0 | 66 |
+| E4 | 0 | 225 |
