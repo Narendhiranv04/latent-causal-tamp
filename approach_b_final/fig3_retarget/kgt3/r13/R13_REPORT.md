@@ -512,3 +512,22 @@ Otherwise stop at exhaustion or the 295 s deadline. No reliability (G-CAL) stop.
 | E3-DEV | 30 | 37 |
 | E3-comp99 | 0 | 66 |
 | E4 | 0 | 225 |
+
+## Panel (f), Option 1 (user decision ~12:50 IST): paired GA vs MCTS with batched scoring (running)
+
+**Setup.**
+- `pairf.py` runs GA and MCTS (ova B-ASSIGN = production GA-MCTS) **for the same root in the same process on the same lane**. Arm order alternates by root hash.
+- Both arms share everything that matters: batched X scoring (bscore, adopted), the frozen R10 models (sha-asserted), the same cVAE pools, H_max 12 (hcap, exact DP ≤ 8), no floor, NOOP gate, a 300 s budget, the tracer, and the R11_EXT_12 verifier.
+- No change was made to the expansion calls, and there is no shared server.
+- Compute: Blackwell RTX PRO 5000 with **4 fixed lanes** (CPUs 20–23, one thread each). Concurrency is held at 4 GPU planner processes; no other GPU process was running at launch.
+- Roots are balanced over the lanes by their R12 B-ASSIGN wall (`e4/pairf_lanes.txt`). Launched 07:26 UTC (12:56 IST), output in `~/r13/runs/pairf_comp99/`, process group 2637320.
+
+**Recorded per root and per method:**
+- assignment (energy) evaluations, split into grouped-DP calls and short-set evaluations;
+- unique assignments;
+- chunk scores (Scores.n: x_unique / requested / cache hits / scenes);
+- network forwards, plus X/Y unique counts from the model wrapper;
+- wall time;
+- GPU process count at start and end, 1-minute load at start, lane CPU and concurrency label.
+
+**Diagnostics only.** The earlier E4 (unbatched, variable queue concurrency) and the R12 ova timings are kept separately as diagnostics and are never mixed with these results.
