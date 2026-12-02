@@ -29,6 +29,8 @@ for l in open(f"{W}/r10/k3eval/runs/public/private_r10u_3d.jsonl"):
 for l in open(f"{W}/r10/comp/PRIVATE_bench_comp_3d.jsonl"):
     r = json.loads(l); P[r["root_id"]] = r["path"]
 P.update({r: v["path"] for r, v in json.load(open(f"{W}/r11/fresh/PRIVATE_fresh_g2.json")).items()})
+if os.path.exists(f"{I}/r13_roots/PRIVATE_extra.json"):  # R13 VAL / dev roots referenced by r13 inbox jobs (sha-checked copies on every host)
+    for r, v in json.load(open(f"{I}/r13_roots/PRIVATE_extra.json")).items(): P.setdefault(r, v)
 ROSTER = {"bs395": f"{I}/analytical/public_bs395.jsonl", "fresh100": f"{I}/public_fresh100.jsonl"}
 for c, ros in ROSTER.items():
     if glob.glob(f"{I}/reap/out_orig12h/{c}/*/*.csv"):
@@ -96,7 +98,8 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
                 key = f"R11B|{rid}|{json.dumps(order)}" if b == [len(order)] else f"R12P|{rid}|{json.dumps(order)}|{json.dumps(b)}"
                 if key in seen or key in done or not mine(key): continue
                 seen.add(key); path = fix(P[rid]); rec = json.load(open(path))
-                jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": b, "y": {"target": "t0", "goal": rec["goal"]}})
+                jobs.append({"key": key, "root_id": rid, "path": path, "kind": "X_CHUNKED", "order": order, "bounds": b, "y": {"target": "t0", "goal": rec["goal"]},
+                             **({"_disco": 1} if "disco" in m.lower() else {})})
     for f in sorted(glob.glob(f"{I}/pred_extra/*/jobs*.json")):
         sf.write(json.dumps(dict(t=time.strftime("%FT%TZ", time.gmtime()), host=HOST, file=f[len(MR):], sha256=hashlib.sha256(open(f, "rb").read()).hexdigest())) + "\n")
         try: JL = json.load(open(f))
@@ -109,6 +112,11 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
             if j.get("root_id") not in P: print("skip inbox job, root not in private index:", j.get("root_id"), flush=True); continue
             seen.add(key); jobs.append({**j, "path": fix(P[j["root_id"]])})
 if REV: jobs.reverse()
+PR = {}
+for f in glob.glob(f"{I}/pred_extra/r13_e2/jobs*.json"):
+    try: PR.update({j["key"]: 1 for j in json.load(open(f))})
+    except ValueError: pass
+jobs.sort(key=lambda j: 0 if "disco" in str(j.get("arm", "")).lower() or j.get("_disco") else PR.get(j["key"], 2))
 print(HOST, f"shard {k}/{n} sub {sj}/{sm}", "new verification jobs", len(jobs), flush=True)
 rc = 0
 if jobs:
