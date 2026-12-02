@@ -202,14 +202,22 @@ T += ["\\textbf{(g) Ordered (singleton X) vs.\\ assignment (multi-action composi
       "Two complete approaches are compared (search representation and scoring change together); chunking and unordered search are not isolated.\\\\",
       "\\begin{tabular}{l rrr rrr}\\toprule & \\multicolumn{3}{c}{K$\\le$3 (241)} & \\multicolumn{3}{c}{K=4,5 (99)} \\\\ Variant & SR & T$_{plan}$ & T$_{tot}$ & SR & T$_{plan}$ & T$_{tot}$ \\\\ \\midrule"]
 for r in G: T.append(" & ".join(r) + " \\\\")
+XA = json.load(open(H / "ordered_vs_assign/EXEC_ACTUAL_SUMMARY.json")) if (H / "ordered_vs_assign/EXEC_ACTUAL_SUMMARY.json").exists() else None
+if XA:
+    g = XA["groups"]; ea = lambda K, a: (g.get(K, {}).get(a, {}).get("sim_total_s") or {}).get("median")  # noqa: E731
+    rs = lambda K, a: (g.get(K, {}).get(a, {}).get("resets") or {}).get("median")  # noqa: E731
+    pd = g["ALL"]["paired_A_minus_B_sim_s"]
+    T.append("\\midrule\\multicolumn{7}{l}{Physical execution (MuJoCo sim clock, verifier replay and controller; verified-successful plans, all seeds; separate from planning): median "
+             f"A {ea('ALL','A')} s vs.\\ B {ea('ALL','B')} s (resets {rs('ALL','A')} vs.\\ {rs('ALL','B')}); paired A$-$B {pd['mean']} s [{pd['ci95'][0]}, {pd['ci95'][1]}] (n={pd['n']}); "
+             f"K1/K2/K3 A {ea('K1','A')}/{ea('K2','A')}/{ea('K3','A')}, B {ea('K1','B')}/{ea('K2','B')}/{ea('K3','B')}; L4/L5 A {ea('L4','A')}/{ea('L5','A')}, B {ea('L4','B')}/{ea('L5','B')}.}} \\\\")
+    prov("g", "execution time (actual)", "median sim_total_s", {k: {a: v[a]["sim_total_s"] for a in "AB"} for k, v in g.items()},
+         source="Blackwell ~/r12/ova/exec/EXEC_ACTUAL_SUMMARY.json (copied to ordered_vs_assign/); exec_actual.py, MuJoCo sim clock",
+         flagged_verified_but_exec_failed=len(XA.get("flag_verified_but_execution_failed", [])))
 EX = json.load(open(H / "ordered_vs_assign/EXEC_TIME_SUMMARY.json")) if (H / "ordered_vs_assign/EXEC_TIME_SUMMARY.json").exists() else None
-if EX:
-    g = EX["groups"]; ex = lambda grp, a: g.get(grp, {}).get(a, {}).get("exec_s", {}).get("median")
-    T.append("\\midrule\\multicolumn{7}{l}{Physical execution time (separate from planning; successful plans, all seeds, " + EX["scheme"]["robot"] + " profile): median "
-             f"A {ex('success_only|ALL','A')} s vs.\\ B {ex('success_only|ALL','B')} s; K1/K2/K3 A {ex('success_only|K1','A')}/{ex('success_only|K2','A')}/{ex('success_only|K3','A')}, "
-             f"B {ex('success_only|K1','B')}/{ex('success_only|K2','B')}/{ex('success_only|K3','B')}; L4/L5 A {ex('success_only|L4','A')}/{ex('success_only|L5','A')}, B {ex('success_only|L4','B')}/{ex('success_only|L5','B')}.}} \\\\")
-    prov("g", "execution time", "median exec_s", {k: {a: v[a]["exec_s"] for a in v if isinstance(v[a], dict) and "exec_s" in v[a]} for k, v in g.items()},
-         source="Blackwell ~/r12/ova/exec/EXEC_TIME_SUMMARY.json (copied to ordered_vs_assign/); 1926 rows match the registry", contract=EX.get("contract"))
+if EX:                                                                     # kinematic estimate: diagnostic provenance only (not in the table)
+    g = EX["groups"]
+    prov("g", "execution time (kinematic estimate, diagnostic)", "median exec_s", {k: {a: v[a]["exec_s"] for a in v if isinstance(v[a], dict) and "exec_s" in v[a]} for k, v in g.items()},
+         source="Blackwell ~/r12/ova/exec/EXEC_TIME_SUMMARY.json; superseded in the table by EXEC_ACTUAL", contract=EX.get("contract"))
 T += ["\\bottomrule\\end{tabular}",
       "\\par\\smallskip\\raggedright Footnotes: Analytical planners (no training) and NOR/DISCO use a 300 CPU-s per-scene budget (single thread); REAP uses a 300 s wall limit; "
       "Ours/OvA use a 300 s wall budget on a GPU host. Budgets are therefore not identical in semantics, and hosts differ "
