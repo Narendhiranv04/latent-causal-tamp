@@ -32,8 +32,11 @@
   },
   "B": {
    "P1": "6/63",
-   "P2": "pending"
-  }
+   "P2": "21/63 (short-VAL 25/40)",
+   "round3": true,
+   "note": "P2 exceeds P1 by 23.8 pp >= 5 pp -> pre-stated third round R3B runs (242 roots, same budgets, prior B_P2 s0)"
+  },
+  "max_rounds": 3
  },
  "devval_seed0_goal_test": {
   "A_P1": {
@@ -47,10 +50,25 @@
   "B_P1": {
    "longVAL": "6/63",
    "shortVAL": "26/40"
+  },
+  "B_P2": {
+   "longVAL": "21/63",
+   "shortVAL": "25/40",
+   "host": "Blackwell inference (closed-loop parity PASS), canonical gvlab fit"
+  },
+  "B_P2_bw211_diagnostic": {
+   "longVAL": "20/63",
+   "shortVAL": "25/40",
+   "note": "Blackwell torch 2.11 refit; diagnostic only"
   }
  },
  "arm_B": {
-  "status": "PENDING B_P2 fit (Blackwell queue job 0_disco_fitB2, after A_P2 refit parity)"
+  "status": "PENDING round 3 (R3B trees on Blackwell queue -> B_P3 fit gvlab -> dev-VAL)",
+  "selection_rule_stated_before_P3_outcome": "final Arm B = B_P3 (last native round) unless its seed-0 long-VAL goal success < B_P2's, then B_P2 (VAL only)",
+  "B_P2_canonical": {
+   "dir": "/home/nav/r12/disco/fits/B_P2",
+   "host": "gvlab torch 2.5.1"
+  }
  },
  "inference": "native closed loop r12_closed_loop.py (B 32, H 12, 300 CPU-s), no online search; dev-VAL = closed-loop goal test, gvlab"
 }
