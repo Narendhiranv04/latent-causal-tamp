@@ -402,3 +402,18 @@ Tolerance: chunk px within 2.5e-6 and DP F within 2e-6. No order, partition, sel
 - **Timing:**
   - E2 / E2b / E3-DEV walls are laptop-CPU walls at 8 concurrent lanes. They are reported per host and are not compared with the Blackwell GPU walls.
   - Stop-rule selection uses assignment-evaluation counts, so it does not depend on the host. Only the 300 s truncation does.
+
+## Progress 2026-12-02 ~08:50 IST
+
+- **Laptop CPU lanes.** All 74 jobs finished: E2 147/147 roots, E2b 107/107, E3-DEV H5 44/44 and H12 44/44. No planner errors.
+- **Sealed** with `pilot.py seal` (E2 / E2b) and `ova.py seal` (E3-DEV). SEAL hashes are in `e2/` and `e3/`.
+- **E2 verification submitted:** `pred_extra/r13_e2/jobs_r13_e2.json`, 385 jobs over 105 corrective roots.
+  - It covers **every** distinct incumbent on the CAL_SELECT traces: the 232 checkpoint-grid jobs from `pilot.py jobs`, plus 153 between-checkpoint incumbents.
+  - That labels any truncation rule exactly, as for the Stage-1 DEV traces.
+  - The R11P keys and job rows are identical to the `pilot.py jobs` rows for all 232 shared keys.
+  - 19 jobs point to roots that exist only on Blackwell (`~/r11/eval_inputs/val_extra_r13`).
+- **E3-DEV verification submitted:** `pred_extra/r13_e3/jobs_r13_e3dev.json`, 37 jobs.
+  - The 923 checkpoint incumbents of both arms were deduplicated by exact key against the existing DEV ledgers and across arms.
+  - E3-DEV ran on laptop CPU lanes, 8 concurrent, 3-root H5 / H12 pairs.
+- **E1:** 90 of 217 labels are in the ledgers so far. The comp99 replay is rerun once all are in.
+- **Still held:** E2b verification, until the rule is frozen on DEV + CAL_SELECT. Selection waits on the E2 labels.
