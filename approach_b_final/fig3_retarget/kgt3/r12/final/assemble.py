@@ -58,7 +58,7 @@ for lab, m in (("PIGINet", "piginet"), ("Ours (Y)", "ours"), ("GRN", "grn"), ("S
 
 # ---------------- R13 FINAL files (Ours (c), (e), (f))
 R13 = {Path(f).stem: json.load(open(f)) for f in glob.glob(str(K / "r13/FINAL_*.json"))}
-if "FINAL_c_e" in R13: R13.setdefault("FINAL_E", R13["FINAL_c_e"]); R13.setdefault("FINAL_C_OURS", R13["FINAL_c_e"])
+
 
 # ---------------- (c) baselines
 ROWS = [("Ours (adaptive, batched)", None, None, "ours"), ("E-M4M", "E-M4M (cap 12)", None, "analytical"), ("MO-SeGMan", "MO-SeGMan (cap 12)", None, "analytical"),
@@ -93,7 +93,16 @@ def fmt_c(cs, what, nexp=1):
 CROWS = []
 for name, colA, colB, kind in ROWS:
     if name.startswith("Ours"):
-        oc = R13.get("FINAL_C_OURS") or R13.get("FINAL_E")
+        oc = R13.get("FINAL_c_e")
+        if oc is not None:
+            row = [name, kind]
+            for k, key in (("K<=3", "TEST_SHORT_241"), ("K=4,5", "BENCH_COMP_99")):
+                x = oc["cells"]["GA-MCTS-ADAPT"][key]
+                flag = "" if not x.get("unverified") else "$^\\dagger$"
+                if x.get("unverified"): PEND.append(f"(c) Ours {k}: {x['unverified']} returned plans unverified in FINAL_c_e (conservative SR shown)")
+                row += [f"{x['SR_pct_conservative']:.1f}{flag}", f"{x['planning_wall_median_s']:.1f}", f"{x.get('online_motion_planner_calls', 0)}", "0"]
+                prov("c", name, k, x, source="kgt3/r13/FINAL_c_e.json", **{kk: oc["provenance"].get(kk) for kk in ("run", "scoring", "host", "concurrency", "models", "policy", "config", "verification")})
+            CROWS.append(tuple(row + ["--"])); continue
         if oc is None:
             PEND.append("(c) Ours: awaiting R13 batched final evaluation (kgt3/r13/FINAL_*); historical unbatched R11 value 82.6/65.7 NOT used in the final table")
             CROWS.append((name, kind) + ("pend.",) * 8 + ("--",)); continue
@@ -171,7 +180,21 @@ if PF:
         prov("f", arm, "success_by_checkpoint", sc, source=PF["source"], cohort=PF["cohort"], seed=PF["seed"], scoring=PF["scoring"], machine=PF["host"], concurrency=PF["concurrency"],
              termination=a.get("termination"), checkpoint_consistency=a.get("checkpoint_consistency"), verification="R11_EXT_12 per checkpoint plan", unverified_final=unv)
     T.append("\\bottomrule\\end{tabular}\\\\[4pt]")
-for pn, key, title in (("e", "FINAL_E", "Termination and composition (matched batched evaluation)"),):
+CE = R13.get("FINAL_c_e")
+if CE:
+    T.append("\\textbf{(e) Termination and composition (matched batched evaluation, " + CE["provenance"]["host"] + ", " + CE["provenance"]["concurrency"].split(",")[0] + ").} "
+             "SR \\% conservative (unverified counted as failure), median planning wall s, median time the returned plan was found s.\\\\")
+    T.append("\\begin{tabular}{l rrr rrr}\\toprule & \\multicolumn{3}{c}{K$\\le$3 (241)} & \\multicolumn{3}{c}{K=4,5 (99)} \\\\ Arm & SR & Med. & T$_{found}$ & SR & Med. & T$_{found}$ \\\\ \\midrule")
+    for arm, lab in (("GA-MCTS-ADAPT", "MCTS, adaptive stop ($\\tau$=0.8)"), ("GA-MCTS", "MCTS, full budget"), ("REC-PERM", "Recursive (REC-PERM)")):
+        r = [lab]
+        for key in ("TEST_SHORT_241", "BENCH_COMP_99"):
+            x = CE["cells"][arm][key]; fl = f"$^\\dagger$({x['unverified']})" if x.get("unverified") else ""
+            if x.get("unverified"): PEND.append(f"(e) {arm} {key}: {x['unverified']} unverified in FINAL_c_e")
+            r += [f"{x['SR_pct_conservative']:.1f}{fl}", f"{x['planning_wall_median_s']:.1f}", f"{x['t_returned_plan_found_median_s']:.2f}"]
+            prov("e", lab, key, x, source="kgt3/r13/FINAL_c_e.json", **{kk: CE["provenance"].get(kk) for kk in ("run", "scoring", "host", "concurrency", "policy", "config", "verification")})
+        T.append(" & ".join(r) + " \\\\")
+    T.append("\\bottomrule\\end{tabular}\\\\[4pt]")
+for pn, key, title in (() if CE else (("e", "FINAL_E", "Termination and composition (matched batched evaluation)"),)):
     T.append(f"\\textbf{{({pn}) {title}.}} " + ("see final/TABLE_I\\_{}.tex (R13)".format(pn) if key in R13 else "pend.\\ (R13 final evaluation)") + "\\\\[4pt]")
     if key not in R13: PEND.append(f"({pn}) awaiting kgt3/r13/{key}.json")
 T += ["\\textbf{(g) Ordered (singleton X) vs.\\ assignment (multi-action composition) MCTS, frozen models, 300 s, seeds 0--2.} SR mean [min--max]; "

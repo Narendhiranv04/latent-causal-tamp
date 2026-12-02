@@ -1,13 +1,15 @@
 {
- "generated_utc": "2026-12-02T14:53:00Z",
+ "generated_utc": "2026-12-02T15:52:53Z",
  "pending": [
-  "(c) Ours: awaiting R13 batched final evaluation (kgt3/r13/FINAL_*); historical unbatched R11 value 82.6/65.7 NOT used in the final table",
+  "(c) Ours K<=3: 15 returned plans unverified in FINAL_c_e (conservative SR shown)",
   "(c) NOR K<=3: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
   "(c) NOR K=4,5: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
   "(c) NOR (train K<=5) K=4,5: seeds done 1/3 -> table shows seed mean over completed seeds, marked",
   "(f) GA: 1 plan(s) unverified at final",
   "(f) MCTS: 1 plan(s) unverified at final",
-  "(e) awaiting kgt3/r13/FINAL_E.json"
+  "(e) GA-MCTS-ADAPT TEST_SHORT_241: 15 unverified in FINAL_c_e",
+  "(e) GA-MCTS TEST_SHORT_241: 16 unverified in FINAL_c_e",
+  "(e) REC-PERM TEST_SHORT_241: 161 unverified in FINAL_c_e"
  ],
  "cells": [
   {
@@ -480,6 +482,270 @@
   },
   {
    "panel": "c",
+   "row": "Ours (adaptive, batched)",
+   "column": "K<=3",
+   "value": {
+    "n": 241,
+    "verified_success": 179,
+    "unverified": 15,
+    "SR_pct_conservative": 74.3,
+    "planning_wall_mean_s": 8.48,
+    "planning_wall_median_s": 1.0,
+    "t_returned_plan_found_median_s": 0.19,
+    "t_returned_plan_found_mean_s": 1.49,
+    "termination": {
+     "EXHAUSTED": 148,
+     "ADAPTIVE_STOP(p>=tau)": 90,
+     "DEADLINE": 2,
+     "OTHER:CapReached:x_unique": 1
+    },
+    "energy_evals_sum": 130966,
+    "energy_evals_median": 192.0,
+    "x_chunk_scores_sum": 8499578,
+    "forwards_sum": 52129,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0,
+    "threshold_attained": 90,
+    "early_stops": 90,
+    "early_stop_verified_success": 72,
+    "early_stop_failures": [
+     {
+      "root": "3ds66-lap4-w0176-s003",
+      "m": 4,
+      "p": 0.910611408356382,
+      "t": 5.06,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0005-s021",
+      "m": 2,
+      "p": 0.9739620893524337,
+      "t": 1.093,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0089-s016",
+      "m": 4,
+      "p": 0.8936998925183782,
+      "t": 1.129,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_487ed3119a",
+      "m": 3,
+      "p": 0.8807904102333644,
+      "t": 1.094,
+      "y": null
+     },
+     {
+      "root": "3ds66-srv-w0001-s003",
+      "m": 0,
+      "p": 0.958354153688712,
+      "t": 1.027,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv-w0019-s006",
+      "m": 0,
+      "p": 0.9641717538535074,
+      "t": 1.187,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv3-w0057-s004",
+      "m": 4,
+      "p": 0.9253794003177797,
+      "t": 1.043,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0087-s002",
+      "m": 4,
+      "p": 0.8325342826422767,
+      "t": 10.068,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0006-s013",
+      "m": 0,
+      "p": 0.9865483013117645,
+      "t": 1.063,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv3-w0061-s018",
+      "m": 3,
+      "p": 0.9398240330425119,
+      "t": 1.196,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0092-s023",
+      "m": 4,
+      "p": 0.8818993223859902,
+      "t": 1.041,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_a50921955a",
+      "m": 4,
+      "p": 0.8395093988353158,
+      "t": 1.023,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_f93d7c5509",
+      "m": 3,
+      "p": 0.8528027420434203,
+      "t": 1.034,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_15128d4794",
+      "m": 4,
+      "p": 0.9004624720693251,
+      "t": 1.007,
+      "y": false
+     },
+     {
+      "root": "3ds66-lap3-w0167-s000",
+      "m": 3,
+      "p": 0.9390451084107169,
+      "t": 1.029,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0029-s023",
+      "m": 0,
+      "p": 0.9934994829923044,
+      "t": 1.016,
+      "y": 0
+     },
+     {
+      "root": "D3H_GVLAB4_5dae8a08c0",
+      "m": 3,
+      "p": 0.9660843244806196,
+      "t": 1.083,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_c2c06923c0",
+      "m": 4,
+      "p": 0.9063275229488029,
+      "t": 1.01,
+      "y": false
+     }
+    ]
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "models": "R10 freeze X d601b07d / cVAE 4ea33f79 / base d9f482ef (sha-asserted)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "c",
+   "row": "Ours (adaptive, batched)",
+   "column": "K=4,5",
+   "value": {
+    "n": 99,
+    "verified_success": 68,
+    "unverified": 0,
+    "SR_pct_conservative": 68.7,
+    "planning_wall_mean_s": 86.14,
+    "planning_wall_median_s": 15.4,
+    "t_returned_plan_found_median_s": 2.48,
+    "t_returned_plan_found_mean_s": 11.61,
+    "termination": {
+     "ADAPTIVE_STOP(p>=tau)": 46,
+     "EXHAUSTED": 35,
+     "DEADLINE": 17,
+     "OTHER:CapReached:x_unique": 1
+    },
+    "energy_evals_sum": 366163,
+    "energy_evals_median": 1772.0,
+    "x_chunk_scores_sum": 33974353,
+    "forwards_sum": 153170,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0,
+    "threshold_attained": 46,
+    "early_stops": 46,
+    "early_stop_verified_success": 38,
+    "early_stop_failures": [
+     {
+      "root": "3ds66-r8bg-w0025-s002-r8bk4j6",
+      "m": 4,
+      "p": 0.8435540263164887,
+      "t": 10.976,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0023-s000-r8bk4j7-k5j2",
+      "m": 4,
+      "p": 0.8130837411857704,
+      "t": 2.056,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0068-s003-r8bk4j8-k5j0",
+      "m": 5,
+      "p": 0.8267943225397432,
+      "t": 2.027,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bg-w0001-s003-r8bk4j1",
+      "m": 3,
+      "p": 0.811495053933413,
+      "t": 1.023,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0015-s001-r8bk4j0",
+      "m": 4,
+      "p": 0.8283033738466993,
+      "t": 2.003,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bg-w0003-s001-r8bk4j7",
+      "m": 4,
+      "p": 0.8641381196860554,
+      "t": 1.02,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bp-w0056-s001-r8bk4j5",
+      "m": 4,
+      "p": 0.8663013629988296,
+      "t": 1.033,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0035-s000-r8bk4j0",
+      "m": 4,
+      "p": 0.8514233860842617,
+      "t": 1.033,
+      "y": false
+     }
+    ]
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "models": "R10 freeze X d601b07d / cVAE 4ea33f79 / base d9f482ef (sha-asserted)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "c",
    "row": "E-M4M",
    "column": "K<=3 E-M4M (cap 12)",
    "value": {
@@ -746,6 +1012,7 @@
     "gvlab (Xeon Gold 5317)"
    ],
    "verify_hosts": [
+    "?",
     "gvlab",
     "gvlab2",
     "gvlab2(R11 ledger)",
@@ -1009,6 +1276,7 @@
     "gvlab (Xeon Gold 5317)"
    ],
    "verify_hosts": [
+    "?",
     "gvlab",
     "gvlab2",
     "gvlab2(R11 ledger)",
@@ -1041,6 +1309,7 @@
     "gvlab (Xeon Gold 5317)"
    ],
    "verify_hosts": [
+    "?",
     "gvlab",
     "gvlab2",
     "gvlab2(R11 ledger)",
@@ -1612,6 +1881,399 @@
    },
    "verification": "R11_EXT_12 per checkpoint plan",
    "unverified_final": 1
+  },
+  {
+   "panel": "e",
+   "row": "MCTS, adaptive stop ($\\tau$=0.8)",
+   "column": "TEST_SHORT_241",
+   "value": {
+    "n": 241,
+    "verified_success": 179,
+    "unverified": 15,
+    "SR_pct_conservative": 74.3,
+    "planning_wall_mean_s": 8.48,
+    "planning_wall_median_s": 1.0,
+    "t_returned_plan_found_median_s": 0.19,
+    "t_returned_plan_found_mean_s": 1.49,
+    "termination": {
+     "EXHAUSTED": 148,
+     "ADAPTIVE_STOP(p>=tau)": 90,
+     "DEADLINE": 2,
+     "OTHER:CapReached:x_unique": 1
+    },
+    "energy_evals_sum": 130966,
+    "energy_evals_median": 192.0,
+    "x_chunk_scores_sum": 8499578,
+    "forwards_sum": 52129,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0,
+    "threshold_attained": 90,
+    "early_stops": 90,
+    "early_stop_verified_success": 72,
+    "early_stop_failures": [
+     {
+      "root": "3ds66-lap4-w0176-s003",
+      "m": 4,
+      "p": 0.910611408356382,
+      "t": 5.06,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0005-s021",
+      "m": 2,
+      "p": 0.9739620893524337,
+      "t": 1.093,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0089-s016",
+      "m": 4,
+      "p": 0.8936998925183782,
+      "t": 1.129,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_487ed3119a",
+      "m": 3,
+      "p": 0.8807904102333644,
+      "t": 1.094,
+      "y": null
+     },
+     {
+      "root": "3ds66-srv-w0001-s003",
+      "m": 0,
+      "p": 0.958354153688712,
+      "t": 1.027,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv-w0019-s006",
+      "m": 0,
+      "p": 0.9641717538535074,
+      "t": 1.187,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv3-w0057-s004",
+      "m": 4,
+      "p": 0.9253794003177797,
+      "t": 1.043,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0087-s002",
+      "m": 4,
+      "p": 0.8325342826422767,
+      "t": 10.068,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0006-s013",
+      "m": 0,
+      "p": 0.9865483013117645,
+      "t": 1.063,
+      "y": 0
+     },
+     {
+      "root": "3ds66-srv3-w0061-s018",
+      "m": 3,
+      "p": 0.9398240330425119,
+      "t": 1.196,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv3-w0092-s023",
+      "m": 4,
+      "p": 0.8818993223859902,
+      "t": 1.041,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_a50921955a",
+      "m": 4,
+      "p": 0.8395093988353158,
+      "t": 1.023,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_f93d7c5509",
+      "m": 3,
+      "p": 0.8528027420434203,
+      "t": 1.034,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_15128d4794",
+      "m": 4,
+      "p": 0.9004624720693251,
+      "t": 1.007,
+      "y": false
+     },
+     {
+      "root": "3ds66-lap3-w0167-s000",
+      "m": 3,
+      "p": 0.9390451084107169,
+      "t": 1.029,
+      "y": false
+     },
+     {
+      "root": "3ds66-srv-w0029-s023",
+      "m": 0,
+      "p": 0.9934994829923044,
+      "t": 1.016,
+      "y": 0
+     },
+     {
+      "root": "D3H_GVLAB4_5dae8a08c0",
+      "m": 3,
+      "p": 0.9660843244806196,
+      "t": 1.083,
+      "y": false
+     },
+     {
+      "root": "D3H_GVLAB_c2c06923c0",
+      "m": 4,
+      "p": 0.9063275229488029,
+      "t": 1.01,
+      "y": false
+     }
+    ]
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "e",
+   "row": "MCTS, adaptive stop ($\\tau$=0.8)",
+   "column": "BENCH_COMP_99",
+   "value": {
+    "n": 99,
+    "verified_success": 68,
+    "unverified": 0,
+    "SR_pct_conservative": 68.7,
+    "planning_wall_mean_s": 86.14,
+    "planning_wall_median_s": 15.4,
+    "t_returned_plan_found_median_s": 2.48,
+    "t_returned_plan_found_mean_s": 11.61,
+    "termination": {
+     "ADAPTIVE_STOP(p>=tau)": 46,
+     "EXHAUSTED": 35,
+     "DEADLINE": 17,
+     "OTHER:CapReached:x_unique": 1
+    },
+    "energy_evals_sum": 366163,
+    "energy_evals_median": 1772.0,
+    "x_chunk_scores_sum": 33974353,
+    "forwards_sum": 153170,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0,
+    "threshold_attained": 46,
+    "early_stops": 46,
+    "early_stop_verified_success": 38,
+    "early_stop_failures": [
+     {
+      "root": "3ds66-r8bg-w0025-s002-r8bk4j6",
+      "m": 4,
+      "p": 0.8435540263164887,
+      "t": 10.976,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0023-s000-r8bk4j7-k5j2",
+      "m": 4,
+      "p": 0.8130837411857704,
+      "t": 2.056,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0068-s003-r8bk4j8-k5j0",
+      "m": 5,
+      "p": 0.8267943225397432,
+      "t": 2.027,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bg-w0001-s003-r8bk4j1",
+      "m": 3,
+      "p": 0.811495053933413,
+      "t": 1.023,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0015-s001-r8bk4j0",
+      "m": 4,
+      "p": 0.8283033738466993,
+      "t": 2.003,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bg-w0003-s001-r8bk4j7",
+      "m": 4,
+      "p": 0.8641381196860554,
+      "t": 1.02,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bp-w0056-s001-r8bk4j5",
+      "m": 4,
+      "p": 0.8663013629988296,
+      "t": 1.033,
+      "y": false
+     },
+     {
+      "root": "3ds66-r8bl-w0035-s000-r8bk4j0",
+      "m": 4,
+      "p": 0.8514233860842617,
+      "t": 1.033,
+      "y": false
+     }
+    ]
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "e",
+   "row": "MCTS, full budget",
+   "column": "TEST_SHORT_241",
+   "value": {
+    "n": 241,
+    "verified_success": 175,
+    "unverified": 16,
+    "SR_pct_conservative": 72.6,
+    "planning_wall_mean_s": 26.78,
+    "planning_wall_median_s": 1.61,
+    "t_returned_plan_found_median_s": 0.22,
+    "t_returned_plan_found_mean_s": 2.24,
+    "termination": {
+     "EXHAUSTED": 229,
+     "DEADLINE": 12
+    },
+    "energy_evals_sum": 327202,
+    "energy_evals_median": 403.0,
+    "x_chunk_scores_sum": 24809874,
+    "forwards_sum": 134710,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "e",
+   "row": "MCTS, full budget",
+   "column": "BENCH_COMP_99",
+   "value": {
+    "n": 99,
+    "verified_success": 69,
+    "unverified": 0,
+    "SR_pct_conservative": 69.7,
+    "planning_wall_mean_s": 106.54,
+    "planning_wall_median_s": 21.8,
+    "t_returned_plan_found_median_s": 5.02,
+    "t_returned_plan_found_mean_s": 15.82,
+    "termination": {
+     "EXHAUSTED": 77,
+     "DEADLINE": 21,
+     "OTHER:CapReached:x_unique": 1
+    },
+    "energy_evals_sum": 440235,
+    "energy_evals_median": 2319.0,
+    "x_chunk_scores_sum": 41100802,
+    "forwards_sum": 183240,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "e",
+   "row": "Recursive (REC-PERM)",
+   "column": "TEST_SHORT_241",
+   "value": {
+    "n": 241,
+    "verified_success": 59,
+    "unverified": 161,
+    "SR_pct_conservative": 24.5,
+    "planning_wall_mean_s": 1.97,
+    "planning_wall_median_s": 1.29,
+    "t_returned_plan_found_median_s": 1.33,
+    "t_returned_plan_found_mean_s": 2.0,
+    "termination": {
+     "REC_COMPLETE": 241
+    },
+    "energy_evals_sum": 0,
+    "energy_evals_median": 0.0,
+    "x_chunk_scores_sum": 4359380,
+    "forwards_sum": 38608,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
+  },
+  {
+   "panel": "e",
+   "row": "Recursive (REC-PERM)",
+   "column": "BENCH_COMP_99",
+   "value": {
+    "n": 99,
+    "verified_success": 60,
+    "unverified": 0,
+    "SR_pct_conservative": 60.6,
+    "planning_wall_mean_s": 6.55,
+    "planning_wall_median_s": 5.12,
+    "t_returned_plan_found_median_s": 5.06,
+    "t_returned_plan_found_mean_s": 6.48,
+    "termination": {
+     "REC_COMPLETE": 99
+    },
+    "energy_evals_sum": 0,
+    "energy_evals_median": 0.0,
+    "x_chunk_scores_sum": 6538760,
+    "forwards_sum": 35055,
+    "online_motion_planner_calls": 0,
+    "physics_queries_planning": 0
+   },
+   "source": "kgt3/r13/FINAL_c_e.json",
+   "run": "~/r13/final/run (sealed: PLANS 0b1a776c..., CHECKPOINTS 1ed493a9...)",
+   "scoring": "batched X scoring (bscore; equivalence 2.5e-6)",
+   "host": "Blackwell RTX PRO 5000",
+   "concurrency": "4 planners on 1 GPU, CPUs 20-23 pinned, no other GPU process (monitor.log)",
+   "policy": "R11_POLICY_FREEZE e67f4275 (G-CAL, tau .8, checkpoints 1..180 s)",
+   "config": "H_max 12, m_exact 8, pwfix, K<=3 floor, 300 s, seed 0",
+   "verification": "R11_EXT_12 via R12 inbox pred_extra/r13_final (253 new jobs; rest exact-key reused)"
   },
   {
    "panel": "g",
