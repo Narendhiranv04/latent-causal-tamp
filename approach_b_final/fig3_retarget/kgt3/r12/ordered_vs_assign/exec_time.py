@@ -10,7 +10,7 @@ Time parameterisation (ONE scheme, both arms): xArm7 joint limits, v_max = 3.14 
 each witness path is executed as ONE rest-to-rest motion along its joint waypoints: path speed limited so no joint exceeds v_max
 (duration_cruise = sum_i max_j |dq_ij| / v_max) plus a trapezoidal ramp at start and stop (t_ramp = v_max / a_max each, triangular when the
 path is too short).  Waypoints are the verifier's own (no re-planning, no smoothing).  Path length: joint-space (sum of L2 |dq|, rad).
-EE path length is NOT reported (forward kinematics of the teacher model not loaded here; stated as a limitation)."""
+Re-verification outcome vs the registry outcome of the same plan: OUT_DIR/registry_extract.jsonl.gz if present (mismatches listed).\nEE path length is NOT reported (forward kinematics of the teacher model not loaded here; stated as a limitation)."""
 import collections, glob, json, math, random, statistics as st, sys
 from pathlib import Path
 
@@ -113,6 +113,25 @@ def timing(outd, store, priv, prefix):
         e = exec_of(r, store) if r else None
         rows.append({**s, "verified": r is not None, "success": bool(r and ok(r)),
                      "x_ok": bool(r and (r.get("X") or {}).get("x") == 1), **({k: round(v, 3) if isinstance(v, float) else v for k, v in e.items()} if e else {})})
+    reg = {}                                                        # registry outcome of the SAME plan (original verification), if supplied
+    rf = outd / "registry_extract.jsonl.gz"
+    if rf.exists():
+        import gzip
+        for l in gzip.open(rf, "rt"):
+            if '@final"' not in l:
+                continue
+            x = json.loads(l)
+            if x.get("arm") in ("A@final", "B@final"):
+                reg[(x["root_id"], x["arm"][0], x["seed"])] = x["outcome"]
+    mm = collections.Counter()
+    for r in rows:
+        o = reg.get((r["root_id"], r["arm"], r["seed"]))
+        r["registry_outcome"] = o
+        if r["job"] and r["verified"] and o is not None:
+            r["mismatch"] = (o == "success") != r["success"]
+            mm["mismatch" if r["mismatch"] else "match"] += 1
+        elif r["job"] and r["verified"]:
+            mm["no_registry_row"] += 1
     Path(f"{prefix}_PER_PLAN.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     S = {"scheme": {"robot": "xArm7 (verifier robot)", "v_max_rad_s": VMAX, "a_max_rad_s2": AMAX, "profile": "rest-to-rest per witness path, slowest-joint "
                     "speed-limited cruise + trapezoidal/triangular ramps", "waypoints": "verifier witnesses (unchanged)"},
@@ -135,6 +154,8 @@ def timing(outd, store, priv, prefix):
             g["paired_A_minus_B_exec_s"] = {"n": len(d), "mean": round(st.mean(d), 2) if d else None, "median": round(st.median(d), 2) if d else None, "ci95": boot_ci(d)}
             S["groups"][f"{scope}|{K}"] = g
     S["counts"] = dict(collections.Counter((r["arm"], r["verified"], r["success"]) for r in rows).items()).__repr__()
+    S["reverify_vs_registry"] = {"counts": dict(mm), "registry_file": str(rf) if rf.exists() else None,
+                                 "mismatched_rows": [{k: r[k] for k in ("root_id", "arm", "seed", "K", "success", "registry_outcome")} for r in rows if r.get("mismatch")]}
     S["missing_witnesses"] = sum(r.get("missing", 0) for r in rows)
     Path(f"{prefix}_SUMMARY.json").write_text(json.dumps(S, indent=1))
     md = ["# R12 Table I(g): physical execution time, A (ordered singleton) vs B (assignment, chunked)", "", f"Scheme: {json.dumps(S['scheme'])}", "",
@@ -146,6 +167,8 @@ def timing(outd, store, priv, prefix):
         m = lambda a, x: "--" if not g[a][x] else g[a][x]["median"]  # noqa: E731
         p = g["paired_A_minus_B_exec_s"]
         md.append(f"| {sc} | {K} | {f('A', 'exec_s')} | {f('B', 'exec_s')} | {m('A', 'resets')} | {m('B', 'resets')} | {m('A', 'joint_path_rad')} | {m('B', 'joint_path_rad')} | {p['mean']} {p['ci95']} ({p['n']}) |")
+    Path(f"{prefix}_SUMMARY.md").write_text("\n".join(md) + "\n")
+    md.append(f"\nRe-verification vs registry (same plan, same contract): {dict(mm)}")
     Path(f"{prefix}_SUMMARY.md").write_text("\n".join(md) + "\n")
     print("\n".join(md[-12:]))
 
