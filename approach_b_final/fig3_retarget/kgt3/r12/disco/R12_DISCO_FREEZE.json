@@ -1,0 +1,56 @@
+{
+ "utc": "2026-12-02T02:18:44Z",
+ "arm_A": {
+  "status": "FROZEN",
+  "checkpoint": "A_P2 (round 2, fixed 45 epochs, last)",
+  "host": "gvlab",
+  "training": "R1 P0-prior trees + R2A trees on 86 short TRAIN roots; warm start A_P1",
+  "seeds": {
+   "s0": {
+    "dir": "/home/nav/r12/disco/fits/A_P2/s0",
+    "policy_sha256": "fe26038dd1d78ee4aba2743ed54505702219738996fa05e7ca3c01873241e905",
+    "value_sha256": "5bf4a73aa0c47195fef512a0f19d80e8575a2ea7bacf0ff24f3f5e15968c2ce0"
+   },
+   "s1": {
+    "dir": "/home/nav/r12/disco/fits/A_P2/s1",
+    "policy_sha256": "be8aecb5d25f582a5edd38214618cdab92334df3f6c655d3d78227985dc97a8b",
+    "value_sha256": "f33d51542b04b4d60cb9636c90a6160ea45f90abcaad63e534d3ce2d73a0a5db"
+   },
+   "s2": {
+    "dir": "/home/nav/r12/disco/fits/A_P2/s2",
+    "policy_sha256": "b554fdfdfbc5307941eef1014913b2e54bcace05b841c67bc7c38a4d62a3caa1",
+    "value_sha256": "9e9169d3a139769cda959e4faabc12b7c388afc3d6f866e0f12f2a937ad6a98c"
+   }
+  }
+ },
+ "round3_rule": {
+  "criterion": "seed-0 P2 long-VAL goal success >= P1 + 5 pp",
+  "A": {
+   "P1": "5/63",
+   "P2": "3/63",
+   "round3": false
+  },
+  "B": {
+   "P1": "6/63",
+   "P2": "pending"
+  }
+ },
+ "devval_seed0_goal_test": {
+  "A_P1": {
+   "longVAL": "5/63",
+   "shortVAL": "19/40"
+  },
+  "A_P2": {
+   "longVAL": "3/63",
+   "shortVAL": "23/40"
+  },
+  "B_P1": {
+   "longVAL": "6/63",
+   "shortVAL": "26/40"
+  }
+ },
+ "arm_B": {
+  "status": "PENDING B_P2 fit (Blackwell queue job 0_disco_fitB2, after A_P2 refit parity)"
+ },
+ "inference": "native closed loop r12_closed_loop.py (B 32, H 12, 300 CPU-s), no online search; dev-VAL = closed-loop goal test, gvlab"
+}
