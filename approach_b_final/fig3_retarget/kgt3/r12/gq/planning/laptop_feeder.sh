@@ -8,7 +8,7 @@ ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "mkdir -p $GQ/claimed_lapt
 while [ ! -f $LQ/ctl/STOP ]; do
   np=$(ls $LQ/pending | grep -vc "^0_vs_"); lanes=$(cat $LQ/ctl/max_lanes 2>/dev/null || echo 20); av=$(df --output=avail -k /home | tail -1)
   if [ $np -lt 3 ] && [ $av -gt 400000 ]; then
-    for f in $(ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "cd $GQ && for f in \$(ls pending | grep -E '^(2_ie_(2bs|3fr)_(an|nor)_|3_ie_.*_nor_)' | sort -r | head -6); do mv pending/\$f claimed_laptop/\$f 2>/dev/null && echo \$f; done"); do
+    for f in $(ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "cd $GQ && for f in \$(ls pending | grep -E '^(2_ie_(2bs|3fr)_(an|nor)_)' | sort -r | head -6); do mv pending/\$f claimed_laptop/\$f 2>/dev/null && echo \$f; done"); do
       n=${f%.sh}; ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab "cat $GQ/claimed_laptop/$f" | sed -e "s#$GM/#$LM/#g" -e "s#/usr/bin/time #$LQ/timeshim #g"  > $LQ/jobsrc/$f
       cat > $LQ/pending/.t_$n <<JOB
 #!/bin/bash
