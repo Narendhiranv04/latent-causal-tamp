@@ -19,5 +19,6 @@ while [ ! -f /home/naren/kgt3_runs/r12/ie_relay.STOP ]; do
   timeout 600 bash -c "ssh gvlab2.iiit.ac.in 'cd / && ls $R/verify/phys_*.jsonl | grep -v phys_gvlab_ | tar cf - -T -' | ssh -o HostName=10.4.25.26 -o ConnectTimeout=30 gvlab 'cd $GV && tar xf -'"
   timeout 600 bash -c "ssh gvlab2.iiit.ac.in 'cd / && ls $R/verify/phys_*.jsonl | grep -v phys_Server_ | tar cf - -T -' | ssh user1@10.4.25.63 'mkdir -p $BW && cd $BW && tar xf -'"
   for h in gvlab:/home/nav/r12/gqp/q user1@10.4.25.63:r12/gqp/q; do n=${h%%:*}; timeout 120 bash -c "ssh $n 'cat ${h#*:}/jobs.jsonl 2>/dev/null' | ssh gvlab2.iiit.ac.in 'cat > /home/projects/long-horizon/naren_workspace/r12/ie/planning_jobs_${n//[^a-z0-9]/_}.jsonl'"; done
+  timeout 900 bash /home/naren/kgt3_runs/r12/r13_roots_sync.sh >> $L 2>&1
   sleep 600
 done
