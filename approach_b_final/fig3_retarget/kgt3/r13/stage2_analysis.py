@@ -21,7 +21,8 @@ RULES = {"S0 budget-only": {}, "S0@120": {"cap": 120}, "S0@60": {"cap": 60}, "S1
 
 # ------------------------------------------------------------------ ids per root (public rows)
 IDS = {}
-for f in [SCR / "r13in/PUBLIC_comp99.jsonl", LAP / "in/PUBLIC_calsel.jsonl", LAP / "in/PUBLIC_calaud.jsonl", LAP / "in/PUBLIC_dev.jsonl"]:
+for f in [SCR / "r13in/PUBLIC_comp99.jsonl", LAP / "in/PUBLIC_calsel.jsonl", LAP / "in/PUBLIC_calaud.jsonl", LAP / "in/PUBLIC_dev.jsonl"] + \
+        ([SCR / "fin/PUBLIC.jsonl"] if (SCR / "fin/PUBLIC.jsonl").exists() else []):        # final 340 roster (TEST_SHORT ids) BEFORE labels are normalised
     for l in open(f):
         r = json.loads(l); IDS[r["root_id"]] = r["inputs"]["ids"]
 
