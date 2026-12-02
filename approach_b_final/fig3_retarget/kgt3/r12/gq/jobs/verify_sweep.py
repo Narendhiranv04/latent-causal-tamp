@@ -67,6 +67,7 @@ if os.path.isdir(RB):
 SPECS = [(f"an_{m}", f"{I}/analytical/out_*/{m}/part_*/{m}_paper_s0_b300/predictions_3d.jsonl") for m in ("em4m", "mosegman", "msmcts")]
 SPECS += [("nor_r12final", f"{I}/nor_out/*/*/predictions_*.jsonl"), ("reap_orig12h", f"{I}/reap/pred/reap_orig12h_*.jsonl")]
 SPECS += [(os.path.basename(d), f"{d}/*.jsonl") for d in glob.glob(f"{I}/pred_extra/*")]
+SPECS.sort(key=lambda x: "disco" not in x[0].lower())  # MAIN 2026-12-02: DISCO predictions are verified first (stable order otherwise)
 # Inbox r12/ie/pred_extra/<name>/:  *.jsonl prediction lines {root_id, decision, moves:[{object_id, destination_cell}], bounds?}
 #   bounds = the plan's own chunk ends (reference-configuration resets), e.g. ordered-singleton [1,2,..,L], LEGOLAS chunks [2,4];
 #   absent or [L] = one continuous chunk (baseline contract, key R11B).  Any other partition gets its own key R12P|root|order|bounds,
