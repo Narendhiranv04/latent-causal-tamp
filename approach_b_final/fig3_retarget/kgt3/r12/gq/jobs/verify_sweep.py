@@ -83,7 +83,17 @@ for f in [f"{W}/r11/baselines/phys_b.jsonl", f"{W}/r11/baselines/phys_fresh.json
             except ValueError: continue
             if not r.get("censored"): done.add(r["key"])
 jobs, seen = [], set()
-with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
+# seal log: one line per (file, sha256) change only (the full per-scan log grew to 600 MB); last seen sha per file kept in SEALS_<host>.last.json
+_SL = f"{V}/SEALS_{HOST}.last.json"
+try: LAST = json.load(open(_SL))
+except (OSError, ValueError): LAST = {}
+class _SealW:
+    def __init__(self, f): self.f = f
+    def write(self, line):
+        r = json.loads(line)
+        if LAST.get(r["file"]) != r["sha256"]: LAST[r["file"]] = r["sha256"]; self.f.write(line)
+with open(f"{V}/SEALS_{HOST}.jsonl", "a") as _sf:
+    sf = _SealW(_sf)
     for m, g in SPECS:
         for f in sorted(glob.glob(g)):
             sf.write(json.dumps(dict(t=time.strftime("%FT%TZ", time.gmtime()), host=HOST, file=f[len(MR):], sha256=hashlib.sha256(open(f, "rb").read()).hexdigest())) + "\n")
@@ -111,6 +121,7 @@ with open(f"{V}/SEALS_{HOST}.jsonl", "a") as sf:
             # written on another host (e.g. /home/user1/mcts_poc/...) are not trusted to exist here.  Unknown roots are skipped, not failed.
             if j.get("root_id") not in P: print("skip inbox job, root not in private index:", j.get("root_id"), flush=True); continue
             seen.add(key); jobs.append({**j, "path": fix(P[j["root_id"]])})
+json.dump(LAST, open(_SL + ".tmp", "w")); os.replace(_SL + ".tmp", _SL)
 if REV: jobs.reverse()
 PR = {}
 for f in glob.glob(f"{I}/pred_extra/r13_*/jobs*.json"):  # every R13 inbox (e2b, e1, e3, e4, e4f, ...) right after DISCO (user priority)
