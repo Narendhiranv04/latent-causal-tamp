@@ -1,4 +1,4 @@
-# Paper-ready summary (DRAFT; R14 FINAL_DIRECTIVE §7). Regenerate the table with `python3 final/assemble.py`. Cell provenance: final/TABLE_I_PROVENANCE.json
+# Paper-ready summary (FINAL; R14 FINAL_DIRECTIVE §7). Regenerate the table with `python3 final/assemble.py`. Cell provenance: final/TABLE_I_PROVENANCE.json
 
 Values come only from verified registry cells; nothing is extrapolated. Pending items are listed in TABLE_I_PROVENANCE.json["pending"].
 
@@ -11,8 +11,8 @@ Values come only from verified registry cells; nothing is extrapolated. Pending 
   (Paired family-cluster bootstrap + Holm, R10 report.)
 - **Long-horizon (K=4,5) rearrangement on BENCH_COMP 99 is hard for all external baselines** under a common 12-relocation contract and the same verifier:
   - analytical 4.0-20.2 %;
-  - K<=3-trained REAP 23.2 %, DISCO 4.0 %, NOR 3.0 %.
-- **Retraining with K4/K5 data (Train K<=5)** improves REAP (23.2 -> 30.3) and DISCO (4.0 -> 26.3) on K=4,5, but not NOR (3.0 -> 3.0). Each figure is seed 0 or seed mean, with seed status per the ‡ marks.
+  - K<=3-trained REAP 23.2 %, DISCO 4.0±0.0 %, NOR 2.3±0.9 % (seed mean±sd).
+- **Retraining with K4/K5 data (Train K<=5)** improves REAP (23.2 -> 30.3, single run) and DISCO (4.0±0.0 -> 21.9±3.1, mean±sd over seeds 0-2) on K=4,5, but not NOR (2.3±0.9 -> 3.7±1.7).
 - **(g) Ordered (singleton X) and assignment (composition) MCTS reach similar verified success.** Mean over 3 seeds [min-max]:
   - K<=3: 79.7 [79.7-79.7] vs 78.8 [78.4-79.3];
   - K=4,5: 67.7 [67.7-67.7] vs 64.6 [63.6-66.7].
@@ -39,6 +39,6 @@ Values come only from verified registry cells; nothing is extrapolated. Pending 
 - **Old vs new results for ours.** The batched final evaluation scores fewer successes on K<=3 than the historical unbatched R11 run: 191 vs 199 under R11's own A3 ledgers (−8; the R13 paired diagnostic on its own label table reports the drop as −7). R13's paired diagnostic attributes this to the stopping rule firing at different wall-clock points under different scoring throughput, which yields different returned plans on a few roots. The historical 82.6 % is no longer quoted. Old and new timings are never mixed (R12_FIDELITY_AUDIT.md reconciliation section).
 - (g) compares two complete approaches: search representation and scoring change together, so the effects of chunking and unordered search are not isolated. Ordered-arm SR is identical across seeds even though time-to-plan differs (identical-seed audit accepted).
 - Planning ran on four parity-checked hosts with different CPUs (Threadripper 7960X, Xeon Gold 5317, Core Ultra 9 285K, Ryzen 9 8940HX). Fixed CPU-s budgets give less search on slower hosts.
-- Seeds: DISCO A/B and NOR A/B seeds 1-2 are still completing. The table aggregates completed seeds by the pre-registered mean ± sd policy and marks them (‡). No best-seed selection.
+- Seeds: learned baselines are reported as mean ± sd over seeds 0-2 (pre-registered policy, no best-seed selection); REAP has one full training run per arm.
 - Panel (f) has 1 plan per arm unverified at the final checkpoint (R13 FINAL_panel_f), and is marked.
 - Monotone pick-and-place contract shared by all methods (each object moved once, to an originally empty cell). The native non-monotone variants of E-M4M / MO-SeGMan are not measured.

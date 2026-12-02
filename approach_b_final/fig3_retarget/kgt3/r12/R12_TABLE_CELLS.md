@@ -31,11 +31,11 @@ Verification: every method's returned plan is checked by the same unchanged R11_
 | c | Train K<=5: DISCO Arm B s0 | K=4,5 BENCH_COMP | DONE | 26/99 (0) | 26.3 | 300.77 (n=99) | 23.53 (n=99) | 19.37 (n=99) | server | R12 |
 | c | Train K<=5: NOR r12final B s0 | K=4,5 BENCH_COMP | DONE | 3/99 (0) | 3.0 | 300.01 (n=99) | 10.89 (n=99) | 14.34 (n=99) | gvlab | R12 |
 | c | NOR r12final A s1 (extra seed) | K<=3 TEST_SHORT | DONE | 121/241 (0) | 50.2 | 107.46 (n=241) | 7.45 (n=241) | 10.9 (n=241) | gvlab | R12 |
-| c | NOR r12final A s1 (extra seed) | K=4,5 BENCH_COMP | PARTIAL (94/99 planned, 0 unverified) | 1/99 (0) | 1.0 | 322.27 (n=94) | 7.16 (n=94) | 9.81 (n=94) | gvlab | R12 |
+| c | NOR r12final A s1 (extra seed) | K=4,5 BENCH_COMP | DONE | 1/99 (0) | 1.0 | 322.58 (n=99) | 7.13 (n=99) | 9.78 (n=99) | gvlab | R12 |
 | c | NOR r12final A s2 (extra seed) | K<=3 TEST_SHORT | DONE | 129/241 (0) | 53.5 | 95.36 (n=241) | 7.76 (n=241) | 11.29 (n=241) | gvlab | R12 |
-| c | NOR r12final A s2 (extra seed) | K=4,5 BENCH_COMP | PARTIAL (85/99 planned, 0 unverified) | 3/99 (0) | 3.0 | 323.98 (n=85) | 7.31 (n=85) | 9.98 (n=85) | gvlab | R12 |
-| c | Train K<=5: NOR r12final B s1 (extra seed) | K=4,5 BENCH_COMP | PARTIAL (71/99 planned, 0 unverified) | 0/99 (0) | 0.0 | 323.15 (n=71) | 7.97 (n=71) | 10.86 (n=71) | gvlab | R12 |
-| c | Train K<=5: NOR r12final B s2 (extra seed) | K=4,5 BENCH_COMP | PARTIAL (97/99 planned, 0 unverified) | 6/99 (0) | 6.1 | 276.77 (n=97) | 11.0 (n=97) | 14.6 (n=97) | gvlab | R12 |
+| c | NOR r12final A s2 (extra seed) | K=4,5 BENCH_COMP | DONE | 3/99 (0) | 3.0 | 323.83 (n=99) | 7.41 (n=99) | 10.14 (n=99) | gvlab | R12 |
+| c | Train K<=5: NOR r12final B s1 (extra seed) | K=4,5 BENCH_COMP | DONE | 2/99 (0) | 2.0 | 320.67 (n=99) | 7.75 (n=99) | 10.61 (n=99) | gvlab | R12 |
+| c | Train K<=5: NOR r12final B s2 (extra seed) | K=4,5 BENCH_COMP | DONE | 6/99 (0) | 6.1 | 281.89 (n=99) | 10.95 (n=99) | 14.53 (n=99) | gvlab | R12 |
 | c | Train K<=5: DISCO Arm B s1 (extra seed) | K=4,5 BENCH_COMP | DONE | 20/99 (0) | 20.2 | 301.7 (n=99) | 23.91 (n=99) | 19.7 (n=99) | server | R12 |
 | c | Train K<=5: DISCO Arm B s2 (extra seed) | K=4,5 BENCH_COMP | DONE | 19/99 (0) | 19.2 | 294.28 (n=99) | 21.73 (n=99) | 17.67 (n=99) | server | R12 |
 | g | OvA A (ordered singleton) s0 | K<=3 TEST_SHORT | DONE | 192/241 (0) | 79.7 | 3.97 (n=222) | 0.0 (n=241) | 0.0 (n=241) | server | R12 |
