@@ -372,18 +372,18 @@
   "table": "c",
   "column": "DISCO Arm A s1 (extra seed)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PARTIAL (113/241 planned, 47 unverified)",
-  "successes": 10,
-  "unverified": 47,
+  "status": "DONE",
+  "successes": 119,
+  "unverified": 0,
   "denominator": 241,
-  "SR": 4.1,
-  "median_planning_s": 236.57,
-  "n_with_time": 113,
+  "SR": 49.4,
+  "median_planning_s": 267.68,
+  "n_with_time": 241,
   "median_total_latency_s": null,
-  "mean_mp_calls": 8.81,
-  "n_with_mp": 113,
-  "mean_phys_queries": 6.61,
-  "n_with_pq": 113,
+  "mean_mp_calls": 8.41,
+  "n_with_mp": 241,
+  "mean_phys_queries": 6.29,
+  "n_with_pq": 241,
   "plan_hosts": [
    "gvlab"
   ],
@@ -391,7 +391,7 @@
    "gvlab: Intel Xeon Gold 5317 (CPU only)"
   ],
   "verify_hosts": [
-   "-",
+   "gvlab",
    "gvlab2",
    "gvlab2(R11 ledger)",
    "pop-os"
@@ -436,44 +436,62 @@
   "table": "c",
   "column": "DISCO Arm A s2 (extra seed)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 125,
   "unverified": 0,
   "denominator": 241,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 51.9,
+  "median_planning_s": 307.85,
+  "n_with_time": 241,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 8.43,
+  "n_with_mp": 241,
+  "mean_phys_queries": 6.32,
+  "n_with_pq": 241,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "DISCO Arm A s2 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 4,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 4.0,
+  "median_planning_s": 351.69,
+  "n_with_time": 99,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 10.16,
+  "n_with_mp": 99,
+  "mean_phys_queries": 7.77,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
@@ -640,176 +658,248 @@
   "table": "c",
   "column": "NOR r12final A s1 (extra seed)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "PARTIAL (173/241 planned, 0 unverified)",
+  "successes": 86,
   "unverified": 0,
   "denominator": 241,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 35.7,
+  "median_planning_s": 106.36,
+  "n_with_time": 173,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 7.08,
+  "n_with_mp": 173,
+  "mean_phys_queries": 10.47,
+  "n_with_pq": 173,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "NOR r12final A s1 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "PARTIAL (66/99 planned, 0 unverified)",
+  "successes": 1,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 1.0,
+  "median_planning_s": 321.49,
+  "n_with_time": 66,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 7.17,
+  "n_with_mp": 66,
+  "mean_phys_queries": 9.85,
+  "n_with_pq": 66,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "NOR r12final A s2 (extra seed)",
   "cohort": "K<=3 TEST_SHORT",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "PARTIAL (227/241 planned, 0 unverified)",
+  "successes": 122,
   "unverified": 0,
   "denominator": 241,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 50.6,
+  "median_planning_s": 92.92,
+  "n_with_time": 227,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 7.69,
+  "n_with_mp": 227,
+  "mean_phys_queries": 11.19,
+  "n_with_pq": 227,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "gvlab",
+   "gvlab2",
+   "gvlab2(R11 ledger)",
+   "pop-os",
+   "server"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "NOR r12final A s2 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "PARTIAL (44/99 planned, 0 unverified)",
+  "successes": 2,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 2.0,
+  "median_planning_s": 323.19,
+  "n_with_time": 44,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 6.95,
+  "n_with_mp": 44,
+  "mean_phys_queries": 9.66,
+  "n_with_pq": 44,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "Train K<=5: NOR r12final B s1 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
+  "status": "PARTIAL (46/99 planned, 0 unverified)",
   "successes": 0,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 0.0,
+  "median_planning_s": 324.98,
+  "n_with_time": 46,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
+  "mean_mp_calls": 7.46,
+  "n_with_mp": 46,
+  "mean_phys_queries": 10.17,
+  "n_with_pq": 46,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
   "verify_hosts": [],
-  "source": [],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "Train K<=5: NOR r12final B s2 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "PARTIAL (46/99 planned, 0 unverified)",
+  "successes": 1,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 1.0,
+  "median_planning_s": 323.93,
+  "n_with_time": 46,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 7.28,
+  "n_with_mp": 46,
+  "mean_phys_queries": 10.07,
+  "n_with_pq": 46,
+  "plan_hosts": [
+   "gvlab"
+  ],
+  "hardware": [
+   "gvlab: Intel Xeon Gold 5317 (CPU only)"
+  ],
+  "verify_hosts": [
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "Train K<=5: DISCO Arm B s1 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 20,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 20.2,
+  "median_planning_s": 301.7,
+  "n_with_time": 99,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 23.91,
+  "n_with_mp": 99,
+  "mean_phys_queries": 19.7,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "gvlab2",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {
   "table": "c",
   "column": "Train K<=5: DISCO Arm B s2 (extra seed)",
   "cohort": "K=4,5 BENCH_COMP",
-  "status": "PENDING (no rows)",
-  "successes": 0,
+  "status": "DONE",
+  "successes": 19,
   "unverified": 0,
   "denominator": 99,
-  "SR": null,
-  "median_planning_s": null,
-  "n_with_time": 0,
+  "SR": 19.2,
+  "median_planning_s": 294.28,
+  "n_with_time": 99,
   "median_total_latency_s": null,
-  "mean_mp_calls": null,
-  "n_with_mp": 0,
-  "mean_phys_queries": null,
-  "n_with_pq": 0,
-  "plan_hosts": [],
-  "hardware": [],
-  "verify_hosts": [],
-  "source": [],
+  "mean_mp_calls": 21.73,
+  "n_with_mp": 99,
+  "mean_phys_queries": 17.67,
+  "n_with_pq": 99,
+  "plan_hosts": [
+   "server"
+  ],
+  "hardware": [
+   "Blackwell: Intel Core Ultra 9 285K, RTX PRO 5000 Blackwell"
+  ],
+  "verify_hosts": [
+   "gvlab2",
+   "pop-os"
+  ],
+  "source": [
+   "R12"
+  ],
   "time_field": "wall_s"
  },
  {

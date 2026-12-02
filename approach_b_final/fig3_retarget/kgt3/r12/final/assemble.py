@@ -58,6 +58,7 @@ for lab, m in (("PIGINet", "piginet"), ("Ours (Y)", "ours"), ("GRN", "grn"), ("S
 
 # ---------------- R13 FINAL files (Ours (c), (e), (f))
 R13 = {Path(f).stem: json.load(open(f)) for f in glob.glob(str(K / "r13/FINAL_*.json"))}
+if "FINAL_c_e" in R13: R13.setdefault("FINAL_E", R13["FINAL_c_e"]); R13.setdefault("FINAL_C_OURS", R13["FINAL_c_e"])
 
 # ---------------- (c) baselines
 ROWS = [("Ours (adaptive, batched)", None, None, "ours"), ("E-M4M", "E-M4M (cap 12)", None, "analytical"), ("MO-SeGMan", "MO-SeGMan (cap 12)", None, "analytical"),
@@ -155,7 +156,22 @@ T += ["\\bottomrule\\end{tabular}\\\\[4pt]", "\\textbf{(d) 3D target feasibility
       "\\begin{tabular}{lrrr}\\toprule Method & TPR & TNR & AUROC \\\\ \\midrule"]
 for lab, tpr, tnr, au, ci in D: T.append(f"{lab} & {tpr:.3f} & {tnr:.3f} & {au:.3f} \\\\")
 T += ["\\bottomrule\\end{tabular}\\\\[4pt]"]
-for pn, key, title in (("e", "FINAL_E", "Termination and composition (matched batched evaluation)"), ("f", "FINAL_F", "GA vs.\\ MCTS time budget (matched)")):
+# (f) from kgt3/r13/FINAL_panel_f.json
+PF = R13.get("FINAL_panel_f")
+if PF:
+    pts = [("t5", "5"), ("t10", "10"), ("t20", "20"), ("t30", "30"), ("t60", "60"), ("t180", "180"), ("final", "300")]
+    T.append(f"\\textbf{{(f) GA vs.\\ MCTS time budget ({PF['cohort']}, seed {PF['seed']}, {PF['scoring']} scoring, {PF['host']}).}} Verified successes by budget checkpoint (s); "
+             "checkpoint results are the plan published by that time (no retrospective selection).\\\\")
+    T.append("\\begin{tabular}{l" + "r" * len(pts) + "rrrr}\\toprule Planner & " + " & ".join(b for _, b in pts) + " & Med. s & Mean s & Assign. evals & Evals/s \\\\ \\midrule")
+    for arm in ("GA", "MCTS"):
+        a = PF["arms"][arm]; sc = a["success_by_checkpoint[verified, fail_or_none, unverified]"]
+        unv = sc["final"][2]
+        if unv: PEND.append(f"(f) {arm}: {unv} plan(s) unverified at final")
+        T.append(f"{arm} & " + " & ".join(str(sc[t][0]) for t, _ in pts) + f" & {a['wall_median_s']:.1f} & {a['wall_mean_s']:.1f} & {a['assignment_evals_sum']} & {a['assign_evals_per_s']:.1f} \\\\")
+        prov("f", arm, "success_by_checkpoint", sc, source=PF["source"], cohort=PF["cohort"], seed=PF["seed"], scoring=PF["scoring"], machine=PF["host"], concurrency=PF["concurrency"],
+             termination=a.get("termination"), checkpoint_consistency=a.get("checkpoint_consistency"), verification="R11_EXT_12 per checkpoint plan", unverified_final=unv)
+    T.append("\\bottomrule\\end{tabular}\\\\[4pt]")
+for pn, key, title in (("e", "FINAL_E", "Termination and composition (matched batched evaluation)"),):
     T.append(f"\\textbf{{({pn}) {title}.}} " + ("see final/TABLE_I\\_{}.tex (R13)".format(pn) if key in R13 else "pend.\\ (R13 final evaluation)") + "\\\\[4pt]")
     if key not in R13: PEND.append(f"({pn}) awaiting kgt3/r13/{key}.json")
 T += ["\\textbf{(g) Ordered (singleton X) vs.\\ assignment (multi-action composition) MCTS, frozen models, 300 s, seeds 0--2.} SR mean [min--max]; "
@@ -163,6 +179,14 @@ T += ["\\textbf{(g) Ordered (singleton X) vs.\\ assignment (multi-action composi
       "Two complete approaches are compared (search representation and scoring change together); chunking and unordered search are not isolated.\\\\",
       "\\begin{tabular}{l rrr rrr}\\toprule & \\multicolumn{3}{c}{K$\\le$3 (241)} & \\multicolumn{3}{c}{K=4,5 (99)} \\\\ Variant & SR & T$_{plan}$ & T$_{tot}$ & SR & T$_{plan}$ & T$_{tot}$ \\\\ \\midrule"]
 for r in G: T.append(" & ".join(r) + " \\\\")
+EX = json.load(open(H / "ordered_vs_assign/EXEC_TIME_SUMMARY.json")) if (H / "ordered_vs_assign/EXEC_TIME_SUMMARY.json").exists() else None
+if EX:
+    g = EX["groups"]; ex = lambda grp, a: g.get(grp, {}).get(a, {}).get("exec_s", {}).get("median")
+    T.append("\\midrule\\multicolumn{7}{l}{Physical execution time (separate from planning; successful plans, all seeds, " + EX["scheme"]["robot"] + " profile): median "
+             f"A {ex('success_only|ALL','A')} s vs.\\ B {ex('success_only|ALL','B')} s; K1/K2/K3 A {ex('success_only|K1','A')}/{ex('success_only|K2','A')}/{ex('success_only|K3','A')}, "
+             f"B {ex('success_only|K1','B')}/{ex('success_only|K2','B')}/{ex('success_only|K3','B')}; L4/L5 A {ex('success_only|L4','A')}/{ex('success_only|L5','A')}, B {ex('success_only|L4','B')}/{ex('success_only|L5','B')}.}} \\\\")
+    prov("g", "execution time", "median exec_s", {k: {a: v[a]["exec_s"] for a in v if isinstance(v[a], dict) and "exec_s" in v[a]} for k, v in g.items()},
+         source="Blackwell ~/r12/ova/exec/EXEC_TIME_SUMMARY.json (copied to ordered_vs_assign/); 1926 rows match the registry", contract=EX.get("contract"))
 T += ["\\bottomrule\\end{tabular}",
       "\\par\\smallskip\\raggedright Footnotes: Analytical planners (no training) and NOR/DISCO use a 300 CPU-s per-scene budget (single thread); REAP uses a 300 s wall limit; "
       "Ours/OvA use a 300 s wall budget on a GPU host. Budgets are therefore not identical in semantics, and hosts differ "
