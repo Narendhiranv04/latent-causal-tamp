@@ -380,3 +380,25 @@ Tolerance: chunk px within 2.5e-6 and DP F within 2e-6. No order, partition, sel
   | DEV (pilot + Stage-1) | 44 roots | 44 roots |
 
 - **E4 (panel f).** `ova_ga.py` runs the original `planners.ga` through the identical ova driver: same NOOP gate, H12 hcap, m_exact 8, no floor, tracer, seal and export. Seed-free, 300 s, all 99 comp99 roots. It pairs with R12 ova B-ASSIGN seeds 0–2.
+
+## Host move (MAIN, 2026-12-02 ~05:50 IST): E2, E2b and E3-DEV run on laptop CPU lanes
+
+- **Withdrawn from Blackwell (none had started):** all E2, E2b and E3-DEV jobs, moved to `~/r13/jobs/moved_to_laptop/`. E3-comp99 H5 and E4 stay on Blackwell, at matched concurrency with R12 ova.
+- **Laptop setup:**
+  - 8 single-thread CPU lanes, pinned to cores 20–27.
+  - `lap_runner/lane.sh`: flock job counter, resumable, memory guard (waits while MemAvailable < 2.5 GB).
+  - 74 jobs in `jobs.txt`, run in this order:
+
+    | Experiment | Jobs | Notes |
+    |---|---|---|
+    | E2 | 25 | |
+    | E3-DEV | 30 | H5 / H12 pairs of 3 roots, adjacent so both arms run under the same conditions |
+    | E2b | 19 | verification held until the freeze |
+
+  - Every job logs host, lane core, the number of concurrent R13 CPU lanes, load average and MemAvailable (`runs/<run>/lanes.txt`).
+  - Peak memory is about 0.7 GB per lane (planner + floor model), so 8 lanes stay within the 8 GB limit.
+- **Code:** unchanged frozen planner files (sha-identical to Blackwell `~/r11/code` and to `~/r12/ova/code`). The device mapping lives in `cpushim.py`, used through `plan_r13.py` / `ova_r13.py` with `R13_DEV=cpu`. The models are the sha-asserted R10 freeze.
+- **CPU-vs-GPU parity of the E2 harness** (`lap_runner/parity_cpu_vs_gpu`): pilot.py with xcap 3000 on 2 CAL_SELECT roots, laptop CPU vs Blackwell GPU. Plans, partitions, evaluation counts (160 / 145) and trace lengths are identical; |ΔE| ≤ 4.9e-9. The parity also holds with batched scoring off (laptop) vs on (GPU).
+- **Timing:**
+  - E2 / E2b / E3-DEV walls are laptop-CPU walls at 8 concurrent lanes. They are reported per host and are not compared with the Blackwell GPU walls.
+  - Stop-rule selection uses assignment-evaluation counts, so it does not depend on the host. Only the 300 s truncation does.
